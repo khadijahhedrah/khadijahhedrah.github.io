@@ -64,15 +64,15 @@
         <span>03. Assignments</span>
       </button>
 
-      <button onclick="openFolderTab('tab-reflection')" id="btn-tab-reflection" class="folder-tab bg-pink-100/80 hover:bg-pink-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
-        <i data-lucide="sparkles" class="w-4 h-4 text-pink-600"></i>
-        <span>04. Reflection</span>
-      </button>
-
-      <!-- SECOND LAST TAB: EDUCATION -->
       <button onclick="openFolderTab('tab-education')" id="btn-tab-education" class="folder-tab bg-indigo-100/80 hover:bg-indigo-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-600"></i>
-        <span>05. Education</span>
+        <span>04. Education</span>
+      </button>
+
+      <!-- SECOND LAST TAB: REFLECTION -->
+      <button onclick="openFolderTab('tab-reflection')" id="btn-tab-reflection" class="folder-tab bg-pink-100/80 hover:bg-pink-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-pink-600"></i>
+        <span>05. Reflection</span>
       </button>
 
       <!-- LAST TAB: CV & CONTACT -->
@@ -128,13 +128,21 @@
               <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="previewProfileImage(event)">
             </label>
 
-            <!-- Social Pills -->
-            <div class="flex items-center gap-2.5 mt-4">
+            <!-- Cohort & UTM Tag -->
+            <span class="mt-2 text-[11px] font-bold uppercase tracking-wider text-purple-600 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
+              Year 1 / Cohort • UTM
+            </span>
+
+            <!-- Social & Official UTM Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+              <span class="inline-flex items-center gap-1.5 bg-white border border-purple-200 text-purple-900 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-600"></i> UTM FC
+              </span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-700 hover:bg-purple-800 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold transition shadow-sm">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub Profile
+              </a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
                 <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-600"></i> LinkedIn
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
-                <i data-lucide="github" class="w-3.5 h-3.5 text-purple-600"></i> GitHub
               </a>
             </div>
           </div>
@@ -142,18 +150,30 @@
           <!-- Background & Introduction -->
           <div class="md:col-span-7 space-y-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-purple-500 mb-1">Data Engineering Undergraduate</p>
+              <!-- Course & Programme Badges -->
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-[11px] font-bold bg-pink-100/80 text-pink-900 border border-pink-200 px-3 py-0.5 rounded-full">
+                  Computer Science (Data Engineering) Undergraduate
+                </span>
+                <span class="text-[11px] font-bold bg-indigo-100/80 text-indigo-900 border border-indigo-200 px-3 py-0.5 rounded-full">
+                  SCST1133 • Data Engineering Ecosystem
+                </span>
+              </div>
+
               <h1 class="font-serif text-4xl sm:text-5xl font-bold text-purple-950 leading-tight">
                 Khadijah Hedrah
               </h1>
+              <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mt-1">
+                Aspiring Data Analyst &amp; Data Engineer • Faculty of Computing, UTM
+              </p>
             </div>
 
             <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
               <p>
-                Hello! I am <strong class="text-purple-950">Khadijah Hedrah</strong>, a dedicated Data Engineering student with a strong foundation in database systems, ETL workflow automation, and data analytics. I enjoy turning complex, unstructured raw data into reliable pipelines and meaningful visual insights.
+                Hello! I am <strong class="text-purple-950">Khadijah Hedrah</strong>, a Computer Science (Data Engineering) undergraduate building hands-on experience in <strong class="text-purple-900">C++, Python, SQL, spreadsheets, and GitHub</strong> while exploring how raw data transforms into clear, reliable insights.
               </p>
               <p>
-                Growing up with a keen interest in mathematics and logical problem-solving, I pursued my passion in computer science to specialize in building scalable data architectures. I am currently seeking an <strong class="text-purple-900">Industrial Training (Internship)</strong> placement where I can apply my technical skills and learn from industry data teams.
+                I am focused on strengthening my data analysis, ETL pipeline design, and data engineering foundations through practical academic projects, industrial exposure, and collaborative problem-solving.
               </p>
             </div>
 
@@ -163,18 +183,18 @@
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Core Skills &amp; Tools
               </p>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Python</span>
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Python &amp; C++</span>
                 <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">SQL (PostgreSQL / MySQL)</span>
                 <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">ETL Pipelines</span>
-                <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">Data Warehousing</span>
-                <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Apache Spark</span>
+                <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">Spreadsheets &amp; Data Quality</span>
+                <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Figma Prototyping</span>
                 <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Power BI</span>
                 <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Git &amp; GitHub</span>
               </div>
             </div>
 
             <!-- Quick Navigation Buttons -->
-            <div class="pt-3 flex flex-wrap gap-3">
+            <div class="pt-2 flex flex-wrap gap-3">
               <button onclick="openFolderTab('tab-projects')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-purple-200 transition inline-flex items-center gap-2">
                 <span>View My Projects</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -187,97 +207,141 @@
           </div>
 
         </div>
+
+        <!-- Bottom 3 Highlight Cards -->
+        <div class="grid md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-purple-100">
+          <div class="bg-pink-50/50 border border-pink-200/80 rounded-2xl p-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full mb-2">
+              Programme &amp; Education
+            </span>
+            <h3 class="font-serif text-lg font-bold text-purple-950">Bachelor of Computer Science (Data Engineering)</h3>
+            <p class="text-xs font-semibold text-purple-800 mt-0.5">Faculty of Computing, UTM</p>
+            <p class="text-[11px] text-slate-600 mt-1">Foundation / Matriculation Graduate • Active Dean's List Aspirant</p>
+          </div>
+
+          <div class="bg-purple-50/60 border border-purple-200/80 rounded-2xl p-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full mb-2">
+              Skills &amp; Interests
+            </span>
+            <h3 class="font-serif text-lg font-bold text-purple-950">Data Pipelines, Analytics &amp; UI Prototyping</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Passionate about data acquisition, ETL validation, C++/Python scripting, Figma wireframing, and GitHub version control.
+            </p>
+          </div>
+
+          <div class="bg-emerald-50/50 border border-emerald-200/80 rounded-2xl p-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-2">
+              Honours, Workshops &amp; Roles
+            </span>
+            <h3 class="font-serif text-lg font-bold text-purple-950">SCST1133 Industry Forums &amp; Team Collaborations</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Active participant in Faculty of Computing industry talks, industrial visits, design thinking sprints, and data workshops.
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 2: PROJECTS (CLEAN PROJECT SHOWCASE & DETAILS MODAL)  -->
+      <!-- TAB 2: PROJECTS (INTERACTIVE FOLDER CARDS WITH '+' BUTTON) -->
       <!-- ========================================================= -->
       <section id="tab-projects" class="tab-panel hidden">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-7">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-9">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Selected Works</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Project Folders • One-Click Access</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Data Engineering Projects</h2>
           </div>
           <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <i data-lucide="cpu" class="w-3.5 h-3.5 text-purple-600"></i>
-            Click any project to explore architecture &amp; impact
+            <i data-lucide="folder-open" class="w-3.5 h-3.5 text-purple-600"></i>
+            Hover to peek • Click + to explore project
           </span>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-5">
+        <div class="grid md:grid-cols-3 gap-6 pt-3">
 
-          <!-- Project Card 1 -->
-          <article onclick="openProjectModal(0)" class="group cursor-pointer bg-gradient-to-b from-purple-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <i data-lucide="workflow" class="w-5 h-5"></i>
-                </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full">ETL Pipeline</span>
-              </div>
-              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Automated Retail ETL Pipeline</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                End-to-end Python &amp; SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.
-              </p>
+          <!-- Folder Card 1 -->
+          <article onclick="openProjectModal(0)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
+            <div class="drive-folder-tab bg-purple-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-fuchsia-200 to-indigo-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-950/80">PROJECT 01 • ETL</span>
+              <i data-lucide="workflow" class="w-4 h-4 text-purple-800"></i>
             </div>
-            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
-              <div class="flex gap-1.5">
-                <span class="text-[10px] font-semibold bg-purple-100/70 text-purple-800 px-2 py-0.5 rounded">Python</span>
-                <span class="text-[10px] font-semibold bg-purple-100/70 text-purple-800 px-2 py-0.5 rounded">SQL</span>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-purple-100/95 via-purple-50 to-white border border-purple-200/90 p-5 flex flex-col justify-between min-h-[225px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-600">Project 01</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-purple-700 transition">
+                  Automated Retail ETL Pipeline
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Python &amp; SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.
+                </p>
               </div>
-              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-purple-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Python • PostgreSQL</p>
+                  <p class="text-[10px] text-purple-600">Data Engineering</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-purple-600 group-hover:bg-purple-700 text-white flex items-center justify-center shadow-md shadow-purple-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
             </div>
           </article>
 
-          <!-- Project Card 2 -->
-          <article onclick="openProjectModal(1)" class="group cursor-pointer bg-gradient-to-b from-fuchsia-50/60 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <i data-lucide="layers" class="w-5 h-5"></i>
-                </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-700 bg-white border border-fuchsia-200 px-2.5 py-0.5 rounded-full">Data Warehouse</span>
-              </div>
-              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Healthcare Star Schema DWH</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                Designed a dimensional Star Schema warehouse unifying patient visits and pharmacy inventory across three hospital databases.
-              </p>
+          <!-- Folder Card 2 -->
+          <article onclick="openProjectModal(1)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
+            <div class="drive-folder-tab bg-fuchsia-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-pink-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-950/80">PROJECT 02 • DWH</span>
+              <i data-lucide="layers" class="w-4 h-4 text-fuchsia-800"></i>
             </div>
-            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
-              <div class="flex gap-1.5">
-                <span class="text-[10px] font-semibold bg-fuchsia-100/70 text-fuchsia-800 px-2 py-0.5 rounded">MySQL</span>
-                <span class="text-[10px] font-semibold bg-fuchsia-100/70 text-fuchsia-800 px-2 py-0.5 rounded">Power BI</span>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-fuchsia-100/90 via-pink-50/70 to-white border border-fuchsia-200/90 p-5 flex flex-col justify-between min-h-[225px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-600">Project 02</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-fuchsia-800 transition">
+                  Healthcare Star Schema DWH
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Dimensional Star Schema warehouse unifying patient visits and pharmacy inventory across three hospital databases.
+                </p>
               </div>
-              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-fuchsia-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">MySQL • Power BI</p>
+                  <p class="text-[10px] text-fuchsia-600">Data Warehousing</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-fuchsia-600 group-hover:bg-fuchsia-700 text-white flex items-center justify-center shadow-md shadow-fuchsia-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
             </div>
           </article>
 
-          <!-- Project Card 3 -->
-          <article onclick="openProjectModal(2)" class="group cursor-pointer bg-gradient-to-b from-violet-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-                </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-white border border-violet-200 px-2.5 py-0.5 rounded-full">Big Data</span>
-              </div>
-              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Social Sentiment Stream</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                Processed 10,000+ social media posts using Python APIs and NLP tokenization to track real-time public brand sentiment.
-              </p>
+          <!-- Folder Card 3 -->
+          <article onclick="openProjectModal(2)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-violet-200/70">
+            <div class="drive-folder-tab bg-indigo-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-indigo-300 via-violet-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-950/80">PROJECT 03 • API</span>
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-800"></i>
             </div>
-            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
-              <div class="flex gap-1.5">
-                <span class="text-[10px] font-semibold bg-violet-100/70 text-violet-800 px-2 py-0.5 rounded">Pandas</span>
-                <span class="text-[10px] font-semibold bg-violet-100/70 text-violet-800 px-2 py-0.5 rounded">REST API</span>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-indigo-100/90 via-violet-50/70 to-white border border-indigo-200/90 p-5 flex flex-col justify-between min-h-[225px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Project 03</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-indigo-800 transition">
+                  Social Sentiment Stream
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Processed 10,000+ social media posts using Python APIs and NLP tokenization to track real-time brand sentiment.
+                </p>
               </div>
-              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-indigo-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Pandas • REST API</p>
+                  <p class="text-[10px] text-indigo-600">Big Data Analytics</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-indigo-600 group-hover:bg-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
             </div>
           </article>
 
@@ -285,185 +349,219 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 3: ASSIGNMENTS & COURSEWORK ARCHIVE                   -->
+      <!-- TAB 3: ASSIGNMENTS (INTERACTIVE FOLDER CARDS WITH '+')    -->
       <!-- ========================================================= -->
       <section id="tab-assignments" class="tab-panel hidden">
-        <div class="text-center max-w-xl mx-auto mb-6">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">Coursework &amp; Archive</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Assignments &amp; Lab Works</h2>
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">SCST1133 • Selected Work &amp; Evidence</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Course Artifacts &amp; Deliverables</h2>
+          <p class="text-xs text-slate-600 mt-1">Hover over any folder to peek inside • Click <strong class="text-purple-800">+</strong> to open PDF reports, posters, slides, or video evidence.</p>
         </div>
 
-        <!-- Category Filter Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
-          <button onclick="filterAssignments('all', this)" class="assign-filter-btn active-filter bg-purple-700 text-white border border-purple-700 rounded-2xl p-3.5 text-center shadow-md transition">
-            <div class="w-8 h-8 mx-auto rounded-full bg-white/20 flex items-center justify-center mb-1.5">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-            </div>
-            <p class="font-serif text-base font-bold leading-tight">All Records</p>
-            <p class="text-[10px] opacity-85 mt-0.5">All semester work</p>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-9">
+          <button onclick="filterAssignments('all', this)" class="assign-filter-btn bg-purple-700 text-white border border-purple-700 rounded-full px-4 py-1.5 text-xs font-semibold shadow-sm transition">
+            All (6)
           </button>
-
-          <button onclick="filterAssignments('assignment', this)" class="assign-filter-btn bg-purple-50/70 hover:bg-purple-100/80 text-purple-950 border border-purple-200 rounded-2xl p-3.5 text-center transition">
-            <div class="w-8 h-8 mx-auto rounded-full bg-white border border-purple-200 text-purple-600 flex items-center justify-center mb-1.5">
-              <i data-lucide="pen-tool" class="w-4 h-4"></i>
-            </div>
-            <p class="font-serif text-base font-bold leading-tight">Assignments</p>
-            <p class="text-[10px] text-purple-700/80 mt-0.5">Tasks &amp; prototypes</p>
+          <button onclick="filterAssignments('figma', this)" class="assign-filter-btn bg-purple-50/80 hover:bg-purple-100 text-purple-950 border border-purple-200 rounded-full px-4 py-1.5 text-xs font-semibold transition">
+            Design &amp; Figma
           </button>
-
-          <button onclick="filterAssignments('lab', this)" class="assign-filter-btn bg-purple-50/70 hover:bg-purple-100/80 text-purple-950 border border-purple-200 rounded-2xl p-3.5 text-center transition">
-            <div class="w-8 h-8 mx-auto rounded-full bg-white border border-purple-200 text-fuchsia-600 flex items-center justify-center mb-1.5">
-              <i data-lucide="flask-conical" class="w-4 h-4"></i>
-            </div>
-            <p class="font-serif text-base font-bold leading-tight">Labs &amp; Notes</p>
-            <p class="text-[10px] text-purple-700/80 mt-0.5">Hands-on data labs</p>
+          <button onclick="filterAssignments('talks', this)" class="assign-filter-btn bg-purple-50/80 hover:bg-purple-100 text-purple-950 border border-purple-200 rounded-full px-4 py-1.5 text-xs font-semibold transition">
+            Industry Talks ×3
           </button>
-
-          <button onclick="filterAssignments('seminar', this)" class="assign-filter-btn bg-purple-50/70 hover:bg-purple-100/80 text-purple-950 border border-purple-200 rounded-2xl p-3.5 text-center transition">
-            <div class="w-8 h-8 mx-auto rounded-full bg-white border border-purple-200 text-violet-600 flex items-center justify-center mb-1.5">
-              <i data-lucide="landmark" class="w-4 h-4"></i>
-            </div>
-            <p class="font-serif text-base font-bold leading-tight">Industry Talks</p>
-            <p class="text-[10px] text-purple-700/80 mt-0.5">Seminars &amp; forums</p>
+          <button onclick="filterAssignments('visit', this)" class="assign-filter-btn bg-purple-50/80 hover:bg-purple-100 text-purple-950 border border-purple-200 rounded-full px-4 py-1.5 text-xs font-semibold transition">
+            Industry Visit
+          </button>
+          <button onclick="filterAssignments('video', this)" class="assign-filter-btn bg-purple-50/80 hover:bg-purple-100 text-purple-950 border border-purple-200 rounded-full px-4 py-1.5 text-xs font-semibold transition">
+            Lifecycle Video
+          </button>
+          <button onclick="filterAssignments('data', this)" class="assign-filter-btn bg-purple-50/80 hover:bg-purple-100 text-purple-950 border border-purple-200 rounded-full px-4 py-1.5 text-xs font-semibold transition">
+            Data &amp; Coursework
           </button>
         </div>
 
-        <!-- Assignment Items Grid -->
-        <div class="grid md:grid-cols-3 gap-5">
-          
-          <!-- Assignment Item 1 -->
-          <div data-category="assignment" onclick="openPdfModal('Assignment 1: Relational Database Normalization', 'assignment1.pdf', 'Week IV • Database Systems: Normalized a complex university enrollment dataset up to 3NF and drafted the Entity-Relationship Diagram (ERD).')" class="assign-card group cursor-pointer bg-white border border-purple-200 hover:border-purple-400 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="h-24 bg-gradient-to-r from-purple-100 via-fuchsia-50 to-purple-50 p-4 flex items-start justify-between">
-                <span class="bg-purple-800 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Assignment I</span>
-                <i data-lucide="file-text" class="w-4 h-4 text-purple-500"></i>
-              </div>
-              <div class="p-5">
-                <p class="text-[11px] font-semibold text-purple-600">Week IV • Database Systems</p>
-                <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 group-hover:text-purple-700">Database Normalization &amp; ERD</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Normalized a complex university enrollment dataset up to 3NF and drafted the complete Entity-Relationship Diagram.
-                </p>
-              </div>
-            </div>
-            <div class="px-5 pb-4 text-xs font-bold text-purple-600 flex items-center justify-between">
-              <span>View Submission PDF</span>
-              <span>→</span>
-            </div>
-          </div>
+        <!-- 6 Course Artifacts Grid (Folder-Style Cards with '+' Button) -->
+        <div class="grid md:grid-cols-3 gap-6 pt-3">
 
-          <!-- Lab Item 2 -->
-          <div data-category="lab" onclick="openPdfModal('Lab Activity: Data Ecosystem Mapping', 'lab1.pdf', 'Week VIII • Hands-On Exploration: Exploring ingestion layers, storage architectures, and analytics tools in a modern data engineering pipeline.')" class="assign-card group cursor-pointer bg-white border border-purple-200 hover:border-purple-400 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="h-24 bg-gradient-to-r from-fuchsia-100 via-purple-50 to-violet-50 p-4 flex items-start justify-between">
-                <span class="bg-fuchsia-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Lab Activity</span>
-                <i data-lucide="file-text" class="w-4 h-4 text-fuchsia-500"></i>
-              </div>
-              <div class="p-5">
-                <p class="text-[11px] font-semibold text-fuchsia-600">Week VIII • Hands-On Lab</p>
-                <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 group-hover:text-purple-700">Data Ecosystem Mapping</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Exploring ingestion layers, storage architectures, and analytics tools in a modern data engineering pipeline.
+          <!-- 1. Design Thinking & Figma Project -->
+          <article data-category="figma" onclick="openPdfModal('Design Thinking & Figma Project', 'design_thinking_figma.pdf', 'Problem statement, user empathy map, interactive Figma prototype screens, presentation slides, and team role contribution.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-pink-200/70">
+            <div class="drive-folder-tab bg-pink-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-pink-300 via-rose-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-pink-950/80">PDF • FIGMA • VIDEO</span>
+              <i data-lucide="layout-template" class="w-4 h-4 text-pink-800"></i>
+            </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-pink-100/90 via-rose-50/80 to-white border border-pink-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-pink-600">Design &amp; Figma</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-pink-800 transition">
+                  Design Thinking &amp; Figma Project
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Crafted user journeys, low-to-high fidelity wireframes, and an interactive Figma prototype solving a real workflow challenge.
                 </p>
               </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-pink-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Prototype &amp; Slides</p>
+                  <p class="text-[10px] text-pink-700">CLO • UI/UX</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-pink-600 group-hover:bg-pink-700 text-white flex items-center justify-center shadow-md shadow-pink-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
             </div>
-            <div class="px-5 pb-4 text-xs font-bold text-fuchsia-600 flex items-center justify-between">
-              <span>View Lab Report PDF</span>
-              <span>→</span>
-            </div>
-          </div>
+          </article>
 
-          <!-- Seminar Item 3 -->
-          <div data-category="seminar" onclick="openPdfModal('Industry Talk: Data Engineering in Practice', 'seminar1.pdf', 'Week VI • Distinguished Speaker: Key takeaways from industry practitioners on ETL pipelines, cloud architecture, and real-world data governance.')" class="assign-card group cursor-pointer bg-white border border-purple-200 hover:border-purple-400 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="h-24 bg-gradient-to-r from-violet-100 via-indigo-50 to-purple-50 p-4 flex items-start justify-between">
-                <span class="bg-violet-800 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Industry Talk</span>
-                <i data-lucide="file-text" class="w-4 h-4 text-violet-500"></i>
-              </div>
-              <div class="p-5">
-                <p class="text-[11px] font-semibold text-violet-600">Week VI • Industry Forum</p>
-                <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 group-hover:text-purple-700">Data Engineering in Industry</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Key takeaways from industry practitioners on ETL pipelines, cloud architecture, and real-world data governance.
+          <!-- 2. Industry Talks x 3 -->
+          <article data-category="talks" onclick="openPdfModal('Industry Talks × 3 (Reports, Posters & News)', 'industry_talks_x3.pdf', 'Consolidated summary of all 3 distinguished speaker sessions, analytical posters, news write-ups, and key industry lessons.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
+            <div class="drive-folder-tab bg-purple-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-indigo-200 to-violet-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-950/80">REPORT • POSTER • NEWS</span>
+              <i data-lucide="mic" class="w-4 h-4 text-purple-800"></i>
+            </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-purple-100/90 via-indigo-50/70 to-white border border-purple-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-600">Industry Talks ×3</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-purple-700 transition">
+                  Industry Talks × 3
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Summary of all 3 industry talks, academic posters, news write-ups, and key takeaways on real-world data governance.
                 </p>
               </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-purple-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">3 Speaker Sessions</p>
+                  <p class="text-[10px] text-purple-700">CLO • Industry</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-purple-600 group-hover:bg-purple-700 text-white flex items-center justify-center shadow-md shadow-purple-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
             </div>
-            <div class="px-5 pb-4 text-xs font-bold text-violet-600 flex items-center justify-between">
-              <span>View Reflection PDF</span>
-              <span>→</span>
+          </article>
+
+          <!-- 3. Industry Visit (News & Evidence) -->
+          <article data-category="visit" onclick="openPdfModal('Industry Visit (News & Evidence)', 'industry_visit_report.pdf', 'Approved industrial visit photographs, official news article report, workflow observations, and professional insights.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-amber-200/70">
+            <div class="drive-folder-tab bg-amber-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-amber-300 via-orange-200 to-yellow-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-950/80">NEWS • PHOTOS • PDF</span>
+              <i data-lucide="building-2" class="w-4 h-4 text-amber-800"></i>
             </div>
-          </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-amber-100/80 via-orange-50/70 to-white border border-amber-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">Industry Visit ×1</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-amber-800 transition">
+                  Industry Visit (News &amp; Evidence)
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Approved visit photographs, news report write-up, enterprise infrastructure observations, and professional insights.
+                </p>
+              </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-amber-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Fieldwork &amp; Photos</p>
+                  <p class="text-[10px] text-amber-700">CLO • Fieldwork</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-amber-600 group-hover:bg-amber-700 text-white flex items-center justify-center shadow-md shadow-amber-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Data Engineering Lifecycle Video -->
+          <article data-category="video" onclick="openPdfModal('Data Engineering Lifecycle Video & Storyboard', 'lifecycle_video_storyboard.pdf', 'Lifecycle video storyboard, presentation slides, and architectural explanation of generation, ingestion, storage, transformation, and serving.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-emerald-200/70">
+            <div class="drive-folder-tab bg-emerald-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-emerald-300 via-teal-200 to-green-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-950/80">VIDEO • STORYBOARD • PDF</span>
+              <i data-lucide="video" class="w-4 h-4 text-emerald-800"></i>
+            </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-emerald-100/80 via-teal-50/70 to-white border border-emerald-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Lifecycle Video</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-emerald-800 transition">
+                  Data Engineering Lifecycle Video
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Lifecycle video, storyboard slides, and end-to-end explanation of data engineering lifecycle stages and decisions.
+                </p>
+              </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-emerald-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Video &amp; Storyboard</p>
+                  <p class="text-[10px] text-emerald-700">CLO2 • Pipeline</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-emerald-600 group-hover:bg-emerald-700 text-white flex items-center justify-center shadow-md shadow-emerald-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Data Acquisition & Presentation -->
+          <article data-category="data" onclick="openPdfModal('Data Acquisition & Presentation', 'data_acquisition_slides.pdf', 'Dataset sourcing methodology, collection tools, data validation & quality checks, and analytical presentation slides.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-sky-200/70">
+            <div class="drive-folder-tab bg-sky-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-950/80">DATASET • SLIDES • PDF</span>
+              <i data-lucide="database" class="w-4 h-4 text-sky-800"></i>
+            </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-sky-100/80 via-blue-50/70 to-white border border-sky-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-sky-700">Data Acquisition</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-sky-800 transition">
+                  Data Acquisition &amp; Presentation
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Dataset sourcing, collection methods, spreadsheet/Python quality validation checks, and final presentation slides.
+                </p>
+              </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-sky-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Dataset &amp; Slides</p>
+                  <p class="text-[10px] text-sky-700">CLO • Data Quality</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-sky-600 group-hover:bg-sky-700 text-white flex items-center justify-center shadow-md shadow-sky-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Quiz & Concept Checkpoints -->
+          <article data-category="data" onclick="openPdfModal('Quiz & Concept Checkpoints', 'quiz_study_notes.pdf', 'Key data engineering concepts reinforced through weekly quizzes, peer review notes, and structured study checkpoints.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
+            <div class="drive-folder-tab bg-fuchsia-200"></div>
+            <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-purple-200 to-pink-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-950/80">SUMMARY • PDF</span>
+              <i data-lucide="award" class="w-4 h-4 text-fuchsia-800"></i>
+            </div>
+            <div class="relative z-10 -mt-3 rounded-3xl bg-gradient-to-br from-fuchsia-100/80 via-purple-50/70 to-white border border-fuchsia-200/90 p-5 flex flex-col justify-between min-h-[215px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-700">Quiz &amp; Notes</span>
+                <h3 class="font-serif text-2xl font-bold text-purple-950 mt-1 leading-snug group-hover:text-fuchsia-800 transition">
+                  Quiz &amp; Concept Checkpoints
+                </h3>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  Key concepts reinforced through quizzes, peer review notes, and weekly study checkpoints across the semester.
+                </p>
+              </div>
+              <div class="flex items-end justify-between mt-5 pt-3 border-t border-fuchsia-200/60">
+                <div>
+                  <p class="text-[11px] font-semibold text-purple-900">Notes &amp; Checkpoints</p>
+                  <p class="text-[10px] text-fuchsia-700">CLO • Foundations</p>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-fuchsia-600 group-hover:bg-fuchsia-700 text-white flex items-center justify-center shadow-md shadow-fuchsia-300/70 transition-transform group-hover:scale-105">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
 
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 4: PERSONAL REFLECTION & LEARNING JOURNEY             -->
-      <!-- ========================================================= -->
-      <section id="tab-reflection" class="tab-panel hidden">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Growth &amp; Takeaways</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Learning Reflection</h2>
-          </div>
-          <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full">
-            Data Engineering Mindset &amp; Internship Readiness
-          </span>
-        </div>
-
-        <!-- Featured Personal Quote Banner -->
-        <div class="bg-gradient-to-r from-purple-50 via-pink-50/70 to-fuchsia-50/70 border border-purple-200/80 rounded-2xl p-6 mb-6 relative">
-          <i data-lucide="quote" class="w-8 h-8 text-purple-300 mb-2"></i>
-          <p class="font-serif italic text-xl sm:text-2xl text-purple-950 leading-relaxed">
-            "Building reliable data systems has taught me that clean architecture isn't just about moving data faster—it's about ensuring every decision made downstream is backed by trustworthy, well-structured information."
-          </p>
-          <p class="text-xs font-bold uppercase tracking-wider text-purple-600 mt-3">— Khadijah Hedrah</p>
-        </div>
-
-        <!-- 3 Structured Reflection Pillars -->
-        <div class="grid md:grid-cols-3 gap-5">
-          
-          <!-- Reflection Card 1 -->
-          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3.5">
-              <i data-lucide="lightbulb" class="w-5 h-5"></i>
-            </div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-500">01 • Key Takeaway</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">From Raw Mess to Structured Clarity</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
-              Through my database and ETL coursework, I realized that 70% of impactful analytics relies on thoughtful data modeling and schema validation before any dashboard is even built.
-            </p>
-          </div>
-
-          <!-- Reflection Card 2 -->
-          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center mb-3.5">
-              <i data-lucide="compass" class="w-5 h-5"></i>
-            </div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-600">02 • Overcoming Challenges</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">Debugging Complex Joins &amp; Pipelines</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
-              Handling inconsistent date formats, null values, and slow multi-table SQL queries pushed me to master indexing, query optimization, and modular Python error-handling scripts.
-            </p>
-          </div>
-
-          <!-- Reflection Card 3 -->
-          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center mb-3.5">
-              <i data-lucide="rocket" class="w-5 h-5"></i>
-            </div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">03 • Looking Ahead</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">Ready for Industry Collaboration</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
-              Entering my internship, I am eager to experience cloud-scale data workflows, collaborate with senior engineers on version-controlled pipelines, and contribute meaningful solutions.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- TAB 5 (SECOND LAST): EDUCATION BACKGROUND                 -->
+      <!-- TAB 4: EDUCATION BACKGROUND                               -->
       <!-- ========================================================= -->
       <section id="tab-education" class="tab-panel hidden">
         <div class="border-b border-purple-100 pb-5 mb-7">
@@ -482,9 +580,9 @@
                 <span class="text-xs font-semibold text-purple-600">Current</span>
               </div>
               <h3 class="font-serif text-2xl font-bold text-purple-950 mt-2">Bachelor of Computer Science (Data Engineering)</h3>
-              <p class="text-sm font-semibold text-purple-800">[Your University Name, e.g., Universiti Teknologi Malaysia (UTM)]</p>
+              <p class="text-sm font-semibold text-purple-800">Universiti Teknologi Malaysia (UTM) • Faculty of Computing</p>
               <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                Relevant Coursework: Database Management Systems (DBMS), Data Warehousing, Big Data Analytics, Cloud Computing, Data Structures &amp; Algorithms, and Machine Learning.
+                Relevant Coursework: SCST1133 Data Engineering Ecosystem, Database Management Systems (DBMS), Data Warehousing, Big Data Analytics, Data Structures &amp; Algorithms.
               </p>
             </div>
           </div>
@@ -519,6 +617,142 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5 (SECOND LAST): REFLECTION & SCST1133 JOURNEY        -->
+      <!-- ========================================================= -->
+      <section id="tab-reflection" class="tab-panel hidden">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-pink-500">SCST1133 Learning Journey &amp; CLO Growth</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Artifact Reflections &amp; Growth</h2>
+          </div>
+          <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full">
+            Topics • Artifacts • Course Summary
+          </span>
+        </div>
+
+        <!-- Part A: SCST1133 6 Topics & Conceptual Connections -->
+        <div class="mb-8">
+          <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">SCST1133 Topics &amp; Conceptual Connections</h3>
+          <p class="text-xs text-slate-600 mb-4">Connecting course foundations, tools, the data landscape, industry practice, lifecycle, acquisition, governance, ethics, and emerging areas.</p>
+          
+          <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+            <div class="bg-pink-50/40 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full">01 • Foundations</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Data Landscape &amp; Tools</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Understanding how data engineering roles, ecosystems, and foundational programming/database tools fit together.</p>
+            </div>
+
+            <div class="bg-purple-50/50 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">02 • Lifecycle</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Data Engineering Lifecycle</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Connecting generation, ingestion, storage, transformation, and serving across an end-to-end data pipeline.</p>
+            </div>
+
+            <div class="bg-emerald-50/40 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">03 • Acquisition</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Data Acquisition &amp; Quality</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Mastering dataset sourcing, collection methods, schema validation, and systematic data quality checks.</p>
+            </div>
+
+            <div class="bg-amber-50/40 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">04 • Industry</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Industry Talks &amp; Visit</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Relating real-world enterprise practices, cloud architectures, and engineering workflows to classroom theory.</p>
+            </div>
+
+            <div class="bg-sky-50/40 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">05 • Governance &amp; Ethics</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Governance, Privacy &amp; Ethics</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Applying data responsibility, privacy protection, security compliance, and ethical decision-making.</p>
+            </div>
+
+            <div class="bg-fuchsia-50/40 border border-purple-200/80 rounded-2xl p-4">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-700 bg-fuchsia-100 px-2.5 py-0.5 rounded-full">06 • Design &amp; Emerging</span>
+              <h4 class="font-serif text-lg font-bold text-purple-950 mt-2">Design Thinking &amp; Emerging Trends</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Connecting Figma prototyping, modern cloud/AI data trends, and future data engineering directions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Artifact Reflections (CLO & Growth) -->
+        <div class="mb-8">
+          <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">Artifact Reflections (CLO &amp; Growth)</h3>
+          <p class="text-xs text-slate-600 mb-4">What I contributed &amp; learned, data engineering concepts/tools applied, challenges overcome, CLO connection, and next improvements.</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white border border-pink-200 rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-serif text-lg font-bold text-purple-950">Design Thinking &amp; Figma Project</h4>
+                <span class="text-[10px] font-bold uppercase text-pink-700 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full">CLO • UI/UX</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Contributed to user journey mapping and interactive Figma wireframes. Translating user pain points into structured screens taught me how human-centered design shapes clean data collection interfaces.
+              </p>
+            </div>
+
+            <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-serif text-lg font-bold text-purple-950">Industry Talks × 3 &amp; Industry Visit</h4>
+                <span class="text-[10px] font-bold uppercase text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">CLO • Practice</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Synthesized insights from 3 speaker sessions and our industrial visit into structured reports and news articles, bridging academic concepts with real-world cloud pipelines and data governance.
+              </p>
+            </div>
+
+            <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-serif text-lg font-bold text-purple-950">Data Engineering Lifecycle Video</h4>
+                <span class="text-[10px] font-bold uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">CLO2 • Lifecycle</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Scripted and visualized how raw data flows from ingestion and validation into storage and analytics serving, strengthening my ability to communicate technical architectures clearly.
+              </p>
+            </div>
+
+            <div class="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-serif text-lg font-bold text-purple-950">Data Acquisition &amp; Coursework</h4>
+                <span class="text-[10px] font-bold uppercase text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">CLO • Quality</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Handled dataset sourcing, missing-value checks, and weekly concept quizzes—proving that 70% of reliable analytics depends on rigorous data validation before modeling begins.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part C: Course Learning Summary -->
+        <div class="bg-gradient-to-r from-purple-50 via-pink-50/60 to-violet-50/70 border border-purple-200 rounded-2xl p-5 sm:p-6">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full">Course Learning Summary</span>
+          <h3 class="font-serif text-2xl font-bold text-purple-950 mt-2 mb-4">What SCST1133 Changed &amp; Where I Go Next</h3>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-white/90 border border-pink-200/80 rounded-xl p-4">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-pink-600 mb-1">Knowledge &amp; Skills Gained</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Built practical foundations in C++, Python, SQL, spreadsheet validation, Figma prototyping, and collaborative GitHub workflows across SCST1133.
+              </p>
+            </div>
+
+            <div class="bg-white/90 border border-purple-200/80 rounded-xl p-4">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-purple-600 mb-1">Shift in Understanding</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Shifted from viewing data as isolated tables to understanding the complete Data Engineering Ecosystem—where governance, ethics, and pipeline reliability drive business decisions.
+              </p>
+            </div>
+
+            <div class="bg-white/90 border border-emerald-200/80 rounded-xl p-4">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 mb-1">Areas to Develop Further</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Next, I aim to deepen my hands-on mastery in cloud data warehouses, automated Apache Spark/Airflow ETL orchestration, and real-time analytics dashboards for my internship.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -762,7 +996,6 @@
       document.getElementById('pdf-iframe').src = '';
     }
 
-    // Close modal when clicking backdrop
     document.getElementById('pdf-modal').addEventListener('click', function(e) {
       if (e.target === this) closePdfModal();
     });
@@ -827,19 +1060,17 @@
     function filterAssignments(category, clickedBtn) {
       document.querySelectorAll('.assign-filter-btn').forEach(btn => {
         btn.classList.remove('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
-        btn.classList.add('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
+        btn.classList.add('bg-purple-50/80', 'text-purple-950', 'border-purple-200');
       });
 
       clickedBtn.classList.add('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
-      clickedBtn.classList.remove('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
+      clickedBtn.classList.remove('bg-purple-50/80', 'text-purple-950', 'border-purple-200');
 
       document.querySelectorAll('.assign-card').forEach(card => {
         if (category === 'all' || card.dataset.category === category) {
           card.classList.remove('hidden');
-          card.classList.add('flex');
         } else {
           card.classList.add('hidden');
-          card.classList.remove('flex');
         }
       });
     }
