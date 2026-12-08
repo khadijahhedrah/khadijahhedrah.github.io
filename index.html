@@ -3,42 +3,511 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
+  <title>Khadijah Hedrah — Data Engineering E-Portfolio</title>
+  
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Link ke fail style.css -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
-  </header>
+<body class="floral-bg min-h-screen py-8 md:py-12 px-4 sm:px-6 relative overflow-x-hidden flex flex-col items-center">
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+  <!-- Decorative Floating Botanical SVG Accents -->
+  <svg class="fixed top-6 left-6 w-28 h-28 text-purple-300/60 pointer-events-none float-slow z-0" viewBox="0 0 120 120" fill="none">
+    <path d="M60 15C65 35 85 45 105 45C85 55 75 75 75 95C65 75 45 65 25 65C45 55 55 35 60 15Z" stroke="currentColor" stroke-width="1.5" fill="rgba(233,213,255,0.25)"/>
+    <circle cx="62" cy="56" r="5" fill="#d8b4fe"/>
+    <path d="M25 25C35 30 40 40 35 50C28 42 22 35 25 25Z" stroke="currentColor" stroke-width="1.2"/>
+  </svg>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+  <svg class="fixed bottom-8 right-8 w-36 h-36 text-purple-300/60 pointer-events-none float-slow z-0" style="animation-delay: 2s;" viewBox="0 0 150 150" fill="none">
+    <path d="M30 120C50 90 80 70 120 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M60 95C45 80 50 60 70 65C72 80 68 90 60 95Z" stroke="currentColor" stroke-width="1.3" fill="rgba(243,232,255,0.4)"/>
+    <path d="M85 75C105 75 115 90 95 100C85 95 82 85 85 75Z" stroke="currentColor" stroke-width="1.3" fill="rgba(243,232,255,0.4)"/>
+    <path d="M100 55C90 38 102 25 116 36C116 48 108 53 100 55Z" stroke="currentColor" stroke-width="1.3" fill="rgba(243,232,255,0.4)"/>
+  </svg>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+  <!-- Main Binder Container -->
+  <div class="w-full max-w-4xl relative z-10 my-auto">
+    
+    <!-- Top Mini Status Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
+      <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-purple-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-purple-800 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Open for Data Engineering Internship</span>
+      </div>
+      <div class="text-xs font-medium text-purple-700/80 bg-white/70 px-3 py-1 rounded-full border border-purple-100">
+        Portfolio Dossier • 2026
+      </div>
+    </div>
 
-  <footer><p>© 2026 Your Name</p></footer>
+    <!-- Folder Tabs Row -->
+    <div class="flex flex-wrap items-end gap-1.5 sm:gap-2 px-3 sm:px-6">
+      <button onclick="openFolderTab('tab-profile')" id="btn-tab-profile" class="folder-tab active bg-white border-t border-x border-purple-200 px-4 sm:px-6 py-3 rounded-t-2xl text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2 shadow-sm">
+        <i data-lucide="user-circle" class="w-4 h-4 text-purple-600"></i>
+        <span>01. Profile & Photo</span>
+      </button>
+
+      <button onclick="openFolderTab('tab-projects')" id="btn-tab-projects" class="folder-tab bg-purple-100/90 hover:bg-purple-100 border-t border-x border-purple-200 px-4 sm:px-6 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+        <i data-lucide="database" class="w-4 h-4 text-purple-600"></i>
+        <span>02. Data Projects</span>
+      </button>
+
+      <button onclick="openFolderTab('tab-education')" id="btn-tab-education" class="folder-tab bg-fuchsia-100/80 hover:bg-fuchsia-100 border-t border-x border-purple-200 px-4 sm:px-6 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+        <i data-lucide="graduation-cap" class="w-4 h-4 text-fuchsia-600"></i>
+        <span>03. Education</span>
+      </button>
+
+      <button onclick="openFolderTab('tab-contact')" id="btn-tab-contact" class="folder-tab bg-violet-100/80 hover:bg-violet-100 border-t border-x border-purple-200 px-4 sm:px-6 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+        <i data-lucide="send" class="w-4 h-4 text-violet-600"></i>
+        <span>04. Contact & Links</span>
+      </button>
+    </div>
+
+    <!-- Main Folder Sheet Body -->
+    <div class="bg-white/95 backdrop-blur-md border border-purple-200 rounded-3xl shadow-xl shadow-purple-200/50 p-6 sm:p-10 md:p-12 relative overflow-hidden">
+      
+      <!-- Subtle Corner Botanical Watermark inside sheet -->
+      <svg class="absolute -top-6 -right-6 w-44 h-44 text-purple-100 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="130" cy="70" r="55" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M130 25C136 48 152 64 175 70C152 76 136 92 130 115C124 92 108 76 85 70C108 64 124 48 130 25Z" fill="currentColor" opacity="0.5"/>
+        <circle cx="130" cy="70" r="10" fill="#e9d5ff"/>
+      </svg>
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: PROFILE & PHOTO                                    -->
+      <!-- ========================================================= -->
+      <div id="tab-profile" class="tab-panel block">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          
+          <!-- Profile Photo Upload / Preview Area -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <label for="profile-upload" class="group cursor-pointer relative block">
+              <!-- Decorative Floral Halo behind photo -->
+              <div class="absolute -inset-2.5 rounded-[2rem] bg-gradient-to-tr from-purple-200 via-fuchsia-100 to-violet-200 rotate-3 group-hover:rotate-6 transition-transform duration-300"></div>
+              
+              <div class="relative w-56 h-64 sm:w-60 sm:h-72 rounded-[1.75rem] bg-purple-50 border-2 border-white shadow-md overflow-hidden flex flex-col items-center justify-center text-center p-4">
+                <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover absolute inset-0">
+                
+                <div id="profile-placeholder" class="flex flex-col items-center">
+                  <div class="w-16 h-16 rounded-full bg-white shadow-sm border border-purple-100 flex items-center justify-center text-purple-500 mb-3 group-hover:scale-110 transition-transform">
+                    <i data-lucide="camera" class="w-7 h-7"></i>
+                  </div>
+                  <p class="text-sm font-bold text-purple-950">Add Your Photo</p>
+                  <p class="text-xs text-purple-600/80 mt-1 px-2">Click here to preview your profile picture</p>
+                </div>
+
+                <!-- Hover overlay -->
+                <div class="absolute inset-0 bg-purple-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="bg-white text-purple-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">Change Photo</span>
+                </div>
+              </div>
+              <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="previewProfileImage(event)">
+            </label>
+
+            <!-- Quick Social Pills below photo -->
+            <div class="flex items-center gap-2.5 mt-5">
+              <a href="https://linkedin.com" target="_blank" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-600"></i> LinkedIn
+              </a>
+              <a href="https://github.com" target="_blank" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-purple-600"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Bio & Core Skills -->
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-purple-500 mb-1">Data Engineering Student</p>
+              <h1 class="font-serif text-4xl sm:text-5xl font-bold text-purple-950 leading-tight">
+                Khadijah Hedrah
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Hello! I am a Data Engineering undergraduate passionate about designing clean data pipelines, structuring relational and dimensional databases, and transforming raw datasets into actionable insights. Currently seeking an <strong class="text-purple-900 font-semibold">Industrial Training (Internship)</strong> opportunity to contribute to real-world data ecosystems.
+            </p>
+
+            <!-- Technical Stack Pills -->
+            <div class="pt-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Technical Toolkit
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Python</span>
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">SQL (PostgreSQL / MySQL)</span>
+                <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">ETL Pipelines</span>
+                <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">Data Warehousing</span>
+                <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Apache Spark</span>
+                <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Power BI</span>
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Git & Docker</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-3 flex flex-wrap gap-3">
+              <button onclick="openFolderTab('tab-projects')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-purple-200 transition inline-flex items-center gap-2">
+                <span>Explore My Projects</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="openFolderTab('tab-education')" class="bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+                Academic Background
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: DATA ENGINEERING PROJECTS                          -->
+      <!-- ========================================================= -->
+      <div id="tab-projects" class="tab-panel hidden">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Selected Works</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Data Engineering Projects</h2>
+          </div>
+          <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
+            Click any card for architecture details
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          
+          <!-- Project Card 1 -->
+          <div onclick="openProjectModal(0)" class="group cursor-pointer bg-gradient-to-b from-purple-50/70 to-white border border-purple-200/90 hover:border-purple-400 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <i data-lucide="workflow" class="w-5 h-5"></i>
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 bg-white border border-purple-100 px-2.5 py-0.5 rounded-full">ETL Pipeline</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Automated Retail ETL Pipeline</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                End-to-end Python & SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-[10px] font-semibold bg-purple-100/70 text-purple-800 px-2 py-0.5 rounded">Python</span>
+                <span class="text-[10px] font-semibold bg-purple-100/70 text-purple-800 px-2 py-0.5 rounded">SQL</span>
+              </div>
+              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">Details →</span>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div onclick="openProjectModal(1)" class="group cursor-pointer bg-gradient-to-b from-fuchsia-50/60 to-white border border-purple-200/90 hover:border-purple-400 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <i data-lucide="layers" class="w-5 h-5"></i>
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-700 bg-white border border-fuchsia-100 px-2.5 py-0.5 rounded-full">Data Warehouse</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Healthcare Star Schema DWH</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Designed a dimensional Star Schema warehouse unifying patient visits and pharmacy inventory across three hospital databases.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-[10px] font-semibold bg-fuchsia-100/70 text-fuchsia-800 px-2 py-0.5 rounded">MySQL</span>
+                <span class="text-[10px] font-semibold bg-fuchsia-100/70 text-fuchsia-800 px-2 py-0.5 rounded">Power BI</span>
+              </div>
+              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">Details →</span>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div onclick="openProjectModal(2)" class="group cursor-pointer bg-gradient-to-b from-violet-50/70 to-white border border-purple-200/90 hover:border-purple-400 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-white border border-violet-100 px-2.5 py-0.5 rounded-full">Big Data</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Social Sentiment Stream</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Processed 10,000+ social media posts using Python APIs and NLP tokenization to track real-time public brand sentiment.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="text-[10px] font-semibold bg-violet-100/70 text-violet-800 px-2 py-0.5 rounded">Pandas</span>
+                <span class="text-[10px] font-semibold bg-violet-100/70 text-violet-800 px-2 py-0.5 rounded">REST API</span>
+              </div>
+              <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">Details →</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: EDUCATION JOURNEY (SECONDARY TO UNIVERSITY)        -->
+      <!-- ========================================================= -->
+      <div id="tab-education" class="tab-panel hidden">
+        <div class="border-b border-purple-100 pb-5 mb-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Academic Journey</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Education Background</h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-purple-200 space-y-7">
+          
+          <!-- University -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-purple-600 ring-4 ring-purple-100"></span>
+            <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-white px-3 py-0.5 rounded-full border border-purple-200">2023 – Present (University)</span>
+                <span class="text-xs font-semibold text-purple-600">Current</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-purple-950 mt-2">Bachelor of Computer Science (Data Engineering)</h3>
+              <p class="text-sm font-semibold text-purple-800">[Your University Name]</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                Relevant Coursework: Database Management Systems (DBMS), Data Warehousing, Big Data Analytics, Cloud Computing, Data Structures & Algorithms, and Machine Learning.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pre-University / Foundation / Matriculation -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-fuchsia-400 ring-4 ring-fuchsia-100"></span>
+            <div class="bg-white border border-purple-200/80 rounded-2xl p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700 bg-fuchsia-50 px-3 py-0.5 rounded-full border border-fuchsia-200">2022 – 2023 (Pre-University)</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-purple-950 mt-2">Foundation in Physical Science / Matriculation</h3>
+              <p class="text-sm font-semibold text-purple-800">[Your Matriculation College / Foundation Centre]</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                Focused on Mathematics, Computer Science fundamentals, and analytical problem-solving.
+              </p>
+            </div>
+          </div>
+
+          <!-- Secondary School (SMK) -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-violet-400 ring-4 ring-violet-100"></span>
+            <div class="bg-white border border-purple-200/80 rounded-2xl p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-700 bg-violet-50 px-3 py-0.5 rounded-full border border-violet-200">2017 – 2021 (Secondary School)</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-purple-950 mt-2">Sijil Pelajaran Malaysia (SPM) — Pure Science Stream</h3>
+              <p class="text-sm font-semibold text-purple-800">[Your Secondary School Name (SMK)]</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                Completed secondary education with strong performance in Additional Mathematics, Modern Mathematics, and Science subjects.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: CONTACT & LINKS                                    -->
+      <!-- ========================================================= -->
+      <div id="tab-contact" class="tab-panel hidden">
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+          
+          <div class="md:col-span-5 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Get In Touch</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950">Let's Connect</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Interested in discussing Data Engineering internship opportunities or academic collaborations? Feel free to reach out via LinkedIn, GitHub, or email.
+            </p>
+
+            <div class="space-y-2.5 pt-2">
+              <a href="https://linkedin.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+                  <i data-lucide="linkedin" class="w-4 h-4 text-purple-600"></i> LinkedIn Profile
+                </span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-purple-500"></i>
+              </a>
+
+              <a href="https://github.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+                  <i data-lucide="github" class="w-4 h-4 text-purple-600"></i> GitHub Repositories
+                </span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-purple-500"></i>
+              </a>
+
+              <button onclick="copyEmailAddress()" class="w-full flex items-center justify-between p-3 rounded-xl bg-fuchsia-50 hover:bg-fuchsia-100 border border-fuchsia-200 text-purple-950 transition">
+                <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+                  <i data-lucide="mail" class="w-4 h-4 text-fuchsia-600"></i> khadijah.hedrah@email.com
+                </span>
+                <span id="copy-badge" class="text-[11px] font-bold bg-white px-2 py-0.5 rounded text-fuchsia-700 border border-fuchsia-200">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-purple-50/60 border border-purple-200/80 rounded-2xl p-6">
+            <h3 class="font-serif text-xl font-bold text-purple-950 mb-4">Send a Quick Message</h3>
+            <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-purple-900 mb-1">Your Name</label>
+                <input type="text" required placeholder="e.g., Sarah Ahmad" class="w-full px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:border-purple-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-900 mb-1">Email Address</label>
+                <input type="email" required placeholder="sarah@company.com" class="w-full px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:border-purple-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-purple-900 mb-1">Message</label>
+                <textarea rows="3" required placeholder="Hello Khadijah, we would like to invite you for an internship interview..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:border-purple-500"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold py-2.5 rounded-xl shadow-md shadow-purple-200 transition">
+                Send Message
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Note -->
+    <div class="text-center mt-5 text-xs text-purple-800/70 font-medium">
+      © 2026 Khadijah Hedrah • Data Engineering E-Portfolio
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/30 backdrop-blur-sm p-4">
+    <div class="bg-white border border-purple-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeSlide_0.25s_ease]">
+      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-800 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <span id="modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full"></span>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-purple-950 mt-3"></h3>
+      <p id="modal-desc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+      
+      <div class="mt-4 bg-purple-50/80 border border-purple-100 rounded-2xl p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-1.5">Data Pipeline & Impact</p>
+        <p id="modal-impact" class="text-xs sm:text-sm text-purple-950 leading-relaxed"></p>
+      </div>
+
+      <div id="modal-tools" class="flex flex-wrap gap-2 mt-4"></div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeProjectModal()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Folder Tab Switching Logic
+    function openFolderTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+      });
+
+      const activePanel = document.getElementById(tabId);
+      activePanel.classList.remove('hidden');
+      activePanel.classList.add('block');
+
+      document.querySelectorAll('.folder-tab').forEach(btn => {
+        btn.classList.remove('active', 'bg-white', 'font-bold', 'text-purple-950', 'shadow-sm', 'py-3');
+        btn.classList.add('py-2.5', 'font-semibold', 'text-purple-800');
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('active', 'bg-white', 'font-bold', 'text-purple-950', 'shadow-sm', 'py-3');
+      activeBtn.classList.remove('py-2.5', 'font-semibold', 'text-purple-800');
+    }
+
+    // Profile Image Live Preview
+    function previewProfileImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('profile-preview-img');
+        const placeholder = document.getElementById('profile-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Project Details Modal Data
+    const projectDetails = [
+      {
+        tag: "ETL Pipeline",
+        title: "Automated Retail ETL Pipeline",
+        desc: "Built an automated Extract, Transform, and Load (ETL) workflow in Python to ingest daily raw CSV sales exports, standardize date/currency formats, remove duplicate entries, and load clean records into a relational PostgreSQL database.",
+        impact: "Reduced manual data cleaning time by 60% and eliminated schema mismatch errors prior to BI reporting.",
+        tools: ["Python", "Pandas", "PostgreSQL", "SQL", "Cron Automation"]
+      },
+      {
+        tag: "Data Warehouse",
+        title: "Healthcare Star Schema DWH",
+        desc: "Designed a dimensional Star Schema data warehouse comprising central Fact tables (patient visits & prescriptions) linked to Dimension tables (patients, doctors, departments, and time) from three disparate hospital databases.",
+        impact: "Accelerated monthly operational reporting queries and enabled interactive KPI tracking in Power BI.",
+        tools: ["MySQL", "Star Schema", "ERD Modeling", "Power BI"]
+      },
+      {
+        tag: "Big Data & API",
+        title: "Social Sentiment Stream",
+        desc: "Collected and processed over 10,000 public social media posts using Python REST APIs, performing text normalization, stop-word removal, and sentiment scoring to evaluate brand perception trends.",
+        impact: "Delivered visual trend insights highlighting peak engagement windows and key customer feedback themes.",
+        tools: ["Python", "REST API", "Pandas", "NLP Basics", "Jupyter"]
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectDetails[index];
+      document.getElementById('modal-tag').textContent = p.tag;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-impact').textContent = p.impact;
+      
+      const toolsContainer = document.getElementById('modal-tools');
+      toolsContainer.innerHTML = p.tools.map(t => 
+        `<span class="px-2.5 py-1 bg-purple-50 border border-purple-200 text-purple-900 rounded-lg text-xs font-semibold">${t}</span>`
+      ).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Copy Email Helper
+    function copyEmailAddress() {
+      navigator.clipboard.writeText("khadijah.hedrah@email.com");
+      const badge = document.getElementById('copy-badge');
+      badge.textContent = "Copied!";
+      setTimeout(() => badge.textContent = "Copy", 2000);
+    }
+
+    // Contact Form Submit Feedback
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      alert("Thank you! Your message for Khadijah Hedrah has been recorded.");
+      e.target.reset();
+    }
+  </script>
 </body>
 </html>
