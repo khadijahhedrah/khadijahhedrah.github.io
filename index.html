@@ -104,7 +104,6 @@
               
               <!-- Organic Round Blob Frame -->
               <div class="profile-blob-frame relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center overflow-hidden shadow-lg shadow-purple-200/60 transition-transform duration-300 group-hover:scale-[1.03]">
-                <!-- TIP: To permanently display your photo, put 'khadijah.jpg' in your folder, set src="khadijah.jpg", remove 'hidden' below, and add 'hidden' to profile-placeholder -->
                 <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover object-top absolute inset-0">
                 
                 <!-- Center Placeholder Text -->
@@ -241,7 +240,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 2: PROJECTS (INTERACTIVE FOLDER CARDS WITH '+' BUTTON) -->
+      <!-- TAB 2: PROJECTS (FLOATING FOLDER CARDS WITH '+' BUTTON)   -->
       <!-- ========================================================= -->
       <section id="tab-projects" class="tab-panel hidden">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-9">
@@ -251,14 +250,14 @@
           </div>
           <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
             <i data-lucide="folder-open" class="w-3.5 h-3.5 text-purple-600"></i>
-            Hover to peek • Click + to explore project
+            Hover to float • Click + to explore project
           </span>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 pt-3">
 
           <!-- Folder Card 1 -->
-          <article onclick="openProjectModal(0)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
+          <article onclick="openProjectModal(0)" class="drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-purple-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-fuchsia-200 to-indigo-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-purple-950/80">PROJECT 01 • ETL</span>
@@ -287,7 +286,7 @@
           </article>
 
           <!-- Folder Card 2 -->
-          <article onclick="openProjectModal(1)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
+          <article onclick="openProjectModal(1)" class="drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-fuchsia-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-pink-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-950/80">PROJECT 02 • DWH</span>
@@ -316,7 +315,7 @@
           </article>
 
           <!-- Folder Card 3 -->
-          <article onclick="openProjectModal(2)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-violet-200/70">
+          <article onclick="openProjectModal(2)" class="drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-indigo-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-indigo-300 via-violet-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-950/80">PROJECT 03 • API</span>
@@ -348,13 +347,13 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 3: ASSIGNMENTS (INTERACTIVE FOLDER CARDS WITH '+')    -->
+      <!-- TAB 3: ASSIGNMENTS (FLOATING FOLDER CARDS WITH '+')       -->
       <!-- ========================================================= -->
       <section id="tab-assignments" class="tab-panel hidden">
         <div class="text-center max-w-2xl mx-auto mb-6">
           <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">SCST1133 • Selected Work &amp; Evidence</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Course Artifacts &amp; Deliverables</h2>
-          <p class="text-xs text-slate-600 mt-1">Hover over any folder to peek inside • Click <strong class="text-purple-800">+</strong> to open PDF reports, posters, slides, or video evidence.</p>
+          <p class="text-xs text-slate-600 mt-1">Hover over any folder to float &amp; peek inside • Click <strong class="text-purple-800">+</strong> to open PDF reports, posters, slides, or video evidence.</p>
         </div>
 
         <!-- Category Filter Pills -->
@@ -379,11 +378,11 @@
           </button>
         </div>
 
-        <!-- 6 Course Artifacts Grid (Folder-Style Cards with '+' Button) -->
+        <!-- 6 Course Artifacts Grid (Floating Folder-Style Cards with '+' Button) -->
         <div class="grid md:grid-cols-3 gap-6 pt-3">
 
           <!-- 1. Design Thinking & Figma Project -->
-          <article data-category="figma" onclick="openPdfModal('Design Thinking & Figma Project', 'design_thinking_figma.pdf', 'Problem statement, user empathy map, interactive Figma prototype screens, presentation slides, and team role contribution.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-pink-200/70">
+          <article data-category="figma" onclick="openPdfModal('Design Thinking & Figma Project', 'design_thinking_figma.pdf', 'Problem statement, user empathy map, interactive Figma prototype screens, presentation slides, and team role contribution.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-pink-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-pink-300 via-rose-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-pink-950/80">PDF • FIGMA • VIDEO</span>
@@ -412,7 +411,7 @@
           </article>
 
           <!-- 2. Industry Talks x 3 -->
-          <article data-category="talks" onclick="openPdfModal('Industry Talks × 3 (Reports, Posters & News)', 'industry_talks_x3.pdf', 'Consolidated summary of all 3 distinguished speaker sessions, analytical posters, news write-ups, and key industry lessons.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
+          <article data-category="talks" onclick="openPdfModal('Industry Talks × 3 (Reports, Posters & News)', 'industry_talks_x3.pdf', 'Consolidated summary of all 3 distinguished speaker sessions, analytical posters, news write-ups, and key industry lessons.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-purple-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-indigo-200 to-violet-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-purple-950/80">REPORT • POSTER • NEWS</span>
@@ -441,7 +440,7 @@
           </article>
 
           <!-- 3. Industry Visit (News & Evidence) -->
-          <article data-category="visit" onclick="openPdfModal('Industry Visit (News & Evidence)', 'industry_visit_report.pdf', 'Approved industrial visit photographs, official news article report, workflow observations, and professional insights.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-amber-200/70">
+          <article data-category="visit" onclick="openPdfModal('Industry Visit (News & Evidence)', 'industry_visit_report.pdf', 'Approved industrial visit photographs, official news article report, workflow observations, and professional insights.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-amber-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-amber-300 via-orange-200 to-yellow-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-950/80">NEWS • PHOTOS • PDF</span>
@@ -470,7 +469,7 @@
           </article>
 
           <!-- 4. Data Engineering Lifecycle Video -->
-          <article data-category="video" onclick="openPdfModal('Data Engineering Lifecycle Video & Storyboard', 'lifecycle_video_storyboard.pdf', 'Lifecycle video storyboard, presentation slides, and architectural explanation of generation, ingestion, storage, transformation, and serving.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-emerald-200/70">
+          <article data-category="video" onclick="openPdfModal('Data Engineering Lifecycle Video & Storyboard', 'lifecycle_video_storyboard.pdf', 'Lifecycle video storyboard, presentation slides, and architectural explanation of generation, ingestion, storage, transformation, and serving.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-emerald-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-emerald-300 via-teal-200 to-green-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-950/80">VIDEO • STORYBOARD • PDF</span>
@@ -499,7 +498,7 @@
           </article>
 
           <!-- 5. Data Acquisition & Presentation -->
-          <article data-category="data" onclick="openPdfModal('Data Acquisition & Presentation', 'data_acquisition_slides.pdf', 'Dataset sourcing methodology, collection tools, data validation & quality checks, and analytical presentation slides.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-sky-200/70">
+          <article data-category="data" onclick="openPdfModal('Data Acquisition & Presentation', 'data_acquisition_slides.pdf', 'Dataset sourcing methodology, collection tools, data validation & quality checks, and analytical presentation slides.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-sky-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-sky-950/80">DATASET • SLIDES • PDF</span>
@@ -528,7 +527,7 @@
           </article>
 
           <!-- 6. Quiz & Concept Checkpoints -->
-          <article data-category="data" onclick="openPdfModal('Quiz & Concept Checkpoints', 'quiz_study_notes.pdf', 'Key data engineering concepts reinforced through weekly quizzes, peer review notes, and structured study checkpoints.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
+          <article data-category="data" onclick="openPdfModal('Quiz & Concept Checkpoints', 'quiz_study_notes.pdf', 'Key data engineering concepts reinforced through weekly quizzes, peer review notes, and structured study checkpoints.')" class="assign-card drive-folder-card cursor-pointer group shadow-md">
             <div class="drive-folder-tab bg-fuchsia-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-purple-200 to-pink-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
               <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-950/80">SUMMARY • PDF</span>
@@ -995,7 +994,6 @@
       document.getElementById('pdf-iframe').src = '';
     }
 
-    // Close modal when clicking backdrop
     document.getElementById('pdf-modal').addEventListener('click', function(e) {
       if (e.target === this) closePdfModal();
     });
@@ -1060,11 +1058,11 @@
     function filterAssignments(category, clickedBtn) {
       document.querySelectorAll('.assign-filter-btn').forEach(btn => {
         btn.classList.remove('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
-        btn.classList.add('bg-purple-50/80', 'text-purple-950', 'border-purple-200');
+        btn.classList.add('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
       });
 
       clickedBtn.classList.add('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
-      clickedBtn.classList.remove('bg-purple-50/80', 'text-purple-950', 'border-purple-200');
+      clickedBtn.classList.remove('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
 
       document.querySelectorAll('.assign-card').forEach(card => {
         if (category === 'all' || card.dataset.category === category) {
