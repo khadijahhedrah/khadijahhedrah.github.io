@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Khadijah Hedrah — Data Engineering E-Portfolio</title>
-  
-  <!-- Tailwind CSS & Icons -->
+
+  <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Link to style.css -->
+
+  <!-- Link to external style.css -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="floral-bg min-h-screen py-8 md:py-12 px-4 sm:px-6 relative overflow-x-hidden flex flex-col items-center">
+<body class="floral-bg min-h-screen py-8 md:py-12 px-4 sm:px-6 relative overflow-x-hidden flex flex-col items-center selection:bg-purple-200 selection:text-purple-950">
 
   <!-- Decorative Floating Botanical SVG Accents -->
   <svg class="fixed top-6 left-6 w-28 h-28 text-purple-300/60 pointer-events-none float-slow z-0" viewBox="0 0 120 120" fill="none">
@@ -33,8 +35,8 @@
 
   <!-- Main Binder Container -->
   <div class="w-full max-w-5xl relative z-10 my-auto">
-    
-    <!-- Top Mini Status Bar -->
+
+    <!-- 1. Top Status Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
       <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur-sm border border-purple-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-purple-800 shadow-sm">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -45,39 +47,44 @@
       </div>
     </div>
 
-    <!-- Folder Tabs Row -->
-    <div class="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-5">
-      <button onclick="openFolderTab('tab-profile')" id="btn-tab-profile" class="folder-tab active bg-white border-t border-x border-purple-200 px-3.5 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2 shadow-sm">
+    <!-- 2. Six Interactive Folder Tabs -->
+    <nav aria-label="Portfolio Folder Tabs" class="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-5">
+      <button onclick="openFolderTab('tab-profile')" id="btn-tab-profile" class="folder-tab active bg-white border-t border-x border-purple-200 px-3 sm:px-4 py-3 rounded-t-2xl text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-1.5 shadow-sm">
         <i data-lucide="user-circle" class="w-4 h-4 text-purple-600"></i>
         <span>01. About Me</span>
       </button>
 
-      <button onclick="openFolderTab('tab-projects')" id="btn-tab-projects" class="folder-tab bg-purple-100/90 hover:bg-purple-100 border-t border-x border-purple-200 px-3.5 sm:px-5 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+      <button onclick="openFolderTab('tab-projects')" id="btn-tab-projects" class="folder-tab bg-purple-100/90 hover:bg-purple-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="folder-kanban" class="w-4 h-4 text-purple-600"></i>
-        <span>02. Projects (PDF)</span>
+        <span>02. Projects</span>
       </button>
 
-      <button onclick="openFolderTab('tab-assignments')" id="btn-tab-assignments" class="folder-tab bg-fuchsia-100/80 hover:bg-fuchsia-100 border-t border-x border-purple-200 px-3.5 sm:px-5 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+      <button onclick="openFolderTab('tab-assignments')" id="btn-tab-assignments" class="folder-tab bg-fuchsia-100/80 hover:bg-fuchsia-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="book-open-check" class="w-4 h-4 text-fuchsia-600"></i>
         <span>03. Assignments</span>
       </button>
 
+      <button onclick="openFolderTab('tab-reflection')" id="btn-tab-reflection" class="folder-tab bg-pink-100/80 hover:bg-pink-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-pink-600"></i>
+        <span>04. Reflection</span>
+      </button>
+
       <!-- SECOND LAST TAB: EDUCATION -->
-      <button onclick="openFolderTab('tab-education')" id="btn-tab-education" class="folder-tab bg-indigo-100/80 hover:bg-indigo-100 border-t border-x border-purple-200 px-3.5 sm:px-5 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+      <button onclick="openFolderTab('tab-education')" id="btn-tab-education" class="folder-tab bg-indigo-100/80 hover:bg-indigo-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-600"></i>
-        <span>04. Education</span>
+        <span>05. Education</span>
       </button>
 
       <!-- LAST TAB: CV & CONTACT -->
-      <button onclick="openFolderTab('tab-cv-contact')" id="btn-tab-cv-contact" class="folder-tab bg-violet-100/80 hover:bg-violet-100 border-t border-x border-purple-200 px-3.5 sm:px-5 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-2">
+      <button onclick="openFolderTab('tab-cv-contact')" id="btn-tab-cv-contact" class="folder-tab bg-violet-100/80 hover:bg-violet-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="file-text" class="w-4 h-4 text-violet-600"></i>
-        <span>05. CV & Contact</span>
+        <span>06. CV &amp; Contact</span>
       </button>
-    </div>
+    </nav>
 
     <!-- Main Folder Sheet Body -->
-    <div class="bg-white/95 backdrop-blur-md border border-purple-200 rounded-3xl shadow-xl shadow-purple-200/50 p-6 sm:p-10 md:p-12 relative overflow-hidden">
-      
+    <main class="bg-white/95 backdrop-blur-md border border-purple-200 rounded-3xl shadow-xl shadow-purple-200/50 p-6 sm:p-10 md:p-12 relative overflow-hidden">
+
       <!-- Subtle Corner Botanical Watermark inside sheet -->
       <svg class="absolute -top-6 -right-6 w-44 h-44 text-purple-100 pointer-events-none" viewBox="0 0 200 200" fill="none">
         <circle cx="130" cy="70" r="55" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -88,7 +95,7 @@
       <!-- ========================================================= -->
       <!-- TAB 1: ABOUT ME & ORGANIC ROUND PROFILE PHOTO             -->
       <!-- ========================================================= -->
-      <div id="tab-profile" class="tab-panel block">
+      <section id="tab-profile" class="tab-panel block">
         <div class="grid md:grid-cols-12 gap-8 items-center">
           
           <!-- Profile Photo Area (Organic Round Blob Style) -->
@@ -123,10 +130,10 @@
 
             <!-- Social Pills -->
             <div class="flex items-center gap-2.5 mt-4">
-              <a href="https://linkedin.com" target="_blank" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
                 <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-600"></i> LinkedIn
               </a>
-              <a href="https://github.com" target="_blank" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
                 <i data-lucide="github" class="w-3.5 h-3.5 text-purple-600"></i> GitHub
               </a>
             </div>
@@ -153,7 +160,7 @@
             <!-- Technical Stack Pills -->
             <div class="pt-1">
               <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2 flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Core Skills & Tools
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Core Skills &amp; Tools
               </p>
               <div class="flex flex-wrap gap-2">
                 <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Python</span>
@@ -162,7 +169,7 @@
                 <span class="px-3 py-1 bg-fuchsia-50 border border-fuchsia-200/80 text-fuchsia-900 rounded-lg text-xs font-semibold">Data Warehousing</span>
                 <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Apache Spark</span>
                 <span class="px-3 py-1 bg-violet-50 border border-violet-200/80 text-violet-900 rounded-lg text-xs font-semibold">Power BI</span>
-                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Git & GitHub</span>
+                <span class="px-3 py-1 bg-purple-50 border border-purple-200/80 text-purple-900 rounded-lg text-xs font-semibold">Git &amp; GitHub</span>
               </div>
             </div>
 
@@ -180,37 +187,37 @@
           </div>
 
         </div>
-      </div>
+      </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 2: PROJECTS (CLICK TO OPEN PDF DIRECTLY)              -->
+      <!-- TAB 2: PROJECTS (CLEAN PROJECT SHOWCASE & DETAILS MODAL)  -->
       <!-- ========================================================= -->
-      <div id="tab-projects" class="tab-panel hidden">
+      <section id="tab-projects" class="tab-panel hidden">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-7">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Selected Works</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Data Engineering Projects</h2>
           </div>
           <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-purple-600"></i>
-            Click any project to open its PDF report
+            <i data-lucide="cpu" class="w-3.5 h-3.5 text-purple-600"></i>
+            Click any project to explore architecture &amp; impact
           </span>
         </div>
 
         <div class="grid md:grid-cols-3 gap-5">
-          
-          <!-- Project Card 1 -> Opens project1.pdf -->
-          <div onclick="openPdfModal('Automated Retail ETL Pipeline', 'project1.pdf', 'End-to-end Python & SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.')" class="group cursor-pointer bg-gradient-to-b from-purple-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+
+          <!-- Project Card 1 -->
+          <article onclick="openProjectModal(0)" class="group cursor-pointer bg-gradient-to-b from-purple-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <i data-lucide="workflow" class="w-5 h-5"></i>
                 </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full">PDF Report</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full">ETL Pipeline</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Automated Retail ETL Pipeline</h3>
               <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                End-to-end Python & SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.
+                End-to-end Python &amp; SQL pipeline extracting raw CSV sales logs, cleansing anomalies, and loading structured records into PostgreSQL.
               </p>
             </div>
             <div class="mt-5 pt-3 border-t border-purple-100 flex items-center justify-between">
@@ -219,19 +226,19 @@
                 <span class="text-[10px] font-semibold bg-purple-100/70 text-purple-800 px-2 py-0.5 rounded">SQL</span>
               </div>
               <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Open PDF <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
               </span>
             </div>
-          </div>
+          </article>
 
-          <!-- Project Card 2 -> Opens project2.pdf -->
-          <div onclick="openPdfModal('Healthcare Star Schema DWH', 'project2.pdf', 'Designed a dimensional Star Schema warehouse unifying patient visits and pharmacy inventory across three hospital databases.')" class="group cursor-pointer bg-gradient-to-b from-fuchsia-50/60 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+          <!-- Project Card 2 -->
+          <article onclick="openProjectModal(1)" class="group cursor-pointer bg-gradient-to-b from-fuchsia-50/60 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <i data-lucide="layers" class="w-5 h-5"></i>
                 </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-700 bg-white border border-fuchsia-200 px-2.5 py-0.5 rounded-full">PDF Report</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-700 bg-white border border-fuchsia-200 px-2.5 py-0.5 rounded-full">Data Warehouse</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Healthcare Star Schema DWH</h3>
               <p class="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -244,19 +251,19 @@
                 <span class="text-[10px] font-semibold bg-fuchsia-100/70 text-fuchsia-800 px-2 py-0.5 rounded">Power BI</span>
               </div>
               <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Open PDF <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
               </span>
             </div>
-          </div>
+          </article>
 
-          <!-- Project Card 3 -> Opens project3.pdf -->
-          <div onclick="openPdfModal('Social Sentiment Stream', 'project3.pdf', 'Processed 10,000+ social media posts using Python APIs and NLP tokenization to track real-time public brand sentiment.')" class="group cursor-pointer bg-gradient-to-b from-violet-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
+          <!-- Project Card 3 -->
+          <article onclick="openProjectModal(2)" class="group cursor-pointer bg-gradient-to-b from-violet-50/70 to-white border border-purple-200/90 hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:shadow-purple-100 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
                 </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-white border border-violet-200 px-2.5 py-0.5 rounded-full">PDF Report</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-white border border-violet-200 px-2.5 py-0.5 rounded-full">Big Data</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-purple-950 group-hover:text-purple-700 transition">Social Sentiment Stream</h3>
               <p class="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -269,21 +276,21 @@
                 <span class="text-[10px] font-semibold bg-violet-100/70 text-violet-800 px-2 py-0.5 rounded">REST API</span>
               </div>
               <span class="text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Open PDF <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
               </span>
             </div>
-          </div>
+          </article>
 
         </div>
-      </div>
+      </section>
 
       <!-- ========================================================= -->
       <!-- TAB 3: ASSIGNMENTS & COURSEWORK ARCHIVE                   -->
       <!-- ========================================================= -->
-      <div id="tab-assignments" class="tab-panel hidden">
+      <section id="tab-assignments" class="tab-panel hidden">
         <div class="text-center max-w-xl mx-auto mb-6">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">Coursework & Archive</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Assignments & Lab Works</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">Coursework &amp; Archive</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Assignments &amp; Lab Works</h2>
         </div>
 
         <!-- Category Filter Cards -->
@@ -301,14 +308,14 @@
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
             </div>
             <p class="font-serif text-base font-bold leading-tight">Assignments</p>
-            <p class="text-[10px] text-purple-700/80 mt-0.5">Tasks & prototypes</p>
+            <p class="text-[10px] text-purple-700/80 mt-0.5">Tasks &amp; prototypes</p>
           </button>
 
           <button onclick="filterAssignments('lab', this)" class="assign-filter-btn bg-purple-50/70 hover:bg-purple-100/80 text-purple-950 border border-purple-200 rounded-2xl p-3.5 text-center transition">
             <div class="w-8 h-8 mx-auto rounded-full bg-white border border-purple-200 text-fuchsia-600 flex items-center justify-center mb-1.5">
               <i data-lucide="flask-conical" class="w-4 h-4"></i>
             </div>
-            <p class="font-serif text-base font-bold leading-tight">Labs & Notes</p>
+            <p class="font-serif text-base font-bold leading-tight">Labs &amp; Notes</p>
             <p class="text-[10px] text-purple-700/80 mt-0.5">Hands-on data labs</p>
           </button>
 
@@ -317,7 +324,7 @@
               <i data-lucide="landmark" class="w-4 h-4"></i>
             </div>
             <p class="font-serif text-base font-bold leading-tight">Industry Talks</p>
-            <p class="text-[10px] text-purple-700/80 mt-0.5">Seminars & forums</p>
+            <p class="text-[10px] text-purple-700/80 mt-0.5">Seminars &amp; forums</p>
           </button>
         </div>
 
@@ -333,7 +340,7 @@
               </div>
               <div class="p-5">
                 <p class="text-[11px] font-semibold text-purple-600">Week IV • Database Systems</p>
-                <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 group-hover:text-purple-700">Database Normalization & ERD</h3>
+                <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 group-hover:text-purple-700">Database Normalization &amp; ERD</h3>
                 <p class="text-xs text-slate-600 mt-2 leading-relaxed">
                   Normalized a complex university enrollment dataset up to 3NF and drafted the complete Entity-Relationship Diagram.
                 </p>
@@ -388,19 +395,84 @@
           </div>
 
         </div>
-      </div>
+      </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 4 (SECOND LAST): EDUCATION BACKGROUND                 -->
+      <!-- TAB 4: PERSONAL REFLECTION & LEARNING JOURNEY             -->
       <!-- ========================================================= -->
-      <div id="tab-education" class="tab-panel hidden">
+      <section id="tab-reflection" class="tab-panel hidden">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Growth &amp; Takeaways</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Learning Reflection</h2>
+          </div>
+          <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3.5 py-1.5 rounded-full">
+            Data Engineering Mindset &amp; Internship Readiness
+          </span>
+        </div>
+
+        <!-- Featured Personal Quote Banner -->
+        <div class="bg-gradient-to-r from-purple-50 via-pink-50/70 to-fuchsia-50/70 border border-purple-200/80 rounded-2xl p-6 mb-6 relative">
+          <i data-lucide="quote" class="w-8 h-8 text-purple-300 mb-2"></i>
+          <p class="font-serif italic text-xl sm:text-2xl text-purple-950 leading-relaxed">
+            "Building reliable data systems has taught me that clean architecture isn't just about moving data faster—it's about ensuring every decision made downstream is backed by trustworthy, well-structured information."
+          </p>
+          <p class="text-xs font-bold uppercase tracking-wider text-purple-600 mt-3">— Khadijah Hedrah</p>
+        </div>
+
+        <!-- 3 Structured Reflection Pillars -->
+        <div class="grid md:grid-cols-3 gap-5">
+          
+          <!-- Reflection Card 1 -->
+          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3.5">
+              <i data-lucide="lightbulb" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-500">01 • Key Takeaway</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">From Raw Mess to Structured Clarity</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Through my database and ETL coursework, I realized that 70% of impactful analytics relies on thoughtful data modeling and schema validation before any dashboard is even built.
+            </p>
+          </div>
+
+          <!-- Reflection Card 2 -->
+          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center mb-3.5">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-600">02 • Overcoming Challenges</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">Debugging Complex Joins &amp; Pipelines</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Handling inconsistent date formats, null values, and slow multi-table SQL queries pushed me to master indexing, query optimization, and modular Python error-handling scripts.
+            </p>
+          </div>
+
+          <!-- Reflection Card 3 -->
+          <div class="bg-white border border-purple-200/90 rounded-2xl p-5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center mb-3.5">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">03 • Looking Ahead</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">Ready for Industry Collaboration</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Entering my internship, I am eager to experience cloud-scale data workflows, collaborate with senior engineers on version-controlled pipelines, and contribute meaningful solutions.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5 (SECOND LAST): EDUCATION BACKGROUND                 -->
+      <!-- ========================================================= -->
+      <section id="tab-education" class="tab-panel hidden">
         <div class="border-b border-purple-100 pb-5 mb-7">
           <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Academic Journey</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Schools & Education Background</h2>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">Schools &amp; Education Background</h2>
         </div>
 
         <div class="relative pl-6 sm:pl-8 border-l-2 border-purple-200 space-y-6">
-          
+
           <!-- University -->
           <div class="relative">
             <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-purple-600 ring-4 ring-purple-100"></span>
@@ -410,9 +482,9 @@
                 <span class="text-xs font-semibold text-purple-600">Current</span>
               </div>
               <h3 class="font-serif text-2xl font-bold text-purple-950 mt-2">Bachelor of Computer Science (Data Engineering)</h3>
-              <p class="text-sm font-semibold text-purple-800">[Replace with Your University Name]</p>
+              <p class="text-sm font-semibold text-purple-800">[Your University Name, e.g., Universiti Teknologi Malaysia (UTM)]</p>
               <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                Relevant Coursework: Database Management Systems (DBMS), Data Warehousing, Big Data Analytics, Cloud Computing, Data Structures & Algorithms, and Machine Learning.
+                Relevant Coursework: Database Management Systems (DBMS), Data Warehousing, Big Data Analytics, Cloud Computing, Data Structures &amp; Algorithms, and Machine Learning.
               </p>
             </div>
           </div>
@@ -425,7 +497,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700 bg-fuchsia-50 px-3 py-0.5 rounded-full border border-fuchsia-200">2022 – 2023 • Pre-University</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-purple-950 mt-2">Foundation in Physical Science / Matriculation</h3>
-              <p class="text-sm font-semibold text-purple-800">[Replace with Your Matriculation College / Foundation Centre]</p>
+              <p class="text-sm font-semibold text-purple-800">[Your Matriculation College / Foundation Centre]</p>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
                 Focused on Mathematics, Computer Science fundamentals, and analytical problem-solving.
               </p>
@@ -440,7 +512,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-violet-700 bg-violet-50 px-3 py-0.5 rounded-full border border-violet-200">2017 – 2021 • Secondary School (SMK)</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-purple-950 mt-2">Sijil Pelajaran Malaysia (SPM) — Pure Science Stream</h3>
-              <p class="text-sm font-semibold text-purple-800">[Replace with Your Secondary School Name (SMK)]</p>
+              <p class="text-sm font-semibold text-purple-800">SMK [Your Secondary School Name]</p>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
                 Completed secondary education with strong academic results in Additional Mathematics, Modern Mathematics, Physics, and Chemistry.
               </p>
@@ -448,19 +520,19 @@
           </div>
 
         </div>
-      </div>
+      </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 5 (LAST): CURRICULUM VITAE (CV) & CONTACT             -->
+      <!-- TAB 6 (LAST): CURRICULUM VITAE (CV) & CONTACT             -->
       <!-- ========================================================= -->
-      <div id="tab-cv-contact" class="tab-panel hidden">
+      <section id="tab-cv-contact" class="tab-panel hidden">
         <div class="grid md:grid-cols-12 gap-8 items-start">
-          
+
           <!-- Left Column: CV Card + Direct Links -->
           <div class="md:col-span-5 space-y-5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Resume & Links</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">CV & Contact</h2>
+              <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Resume &amp; Links</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">CV &amp; Contact</h2>
             </div>
 
             <!-- Dedicated CV Box -->
@@ -487,14 +559,14 @@
 
             <!-- Social & Email Links -->
             <div class="space-y-2.5">
-              <a href="https://linkedin.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
                 <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
                   <i data-lucide="linkedin" class="w-4 h-4 text-purple-600"></i> LinkedIn Profile
                 </span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-purple-500"></i>
               </a>
 
-              <a href="https://github.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
                 <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
                   <i data-lucide="github" class="w-4 h-4 text-purple-600"></i> GitHub Portfolio
                 </span>
@@ -514,11 +586,11 @@
           <div class="md:col-span-7 bg-purple-50/60 border border-purple-200/80 rounded-2xl p-6">
             <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">Send a Direct Message</h3>
             <p class="text-xs text-slate-600 mb-4">Have an internship opportunity or question? Leave a message below.</p>
-            
+
             <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
               <div>
                 <label class="block text-xs font-semibold text-purple-900 mb-1">Your Name / Organization</label>
-                <input type="text" required placeholder="e.g., Sarah Ahmad (TechCorp)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:border-purple-500">
+                <input id="sender-name" type="text" required placeholder="e.g., Sarah Ahmad (TechCorp)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:border-purple-500">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-purple-900 mb-1">Email Address</label>
@@ -535,22 +607,56 @@
           </div>
 
         </div>
-      </div>
+      </section>
 
-    </div>
+    </main>
 
     <!-- Footer Note -->
-    <div class="text-center mt-5 text-xs text-purple-800/70 font-medium">
+    <footer class="text-center mt-5 text-xs text-purple-800/70 font-medium">
       © 2026 Khadijah Hedrah • Data Engineering E-Portfolio
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROJECT ARCHITECTURE & DETAILS MODAL (NO PDF)             -->
+  <!-- ========================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white border border-purple-200 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeProjectModal()" aria-label="Close project details" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-800 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      
+      <span id="proj-modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full"></span>
+      <h3 id="proj-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-purple-950 mt-3"></h3>
+      <p id="proj-modal-desc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+      
+      <div class="mt-4 bg-purple-50/80 border border-purple-100 rounded-2xl p-4 space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-purple-800">Architecture &amp; Key Outcomes</p>
+        <p id="proj-modal-impact" class="text-xs sm:text-sm text-purple-950 leading-relaxed"></p>
+      </div>
+
+      <div class="mt-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2">Technologies Used</p>
+        <div id="proj-modal-tools" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between pt-4 border-t border-purple-100">
+        <a id="proj-modal-repo" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-950 transition">
+          <i data-lucide="github" class="w-4 h-4"></i> View Source Code on GitHub
+        </a>
+        <button onclick="closeProjectModal()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">
+          Close Window
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- INTERACTIVE PDF VIEWER MODAL                              -->
+  <!-- INTERACTIVE PDF VIEWER MODAL (FOR ASSIGNMENTS & CV)       -->
   <!-- ========================================================= -->
   <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/40 backdrop-blur-sm p-3 sm:p-6">
-    <div class="bg-white border border-purple-200 rounded-3xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-[fadeSlide_0.25s_ease]">
-      
+    <div class="bg-white border border-purple-200 rounded-3xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+
       <!-- Modal Top Header -->
       <div class="px-5 py-4 bg-purple-50 border-b border-purple-200 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -558,13 +664,13 @@
           <h3 id="pdf-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-purple-950 mt-1">Document Title</h3>
         </div>
         <div class="flex items-center gap-2">
-          <a id="pdf-open-newtab" href="#" target="_blank" class="bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5">
+          <a id="pdf-open-newtab" href="#" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5">
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-purple-600"></i> Open Full Tab
           </a>
           <a id="pdf-download-btn" href="#" download class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
           </a>
-          <button onclick="closePdfModal()" class="w-8 h-8 rounded-full bg-white hover:bg-purple-100 border border-purple-200 text-purple-800 flex items-center justify-center transition ml-1">
+          <button onclick="closePdfModal()" aria-label="Close PDF viewer" class="w-8 h-8 rounded-full bg-white hover:bg-purple-100 border border-purple-200 text-purple-800 flex items-center justify-center transition ml-1">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -578,24 +684,35 @@
 
       <!-- Embedded PDF Frame -->
       <div class="flex-1 bg-slate-100 relative">
-        <iframe id="pdf-iframe" src="" class="w-full h-full border-0"></iframe>
+        <iframe id="pdf-iframe" src="" title="Embedded PDF Viewer" class="w-full h-full border-0"></iframe>
       </div>
 
     </div>
   </div>
 
+  <!-- Custom Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-white border border-purple-300 rounded-2xl px-5 py-3 shadow-xl flex items-center space-x-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+      <span id="toast-message" class="text-xs font-bold text-purple-950">Notification</span>
+    </div>
+  </div>
+
   <script>
-    // Initialize Lucide icons
+    // Initialize Lucide Icons
     lucide.createIcons();
 
     // Folder Tab Switching Logic
     function openFolderTab(tabId) {
+      const activePanel = document.getElementById(tabId);
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (!activePanel || !activeBtn) return;
+
       document.querySelectorAll('.tab-panel').forEach(panel => {
         panel.classList.add('hidden');
         panel.classList.remove('block');
       });
 
-      const activePanel = document.getElementById(tabId);
       activePanel.classList.remove('hidden');
       activePanel.classList.add('block');
 
@@ -604,7 +721,6 @@
         btn.classList.add('py-2.5', 'font-semibold', 'text-purple-800');
       });
 
-      const activeBtn = document.getElementById('btn-' + tabId);
       activeBtn.classList.add('active', 'bg-white', 'font-bold', 'text-purple-950', 'shadow-sm', 'py-3');
       activeBtn.classList.remove('py-2.5', 'font-semibold', 'text-purple-800');
     }
@@ -620,6 +736,7 @@
         img.src = e.target.result;
         img.classList.remove('hidden');
         placeholder.classList.add('hidden');
+        showToast("Profile photo updated!");
       };
       reader.readAsDataURL(file);
     }
@@ -645,6 +762,66 @@
       document.getElementById('pdf-iframe').src = '';
     }
 
+    document.getElementById('pdf-modal').addEventListener('click', function(e) {
+      if (e.target === this) closePdfModal();
+    });
+
+    // Project Details Data & Modal Logic (No PDF)
+    const projectDetailsData = [
+      {
+        tag: "ETL Pipeline",
+        title: "Automated Retail ETL Pipeline",
+        desc: "Built an automated Extract, Transform, and Load (ETL) workflow in Python to ingest daily raw CSV sales exports, standardize date and currency formats, remove duplicate records, and load clean data into a relational PostgreSQL database.",
+        impact: "Reduced manual data cleansing time by 60% and eliminated schema mismatch errors prior to business intelligence reporting.",
+        tools: ["Python", "Pandas", "PostgreSQL", "SQL", "Automated Scheduling"],
+        repo: "https://github.com"
+      },
+      {
+        tag: "Data Warehouse",
+        title: "Healthcare Star Schema DWH",
+        desc: "Designed a dimensional Star Schema data warehouse comprising central Fact tables (patient visits & prescriptions) linked to Dimension tables (patients, doctors, departments, and time) consolidated from three separate hospital databases.",
+        impact: "Accelerated monthly operational reporting queries and enabled interactive KPI visualization in Power BI.",
+        tools: ["MySQL", "Star Schema", "ERD Modeling", "Power BI"],
+        repo: "https://github.com"
+      },
+      {
+        tag: "Big Data & API",
+        title: "Social Sentiment Stream",
+        desc: "Collected and processed over 10,000 public social media posts using Python REST APIs, performing text normalization, stop-word removal, and sentiment scoring to evaluate real-time brand perception trends.",
+        impact: "Delivered visual trend insights highlighting peak engagement windows and key customer feedback themes.",
+        tools: ["Python", "REST API", "Pandas", "NLP Tokenization", "Jupyter Notebook"],
+        repo: "https://github.com"
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectDetailsData[index];
+      document.getElementById('proj-modal-tag').textContent = p.tag;
+      document.getElementById('proj-modal-title').textContent = p.title;
+      document.getElementById('proj-modal-desc').textContent = p.desc;
+      document.getElementById('proj-modal-impact').textContent = p.impact;
+      document.getElementById('proj-modal-repo').href = p.repo;
+
+      const toolsContainer = document.getElementById('proj-modal-tools');
+      toolsContainer.innerHTML = p.tools.map(t =>
+        `<span class="px-2.5 py-1 bg-purple-50 border border-purple-200 text-purple-900 rounded-lg text-xs font-semibold">${t}</span>`
+      ).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('project-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeProjectModal();
+    });
+
     // Filter Assignments Category
     function filterAssignments(category, clickedBtn) {
       document.querySelectorAll('.assign-filter-btn').forEach(btn => {
@@ -668,17 +845,40 @@
 
     // Copy Email Helper
     function copyEmailAddress() {
-      navigator.clipboard.writeText("khadijah.hedrah@email.com");
+      const email = "khadijah.hedrah@email.com";
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+
       const badge = document.getElementById('copy-badge');
       badge.textContent = "Copied!";
+      showToast("Copied email: " + email);
       setTimeout(() => badge.textContent = "Copy", 2000);
     }
 
     // Contact Form Submit Feedback
     function handleContactSubmit(e) {
       e.preventDefault();
-      alert("Thank you! Your message for Khadijah Hedrah has been recorded.");
+      const name = document.getElementById('sender-name').value.trim();
+      showToast("Thank you, " + name + "! Your message has been sent.");
       e.target.reset();
+    }
+
+    // Toast Notification Helper
+    let toastTimer;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
     }
   </script>
 </body>
