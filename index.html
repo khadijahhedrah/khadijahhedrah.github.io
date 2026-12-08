@@ -104,7 +104,6 @@
               
               <!-- Organic Round Blob Frame -->
               <div class="profile-blob-frame relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center overflow-hidden shadow-lg shadow-purple-200/60 transition-transform duration-300 group-hover:scale-[1.03]">
-                
                 <!-- TIP: To permanently display your photo, put 'khadijah.jpg' in your folder, set src="khadijah.jpg", remove 'hidden' below, and add 'hidden' to profile-placeholder -->
                 <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover object-top absolute inset-0">
                 
@@ -924,7 +923,7 @@
     </div>
   </div>
 
-  <!-- Custom Toast Notification -->
+  <!-- Custom Toast Notification (No alert()) -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-white border border-purple-300 rounded-2xl px-5 py-3 shadow-xl flex items-center space-x-2.5">
       <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
@@ -996,6 +995,7 @@
       document.getElementById('pdf-iframe').src = '';
     }
 
+    // Close modal when clicking backdrop
     document.getElementById('pdf-modal').addEventListener('click', function(e) {
       if (e.target === this) closePdfModal();
     });
@@ -1075,7 +1075,7 @@
       });
     }
 
-    // Copy Email Helper
+    // Copy Email Helper (iframe-safe fallback)
     function copyEmailAddress() {
       const email = "khadijah.hedrah@email.com";
       const tempInput = document.createElement('input');
@@ -1084,7 +1084,9 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-      } catch (err) {}
+      } catch (err) {
+        // Fallback handled by toast
+      }
       document.body.removeChild(tempInput);
 
       const badge = document.getElementById('copy-badge');
