@@ -75,3 +75,33 @@ body {
     transform: translateY(-8px) rotate(3deg);
   }
 }
+
+/* Interactive Folder Card Shape */
+.drive-folder-card {
+  position: relative;
+  border-radius: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.drive-folder-card:hover {
+  transform: translateY(-6px);
+}
+
+.drive-folder-tab {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 46%;
+  height: 22px;
+  border-top-left-radius: 1.1rem;
+  border-top-right-radius: 1.35rem;
+  z-index: 1;
+}
+
+.drive-folder-peek {
+  transition: transform 0.3s ease;
+}
+
+.drive-folder-card:hover .drive-folder-peek {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
