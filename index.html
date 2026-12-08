@@ -1059,6 +1059,178 @@
   <!-- Custom Toast Notification (No alert()) -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-white border border-purple-300 rounded-2xl px-5 py-3 shadow-xl flex items-center space-x-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+      <span id="toast-message" class="text-xs font-bold text-purple-950">Notification</span>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // =========================================================
+    // ALAMAT E-MEL ANDA
+    // =========================================================
+    const MY_EMAIL = "khadijahhedrah@gmail.com";
+
+    // Folder Tab Switching Logic
+    function openFolderTab(tabId) {
+      const activePanel = document.getElementById(tabId);
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (!activePanel || !activeBtn) return;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+      });
+
+      activePanel.classList.remove('hidden');
+      activePanel.classList.add('block');
+
+      document.querySelectorAll('.folder-tab').forEach(btn => {
+        btn.classList.remove('active', 'bg-white', 'font-bold', 'text-purple-950', 'shadow-sm', 'py-3');
+        btn.classList.add('py-2.5', 'font-semibold', 'text-purple-800');
+      });
+
+      activeBtn.classList.add('active', 'bg-white', 'font-bold', 'text-purple-950', 'shadow-sm', 'py-3');
+      activeBtn.classList.remove('py-2.5', 'font-semibold', 'text-purple-800');
+    }
+
+    // Profile Image Live Preview
+    function previewProfileImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('profile-preview-img');
+        const placeholder = document.getElementById('profile-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        showToast("Profile photo updated!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Open PDF Viewer Modal
+    function openPdfModal(title, pdfUrl, description) {
+      document.getElementById('pdf-modal-title').textContent = title;
+      document.getElementById('pdf-modal-desc').textContent = description;
+      document.getElementById('pdf-filename-badge').textContent = pdfUrl;
+      document.getElementById('pdf-iframe').src = pdfUrl;
+      document.getElementById('pdf-open-newtab').href = pdfUrl;
+      document.getElementById('pdf-download-btn').href = pdfUrl;
+
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('pdf-iframe').src = '';
+    }
+
+    document.getElementById('pdf-modal').addEventListener('click', function(e) {
+      if (e.target === this) closePdfModal();
+    });
+
+    // Project Details Data & Modal Logic
+    const projectDetailsData = [
+      {
+        tag: "ETL Pipeline",
+        title: "Automated Retail ETL Pipeline",
+        desc: "Built an automated Extract, Transform, and Load (ETL) workflow in Python to ingest daily raw CSV sales exports, standardize date and currency formats, remove duplicate records, and load clean data into a relational PostgreSQL database.",
+        impact: "Reduced manual data cleansing time by 60% and eliminated schema mismatch errors prior to business intelligence reporting.",
+        tools: ["Python", "Pandas", "PostgreSQL", "SQL", "Automated Scheduling"],
+        repo: "https://github.com"
+      },
+      {
+        tag: "Data Warehouse",
+        title: "Healthcare Star Schema DWH",
+        desc: "Designed a dimensional Star Schema data warehouse comprising central Fact tables (patient visits & prescriptions) linked to Dimension tables (patients, doctors, departments, and time) consolidated from three separate hospital databases.",
+        impact: "Accelerated monthly operational reporting queries and enabled interactive KPI visualization in Power BI.",
+        tools: ["MySQL", "Star Schema", "ERD Modeling", "Power BI"],
+        repo: "https://github.com"
+      },
+      {
+        tag: "Big Data & API",
+        title: "Social Sentiment Stream",
+        desc: "Collected and processed over 10,000 public social media posts using Python REST APIs, performing text normalization, stop-word removal, and sentiment scoring to evaluate real-time brand perception trends.",
+        impact: "Delivered visual trend insights highlighting peak engagement windows and key customer feedback themes.",
+        tools: ["Python", "REST API", "Pandas", "NLP Tokenization", "Jupyter Notebook"],
+        repo: "https://github.com"
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectDetailsData[index];
+      document.getElementById('proj-modal-tag').textContent = p.tag;
+      document.getElementById('proj-modal-title').textContent = p.title;
+      document.getElementById('proj-modal-desc').textContent = p.desc;
+      document.getElementById('proj-modal-impact').textContent = p.impact;
+      document.getElementById('proj-modal-repo').href = p.repo;
+
+      const toolsContainer = document.getElementById('proj-modal-tools');
+      toolsContainer.innerHTML = p.tools.map(t =>
+        `<span class="px-2.5 py-1 bg-purple-50 border border-purple-200 text-purple-900 rounded-lg text-xs font-semibold">${t}</span>`
+      ).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('project-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeProjectModal();
+    });
+
+    // Filter Assignments Category
+    function filterAssignments(category, clickedBtn) {
+      document.querySelectorAll('.assign-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
+        btn.classList.add('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
+      });
+
+      clickedBtn.classList.add('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
+      clickedBtn.classList.remove('bg-purple-50/70', 'text-purple-950', 'border-purple-200');
+
+      document.querySelectorAll('.assign-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Copy Email Helper (iframe-safe fallback)
+    function copyEmailAddress() {
+      const tempInput = document.createElement('input');
+      tempInput.value = MY_EMAIL;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback handled by toast
+      }
+      document.body.removeChild(tempInput);
+
+      const badge = document.getElementById('copy-badge');
+      badge.textContent = "Copied!";
+      showToast("Copied email: " + MY_EMAIL);
+      setTimeout(() => badge.textContent = "Copy", 2000);
+    }
+
     // Contact Form Submit (Sokong Web Hosting & Fail Lokal Komputer)
     async function handleContactSubmit(e) {
       e.preventDefault();
@@ -1101,11 +1273,9 @@
           showToast("Mesej berjaya dihantar! Semak Inbox/Spam Gmail anda.");
           form.reset();
         } else {
-          // Sandaran terus jika AJAX perlu pengaktifan pertama
           form.submit();
         }
       } catch (error) {
-        // Sandaran terus melalui penghantaran borang standard
         form.submit();
       } finally {
         submitBtn.disabled = false;
@@ -1115,4 +1285,15 @@
 
     // Toast Notification Helper
     let toastTimer;
-// ... existing code ... -->
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
