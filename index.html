@@ -762,6 +762,7 @@
       document.getElementById('pdf-iframe').src = '';
     }
 
+    // Close modal when clicking backdrop
     document.getElementById('pdf-modal').addEventListener('click', function(e) {
       if (e.target === this) closePdfModal();
     });
