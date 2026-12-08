@@ -45,7 +45,7 @@
       </div>
     </div>
 
-    <!-- Folder Tabs Row (Ordered: Profile -> Projects -> Assignments -> Education [2nd Last] -> CV & Contact [Last]) -->
+    <!-- Folder Tabs Row -->
     <div class="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-5">
       <button onclick="openFolderTab('tab-profile')" id="btn-tab-profile" class="folder-tab active bg-white border-t border-x border-purple-200 px-3.5 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold text-purple-950 flex items-center gap-2 shadow-sm">
         <i data-lucide="user-circle" class="w-4 h-4 text-purple-600"></i>
@@ -86,36 +86,43 @@
       </svg>
 
       <!-- ========================================================= -->
-      <!-- TAB 1: ABOUT ME & PROFILE PHOTO                           -->
+      <!-- TAB 1: ABOUT ME & ORGANIC ROUND PROFILE PHOTO             -->
       <!-- ========================================================= -->
       <div id="tab-profile" class="tab-panel block">
         <div class="grid md:grid-cols-12 gap-8 items-center">
           
-          <!-- Profile Photo Area -->
+          <!-- Profile Photo Area (Organic Round Blob Style) -->
           <div class="md:col-span-5 flex flex-col items-center">
             <label for="profile-upload" class="group cursor-pointer relative block">
-              <div class="absolute -inset-2.5 rounded-[2rem] bg-gradient-to-tr from-purple-200 via-fuchsia-100 to-violet-200 rotate-3 group-hover:rotate-6 transition-transform duration-300"></div>
               
-              <div class="relative w-56 h-64 sm:w-60 sm:h-72 rounded-[1.75rem] bg-purple-50 border-2 border-white shadow-md overflow-hidden flex flex-col items-center justify-center text-center p-4">
-                <!-- TIP: To permanently display your photo, put 'khadijah.jpg' in your folder, set src="khadijah.jpg", remove 'hidden' below, and add 'hidden' to profile-placeholder -->
-                <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover absolute inset-0">
+              <!-- Organic Round Blob Frame -->
+              <div class="profile-blob-frame relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center overflow-hidden shadow-lg shadow-purple-200/60 transition-transform duration-300 group-hover:scale-[1.03]">
                 
-                <div id="profile-placeholder" class="flex flex-col items-center">
-                  <div class="w-16 h-16 rounded-full bg-white shadow-sm border border-purple-100 flex items-center justify-center text-purple-500 mb-3 group-hover:scale-110 transition-transform">
-                    <i data-lucide="camera" class="w-7 h-7"></i>
-                  </div>
-                  <p class="text-sm font-bold text-purple-950">Khadijah's Photo</p>
-                  <p class="text-xs text-purple-600/80 mt-1 px-2">Click to upload or preview your portrait</p>
+                <!-- TIP: To permanently display your photo, put 'khadijah.jpg' in your folder, set src="khadijah.jpg", remove 'hidden' below, and add 'hidden' to profile-placeholder -->
+                <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover object-top absolute inset-0">
+                
+                <!-- Center Placeholder Text -->
+                <div id="profile-placeholder" class="text-center px-4">
+                  <p class="text-lg sm:text-xl font-bold text-purple-800 tracking-tight">Click to Add Photo</p>
                 </div>
 
-                <div class="absolute inset-0 bg-purple-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span class="bg-white text-purple-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">Change Photo</span>
+                <!-- Hover Overlay -->
+                <div class="absolute inset-0 bg-purple-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="bg-white text-purple-950 text-xs font-bold px-4 py-1.5 rounded-full shadow">Change Photo</span>
                 </div>
               </div>
+
+              <!-- Upload Caption Below Frame -->
+              <div class="mt-4 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-purple-700 group-hover:text-purple-900 transition">
+                <i data-lucide="image" class="w-4 h-4"></i>
+                <span>Upload / Change Profile Photo</span>
+              </div>
+
               <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="previewProfileImage(event)">
             </label>
 
-            <div class="flex items-center gap-2.5 mt-5">
+            <!-- Social Pills -->
+            <div class="flex items-center gap-2.5 mt-4">
               <a href="https://linkedin.com" target="_blank" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
                 <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-600"></i> LinkedIn
               </a>
@@ -279,7 +286,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Assignments & Lab Works</h2>
         </div>
 
-        <!-- Category Filter Cards (Inspired by Reference Style) -->
+        <!-- Category Filter Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
           <button onclick="filterAssignments('all', this)" class="assign-filter-btn active-filter bg-purple-700 text-white border border-purple-700 rounded-2xl p-3.5 text-center shadow-md transition">
             <div class="w-8 h-8 mx-auto rounded-full bg-white/20 flex items-center justify-center mb-1.5">
