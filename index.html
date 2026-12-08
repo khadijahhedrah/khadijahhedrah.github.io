@@ -6,13 +6,16 @@
   <title>Khadijah Hedrah — Data Engineering E-Portfolio</title>
 
   <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
+
+  <!-- Pautan ke Fail CSS Berasingan -->
+  <link rel="stylesheet" href="style.css">
 
   <script>
     tailwind.config = {
@@ -26,127 +29,6 @@
       }
     }
   </script>
-
-  <style>
-    /* =========================================================
-       KHADIJAH HEDRAH E-PORTFOLIO - STYLESHEET
-       Theme: Soft Lavender, Lilac & Botanical Floral Aesthetic
-       ========================================================= */
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf7ff;
-      color: #2e1065;
-      margin: 0;
-      padding: 0;
-    }
-
-    .font-serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* Custom Floral & Botanical SVG Tile Background */
-    .floral-bg {
-      background-color: #faf7ff;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(216, 180, 254, 0.25) 0%, transparent 25%),
-        radial-gradient(circle at 88% 82%, rgba(245, 208, 254, 0.28) 0%, transparent 28%),
-        url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d8b4fe' stroke-width='1.1' stroke-opacity='0.58'%3E%3Cpath d='M35 22c3-7 11-7 14 0 7-3 11 5 5 11 5 6-2 13-9 9-7 4-14-3-9-9-6-6-2-14 5-11z' fill='%23f3e8ff' fill-opacity='0.6'/%3E%3Ccircle cx='42' cy='31' r='2.2' fill='%23c084fc'/%3E%3Cpath d='M95 85c8-12 20-16 28-14-2 10-10 20-22 22'/%3E%3Cpath d='M95 85c-4 8-5 16-3 24'/%3E%3Cpath d='M93 95c-7-3-13-1-16 5 6 3 12 2 16-5z' fill='%23ede9fe' fill-opacity='0.7'/%3E%3Cpath d='M105 26c4-4 10-2 10 4 0 5-6 7-10 2-4 5-10 3-10-2 0-6 6-8 10-4z' fill='%23fae8ff' fill-opacity='0.65'/%3E%3Ccircle cx='28' cy='102' r='3' fill='%23e9d5ff'/%3E%3Ccircle cx='34' cy='96' r='2' fill='%23d8b4fe'/%3E%3Ccircle cx='24' cy='95' r='1.8' fill='%23d8b4fe'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* Organic Round Blob Frame for Profile Photo */
-    .profile-blob-frame {
-      border-radius: 56% 44% 52% 48% / 58% 48% 52% 42%;
-      background: linear-gradient(145deg, #f3e8ff 0%, #ede9fe 55%, #e0e7ff 100%);
-      border: 7px solid rgba(233, 213, 255, 0.85);
-      transition: border-radius 0.5s ease, transform 0.3s ease;
-    }
-    .profile-blob-frame:hover {
-      border-radius: 48% 52% 46% 54% / 50% 56% 44% 50%;
-    }
-
-    /* Folder Tab Transitions */
-    .folder-tab {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .folder-tab.active {
-      transform: translateY(2px);
-      z-index: 20;
-    }
-
-    /* Smooth Panel Fade-In Animation */
-    .tab-panel {
-      animation: fadeSlide 0.35s ease forwards;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Gentle Floating Animation for Botanical Accents */
-    .float-slow {
-      animation: floatSlow 7s ease-in-out infinite;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-8px) rotate(3deg);
-      }
-    }
-
-    /* Interactive Folder Card Shape with Floating Hover Effect */
-    .drive-folder-card {
-      position: relative;
-      border-radius: 1.5rem;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-      will-change: transform;
-    }
-
-    .drive-folder-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 22px 35px -10px rgba(147, 51, 234, 0.28);
-      animation: folderFloatHover 2.2s ease-in-out infinite 0.3s;
-    }
-
-    @keyframes folderFloatHover {
-      0%, 100% {
-        transform: translateY(-12px) scale(1.02);
-      }
-      50% {
-        transform: translateY(-20px) scale(1.025);
-      }
-    }
-
-    .drive-folder-tab {
-      position: absolute;
-      top: -14px;
-      left: 0;
-      width: 46%;
-      height: 22px;
-      border-top-left-radius: 1.1rem;
-      border-top-right-radius: 1.35rem;
-      z-index: 1;
-      transition: transform 0.35s ease;
-    }
-
-    .drive-folder-peek {
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .drive-folder-card:hover .drive-folder-peek {
-      transform: translateY(-12px) rotate(-2.5deg);
-    }
-  </style>
 </head>
 <body class="floral-bg min-h-screen py-8 md:py-12 px-4 sm:px-6 relative overflow-x-hidden flex flex-col items-center selection:bg-purple-200 selection:text-purple-950">
 
@@ -200,13 +82,11 @@
         <span>04. Education</span>
       </button>
 
-      <!-- SECOND LAST TAB: REFLECTION -->
       <button onclick="openFolderTab('tab-reflection')" id="btn-tab-reflection" class="folder-tab bg-pink-100/80 hover:bg-pink-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="sparkles" class="w-4 h-4 text-pink-600"></i>
         <span>05. Reflection</span>
       </button>
 
-      <!-- LAST TAB: CV & CONTACT -->
       <button onclick="openFolderTab('tab-cv-contact')" id="btn-tab-cv-contact" class="folder-tab bg-violet-100/80 hover:bg-violet-100 border-t border-x border-purple-200 px-3 sm:px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold text-purple-800 flex items-center gap-1.5">
         <i data-lucide="file-text" class="w-4 h-4 text-violet-600"></i>
         <span>06. CV &amp; Contact</span>
@@ -223,63 +103,46 @@
         <circle cx="130" cy="70" r="10" fill="#e9d5ff"/>
       </svg>
 
-      <!-- ========================================================= -->
-      <!-- TAB 1: ABOUT ME & ORGANIC ROUND PROFILE PHOTO             -->
-      <!-- ========================================================= -->
+      <!-- TAB 1: ABOUT ME -->
       <section id="tab-profile" class="tab-panel block">
         <div class="grid md:grid-cols-12 gap-8 items-center">
-          
-          <!-- Profile Photo Area (Organic Round Blob Style) -->
           <div class="md:col-span-5 flex flex-col items-center">
             <label for="profile-upload" class="group cursor-pointer relative block">
-              
-              <!-- Organic Round Blob Frame -->
               <div class="profile-blob-frame relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center overflow-hidden shadow-lg shadow-purple-200/60 transition-transform duration-300 group-hover:scale-[1.03]">
                 <img id="profile-preview-img" src="" alt="Khadijah Hedrah" class="hidden w-full h-full object-cover object-top absolute inset-0">
-                
-                <!-- Center Placeholder Text -->
                 <div id="profile-placeholder" class="text-center px-4">
                   <p class="text-lg sm:text-xl font-bold text-purple-800 tracking-tight">Click to Add Photo</p>
                 </div>
-
-                <!-- Hover Overlay -->
                 <div class="absolute inset-0 bg-purple-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span class="bg-white text-purple-950 text-xs font-bold px-4 py-1.5 rounded-full shadow">Change Photo</span>
                 </div>
               </div>
-
-              <!-- Upload Caption Below Frame -->
               <div class="mt-4 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-purple-700 group-hover:text-purple-900 transition">
                 <i data-lucide="image" class="w-4 h-4"></i>
                 <span>Upload / Change Profile Photo</span>
               </div>
-
               <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="previewProfileImage(event)">
             </label>
 
-            <!-- Cohort & UTM Tag -->
             <span class="mt-2 text-[11px] font-bold uppercase tracking-wider text-purple-600 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
               Year 1 / Cohort • UTM
             </span>
 
-            <!-- Social & Official UTM Pills -->
             <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
               <span class="inline-flex items-center gap-1.5 bg-white border border-purple-200 text-purple-900 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-600"></i> UTM FC
               </span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-700 hover:bg-purple-800 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold transition shadow-sm">
+              <a href="[https://github.com](https://github.com)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-700 hover:bg-purple-800 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold transition shadow-sm">
                 <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub Profile
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
+              <a href="[https://linkedin.com](https://linkedin.com)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold transition">
                 <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-600"></i> LinkedIn
               </a>
             </div>
           </div>
 
-          <!-- Background & Introduction -->
           <div class="md:col-span-7 space-y-4">
             <div>
-              <!-- Course & Programme Badges -->
               <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="text-[11px] font-bold bg-pink-100/80 text-pink-900 border border-pink-200 px-3 py-0.5 rounded-full">
                   Computer Science (Data Engineering) Undergraduate
@@ -306,7 +169,6 @@
               </p>
             </div>
 
-            <!-- Technical Stack Pills -->
             <div class="pt-1">
               <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2 flex items-center gap-1.5">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Core Skills &amp; Tools
@@ -322,7 +184,6 @@
               </div>
             </div>
 
-            <!-- Quick Navigation Buttons -->
             <div class="pt-2 flex flex-wrap gap-3">
               <button onclick="openFolderTab('tab-projects')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-purple-200 transition inline-flex items-center gap-2">
                 <span>View My Projects</span>
@@ -334,10 +195,8 @@
               </button>
             </div>
           </div>
-
         </div>
 
-        <!-- Bottom 3 Highlight Cards -->
         <div class="grid md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-purple-100">
           <div class="bg-pink-50/50 border border-pink-200/80 rounded-2xl p-4">
             <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full mb-2">
@@ -370,9 +229,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 2: PROJECTS (INTERACTIVE FOLDER CARDS WITH '+' BUTTON) -->
-      <!-- ========================================================= -->
+      <!-- TAB 2: PROJECTS -->
       <section id="tab-projects" class="tab-panel hidden">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-9">
           <div>
@@ -386,8 +243,6 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 pt-3">
-
-          <!-- Folder Card 1 -->
           <article onclick="openProjectModal(0)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
             <div class="drive-folder-tab bg-purple-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-fuchsia-200 to-indigo-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -416,7 +271,6 @@
             </div>
           </article>
 
-          <!-- Folder Card 2 -->
           <article onclick="openProjectModal(1)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
             <div class="drive-folder-tab bg-fuchsia-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-pink-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -445,7 +299,6 @@
             </div>
           </article>
 
-          <!-- Folder Card 3 -->
           <article onclick="openProjectModal(2)" class="drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-violet-200/70">
             <div class="drive-folder-tab bg-indigo-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-indigo-300 via-violet-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -473,13 +326,10 @@
               </div>
             </div>
           </article>
-
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 3: ASSIGNMENTS (INTERACTIVE FOLDER CARDS WITH '+')    -->
-      <!-- ========================================================= -->
+      <!-- TAB 3: ASSIGNMENTS -->
       <section id="tab-assignments" class="tab-panel hidden">
         <div class="text-center max-w-2xl mx-auto mb-6">
           <span class="text-[11px] font-bold uppercase tracking-widest text-purple-500">SCST1133 • Selected Work &amp; Evidence</span>
@@ -487,7 +337,6 @@
           <p class="text-xs text-slate-600 mt-1">Hover over any folder to peek inside • Click <strong class="text-purple-800">+</strong> to open PDF reports, posters, slides, or video evidence.</p>
         </div>
 
-        <!-- Category Filter Pills -->
         <div class="flex flex-wrap items-center justify-center gap-2 mb-9">
           <button onclick="filterAssignments('all', this)" class="assign-filter-btn bg-purple-700 text-white border border-purple-700 rounded-full px-4 py-1.5 text-xs font-semibold shadow-sm transition">
             All (6)
@@ -509,10 +358,7 @@
           </button>
         </div>
 
-        <!-- 6 Course Artifacts Grid (Folder-Style Cards with '+' Button) -->
         <div class="grid md:grid-cols-3 gap-6 pt-3">
-
-          <!-- 1. Design Thinking & Figma Project -->
           <article data-category="figma" onclick="openPdfModal('Design Thinking & Figma Project', 'design_thinking_figma.pdf', 'Problem statement, user empathy map, interactive Figma prototype screens, presentation slides, and team role contribution.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-pink-200/70">
             <div class="drive-folder-tab bg-pink-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-pink-300 via-rose-200 to-purple-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -541,7 +387,6 @@
             </div>
           </article>
 
-          <!-- 2. Industry Talks x 3 -->
           <article data-category="talks" onclick="openPdfModal('Industry Talks × 3 (Reports, Posters & News)', 'industry_talks_x3.pdf', 'Consolidated summary of all 3 distinguished speaker sessions, analytical posters, news write-ups, and key industry lessons.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-purple-200/70">
             <div class="drive-folder-tab bg-purple-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-purple-300 via-indigo-200 to-violet-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -570,7 +415,6 @@
             </div>
           </article>
 
-          <!-- 3. Industry Visit (News & Evidence) -->
           <article data-category="visit" onclick="openPdfModal('Industry Visit (News & Evidence)', 'industry_visit_report.pdf', 'Approved industrial visit photographs, official news article report, workflow observations, and professional insights.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-amber-200/70">
             <div class="drive-folder-tab bg-amber-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-amber-300 via-orange-200 to-yellow-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -599,7 +443,6 @@
             </div>
           </article>
 
-          <!-- 4. Data Engineering Lifecycle Video -->
           <article data-category="video" onclick="openPdfModal('Data Engineering Lifecycle Video & Storyboard', 'lifecycle_video_storyboard.pdf', 'Lifecycle video storyboard, presentation slides, and architectural explanation of generation, ingestion, storage, transformation, and serving.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-emerald-200/70">
             <div class="drive-folder-tab bg-emerald-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-emerald-300 via-teal-200 to-green-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -628,7 +471,6 @@
             </div>
           </article>
 
-          <!-- 5. Data Acquisition & Presentation -->
           <article data-category="data" onclick="openPdfModal('Data Acquisition & Presentation', 'data_acquisition_slides.pdf', 'Dataset sourcing methodology, collection tools, data validation & quality checks, and analytical presentation slides.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-sky-200/70">
             <div class="drive-folder-tab bg-sky-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-100 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -657,7 +499,6 @@
             </div>
           </article>
 
-          <!-- 6. Quiz & Concept Checkpoints -->
           <article data-category="data" onclick="openPdfModal('Quiz & Concept Checkpoints', 'quiz_study_notes.pdf', 'Key data engineering concepts reinforced through weekly quizzes, peer review notes, and structured study checkpoints.')" class="assign-card drive-folder-card cursor-pointer group shadow-md hover:shadow-xl hover:shadow-fuchsia-200/70">
             <div class="drive-folder-tab bg-fuchsia-200"></div>
             <div class="drive-folder-peek mx-4 h-12 bg-gradient-to-r from-fuchsia-300 via-purple-200 to-pink-200 rounded-t-2xl border border-white/80 px-3.5 pt-2 flex items-center justify-between shadow-sm">
@@ -685,13 +526,10 @@
               </div>
             </div>
           </article>
-
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 4: EDUCATION BACKGROUND                               -->
-      <!-- ========================================================= -->
+      <!-- TAB 4: EDUCATION -->
       <section id="tab-education" class="tab-panel hidden">
         <div class="border-b border-purple-100 pb-5 mb-7">
           <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Academic Journey</span>
@@ -699,8 +537,6 @@
         </div>
 
         <div class="relative pl-6 sm:pl-8 border-l-2 border-purple-200 space-y-6">
-
-          <!-- University -->
           <div class="relative">
             <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-purple-600 ring-4 ring-purple-100"></span>
             <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-5">
@@ -716,7 +552,6 @@
             </div>
           </div>
 
-          <!-- Pre-University / Foundation / Matriculation -->
           <div class="relative">
             <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-fuchsia-400 ring-4 ring-fuchsia-100"></span>
             <div class="bg-white border border-purple-200/80 rounded-2xl p-5 shadow-sm">
@@ -731,7 +566,6 @@
             </div>
           </div>
 
-          <!-- Secondary School (SMK) -->
           <div class="relative">
             <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-violet-400 ring-4 ring-violet-100"></span>
             <div class="bg-white border border-purple-200/80 rounded-2xl p-5 shadow-sm">
@@ -745,13 +579,10 @@
               </p>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 5 (SECOND LAST): REFLECTION & SCST1133 JOURNEY        -->
-      <!-- ========================================================= -->
+      <!-- TAB 5: REFLECTION -->
       <section id="tab-reflection" class="tab-panel hidden">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-purple-100 pb-5 mb-6">
           <div>
@@ -763,7 +594,6 @@
           </span>
         </div>
 
-        <!-- Part A: SCST1133 6 Topics & Conceptual Connections -->
         <div class="mb-8">
           <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">SCST1133 Topics &amp; Conceptual Connections</h3>
           <p class="text-xs text-slate-600 mb-4">Connecting course foundations, tools, the data landscape, industry practice, lifecycle, acquisition, governance, ethics, and emerging areas.</p>
@@ -807,7 +637,6 @@
           </div>
         </div>
 
-        <!-- Part B: Artifact Reflections (CLO & Growth) -->
         <div class="mb-8">
           <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">Artifact Reflections (CLO &amp; Growth)</h3>
           <p class="text-xs text-slate-600 mb-4">What I contributed &amp; learned, data engineering concepts/tools applied, challenges overcome, CLO connection, and next improvements.</p>
@@ -855,7 +684,6 @@
           </div>
         </div>
 
-        <!-- Part C: Course Learning Summary -->
         <div class="bg-gradient-to-r from-purple-50 via-pink-50/60 to-violet-50/70 border border-purple-200 rounded-2xl p-5 sm:p-6">
           <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full">Course Learning Summary</span>
           <h3 class="font-serif text-2xl font-bold text-purple-950 mt-2 mb-4">What SCST1133 Changed &amp; Where I Go Next</h3>
@@ -885,20 +713,15 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 6 (LAST): CURRICULUM VITAE (CV) & CONTACT             -->
-      <!-- ========================================================= -->
+      <!-- TAB 6: CV & CONTACT -->
       <section id="tab-cv-contact" class="tab-panel hidden">
         <div class="grid md:grid-cols-12 gap-8 items-start">
-
-          <!-- Left Column: CV Card + Direct Links -->
           <div class="md:col-span-5 space-y-5">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Resume &amp; Links</span>
               <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-0.5">CV &amp; Contact</h2>
             </div>
 
-            <!-- Dedicated CV Box -->
             <div class="bg-gradient-to-br from-purple-100/80 via-fuchsia-50 to-white border border-purple-200 rounded-2xl p-5 shadow-sm">
               <div class="flex items-start gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow">
@@ -920,16 +743,15 @@
               </div>
             </div>
 
-            <!-- Social & Email Links -->
             <div class="space-y-2.5">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+              <a href="[https://linkedin.com](https://linkedin.com)" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
                 <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
                   <i data-lucide="linkedin" class="w-4 h-4 text-purple-600"></i> LinkedIn Profile
                 </span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-purple-500"></i>
               </a>
 
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
+              <a href="[https://github.com](https://github.com)" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 transition">
                 <span class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
                   <i data-lucide="github" class="w-4 h-4 text-purple-600"></i> GitHub Portfolio
                 </span>
@@ -945,7 +767,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Contact Form -->
           <div class="md:col-span-7 bg-purple-50/60 border border-purple-200/80 rounded-2xl p-6">
             <h3 class="font-serif text-2xl font-bold text-purple-950 mb-1">Send a Direct Message</h3>
             <p class="text-xs text-slate-600 mb-4">Have an internship opportunity or question? Leave a message below to send directly to <strong class="text-purple-900">khadijahhedrah@gmail.com</strong>.</p>
@@ -975,43 +796,35 @@
               </div>
             </form>
           </div>
-
         </div>
       </section>
 
     </main>
 
-    <!-- Footer Note -->
     <footer class="text-center mt-5 text-xs text-purple-800/70 font-medium">
       © 2026 Khadijah Hedrah • Data Engineering E-Portfolio
     </footer>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PROJECT ARCHITECTURE & DETAILS MODAL (NO PDF)             -->
-  <!-- ========================================================= -->
+  <!-- PROJECT DETAILS MODAL -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/40 backdrop-blur-sm p-4">
     <div class="bg-white border border-purple-200 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
       <button onclick="closeProjectModal()" aria-label="Close project details" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-800 flex items-center justify-center transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
-      
       <span id="proj-modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full"></span>
       <h3 id="proj-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-purple-950 mt-3"></h3>
       <p id="proj-modal-desc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
-      
       <div class="mt-4 bg-purple-50/80 border border-purple-100 rounded-2xl p-4 space-y-2">
         <p class="text-xs font-bold uppercase tracking-wider text-purple-800">Architecture &amp; Key Outcomes</p>
         <p id="proj-modal-impact" class="text-xs sm:text-sm text-purple-950 leading-relaxed"></p>
       </div>
-
       <div class="mt-4">
         <p class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2">Technologies Used</p>
         <div id="proj-modal-tools" class="flex flex-wrap gap-2"></div>
       </div>
-
       <div class="mt-6 flex items-center justify-between pt-4 border-t border-purple-100">
-        <a id="proj-modal-repo" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-950 transition">
+        <a id="proj-modal-repo" href="[https://github.com](https://github.com)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-950 transition">
           <i data-lucide="github" class="w-4 h-4"></i> View Source Code on GitHub
         </a>
         <button onclick="closeProjectModal()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">
@@ -1021,13 +834,9 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- INTERACTIVE PDF VIEWER MODAL (FOR ASSIGNMENTS & CV)       -->
-  <!-- ========================================================= -->
+  <!-- INTERACTIVE PDF VIEWER MODAL -->
   <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/40 backdrop-blur-sm p-3 sm:p-6">
     <div class="bg-white border border-purple-200 rounded-3xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-
-      <!-- Modal Top Header -->
       <div class="px-5 py-4 bg-purple-50 border-b border-purple-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-purple-600 bg-white px-2.5 py-0.5 rounded-full border border-purple-200">PDF Document Viewer</span>
@@ -1045,22 +854,17 @@
           </button>
         </div>
       </div>
-
-      <!-- Summary Banner -->
       <div class="px-5 py-2.5 bg-purple-50/40 border-b border-purple-100 text-xs text-slate-600 flex items-center justify-between">
         <p id="pdf-modal-desc">Document description appears here.</p>
         <span id="pdf-filename-badge" class="font-mono text-[11px] text-purple-700 bg-purple-100/70 px-2 py-0.5 rounded ml-3 shrink-0">file.pdf</span>
       </div>
-
-      <!-- Embedded PDF Frame -->
       <div class="flex-1 bg-slate-100 relative">
         <iframe id="pdf-iframe" src="" title="Embedded PDF Viewer" class="w-full h-full border-0"></iframe>
       </div>
-
     </div>
   </div>
 
-  <!-- Custom Toast Notification (No alert()) -->
+  <!-- Custom Toast Notification -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-white border border-purple-300 rounded-2xl px-5 py-3 shadow-xl flex items-center space-x-2.5">
       <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
@@ -1069,15 +873,9 @@
   </div>
 
   <script>
-    // Initialize Lucide Icons
     lucide.createIcons();
-
-    // =========================================================
-    // ALAMAT E-MEL ANDA
-    // =========================================================
     const MY_EMAIL = "khadijahhedrah@gmail.com";
 
-    // Folder Tab Switching Logic
     function openFolderTab(tabId) {
       const activePanel = document.getElementById(tabId);
       const activeBtn = document.getElementById('btn-' + tabId);
@@ -1100,7 +898,6 @@
       activeBtn.classList.remove('py-2.5', 'font-semibold', 'text-purple-800');
     }
 
-    // Profile Image Live Preview
     function previewProfileImage(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1116,7 +913,6 @@
       reader.readAsDataURL(file);
     }
 
-    // Open PDF Viewer Modal
     function openPdfModal(title, pdfUrl, description) {
       document.getElementById('pdf-modal-title').textContent = title;
       document.getElementById('pdf-modal-desc').textContent = description;
@@ -1141,7 +937,6 @@
       if (e.target === this) closePdfModal();
     });
 
-    // Project Details Data & Modal Logic
     const projectDetailsData = [
       {
         tag: "ETL Pipeline",
@@ -1149,7 +944,7 @@
         desc: "Built an automated Extract, Transform, and Load (ETL) workflow in Python to ingest daily raw CSV sales exports, standardize date and currency formats, remove duplicate records, and load clean data into a relational PostgreSQL database.",
         impact: "Reduced manual data cleansing time by 60% and eliminated schema mismatch errors prior to business intelligence reporting.",
         tools: ["Python", "Pandas", "PostgreSQL", "SQL", "Automated Scheduling"],
-        repo: "https://github.com"
+        repo: "[https://github.com](https://github.com)"
       },
       {
         tag: "Data Warehouse",
@@ -1157,7 +952,7 @@
         desc: "Designed a dimensional Star Schema data warehouse comprising central Fact tables (patient visits & prescriptions) linked to Dimension tables (patients, doctors, departments, and time) consolidated from three separate hospital databases.",
         impact: "Accelerated monthly operational reporting queries and enabled interactive KPI visualization in Power BI.",
         tools: ["MySQL", "Star Schema", "ERD Modeling", "Power BI"],
-        repo: "https://github.com"
+        repo: "[https://github.com](https://github.com)"
       },
       {
         tag: "Big Data & API",
@@ -1165,7 +960,7 @@
         desc: "Collected and processed over 10,000 public social media posts using Python REST APIs, performing text normalization, stop-word removal, and sentiment scoring to evaluate real-time brand perception trends.",
         impact: "Delivered visual trend insights highlighting peak engagement windows and key customer feedback themes.",
         tools: ["Python", "REST API", "Pandas", "NLP Tokenization", "Jupyter Notebook"],
-        repo: "https://github.com"
+        repo: "[https://github.com](https://github.com)"
       }
     ];
 
@@ -1197,7 +992,6 @@
       if (e.target === this) closeProjectModal();
     });
 
-    // Filter Assignments Category
     function filterAssignments(category, clickedBtn) {
       document.querySelectorAll('.assign-filter-btn').forEach(btn => {
         btn.classList.remove('bg-purple-700', 'text-white', 'border-purple-700', 'shadow-md');
@@ -1216,7 +1010,6 @@
       });
     }
 
-    // Copy Email Helper (iframe-safe fallback)
     function copyEmailAddress() {
       const tempInput = document.createElement('input');
       tempInput.value = MY_EMAIL;
@@ -1224,9 +1017,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-      } catch (err) {
-        // Fallback handled by toast
-      }
+      } catch (err) {}
       document.body.removeChild(tempInput);
 
       const badge = document.getElementById('copy-badge');
@@ -1235,7 +1026,6 @@
       setTimeout(() => badge.textContent = "Copy", 2000);
     }
 
-    // Contact Form Submit (Terus ke Gmail tanpa bergantung pada pelayan luar yang down)
     function handleContactSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('sender-name').value.trim();
@@ -1250,15 +1040,13 @@
         "\nReply-To Email: " + email
       );
 
-      // Buka Gmail Compose terus dengan alamat, tajuk & mesej siap diisi
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MY_EMAIL)}&su=${subject}&body=${body}`;
+      const gmailUrl = `[https://mail.google.com/mail/?view=cm&fs=1&to=$](https://mail.google.com/mail/?view=cm&fs=1&to=$){encodeURIComponent(MY_EMAIL)}&su=${subject}&body=${body}`;
       window.open(gmailUrl, '_blank', 'noopener,noreferrer');
 
       showToast("Membuka Gmail untuk menghantar mesej ke " + MY_EMAIL + "!");
       document.getElementById('contact-form').reset();
     }
 
-    // Pilihan tambahan: Buka aplikasi e-mel lalai (Outlook / Apple Mail / Phone Mail)
     function sendViaDefaultMailApp() {
       const name = document.getElementById('sender-name').value.trim() || "Portfolio Visitor";
       const email = document.getElementById('sender-email').value.trim();
@@ -1275,7 +1063,6 @@
       showToast("Membuka aplikasi e-mel...");
     }
 
-    // Toast Notification Helper
     let toastTimer;
     function showToast(message) {
       const banner = document.getElementById('toast-banner');
