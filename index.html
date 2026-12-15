@@ -1234,6 +1234,8 @@
       .hero-name { font-size: 38px; }
     }
   </style>
+<style>/* Latar belakang corak bunga */
+body{background-color:#f4effd!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c9b1ee' stroke-width='1.6' stroke-linecap='round' opacity='0.7'%3E%3Cpath d='M20 70 C40 40 60 20 70 0'/%3E%3Cpath d='M38 46 C24 44 18 30 30 24 C38 30 40 38 38 46Z' fill='%23ece2fb'/%3E%3Cpath d='M52 28 C64 30 72 18 64 10 C56 14 52 20 52 28Z' fill='%23ece2fb'/%3E%3Cpath d='M190 200 C205 175 220 160 232 140'/%3E%3Cpath d='M206 176 C192 172 190 158 202 154 C208 160 208 168 206 176Z' fill='%23ece2fb'/%3E%3C/g%3E%3Cg fill='%23e6d8f8' stroke='%23d3bff1' stroke-width='1.4' opacity='0.8'%3E%3Cg transform='translate%28200 60%29'%3E%3Ccircle cx='0' cy='-10' r='8'/%3E%3Ccircle cx='9.5' cy='-3' r='8'/%3E%3Ccircle cx='6' cy='8' r='8'/%3E%3Ccircle cx='-6' cy='8' r='8'/%3E%3Ccircle cx='-9.5' cy='-3' r='8'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23d9c6f5'/%3E%3C/g%3E%3Cg transform='translate%2870 190%29'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.5' cy='-3' r='7'/%3E%3Ccircle cx='5' cy='7' r='7'/%3E%3Ccircle cx='-5' cy='7' r='7'/%3E%3Ccircle cx='-8.5' cy='-3' r='7'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23d9c6f5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23cdb3ef' opacity='0.8'%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3Ccircle cx='130' cy='40' r='3'/%3E%3Ccircle cx='125' cy='48' r='3'/%3E%3Ccircle cx='150' cy='130' r='3'/%3E%3Ccircle cx='160' cy='130' r='3'/%3E%3Ccircle cx='155' cy='138' r='3'/%3E%3Ccircle cx='30' cy='120' r='2.5'/%3E%3Ccircle cx='238' cy='240' r='2.5'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:260px 260px!important;background-repeat:repeat!important;background-attachment:fixed}</style>
 </head>
 <body>
 
@@ -1288,12 +1290,12 @@
         <div class="about-grid">
           <div class="about-left">
             <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)" />
-            <div class="avatar-circle" onclick="document.getElementById('photoInput').click()" title="Click to upload profile photo">
+            <div class="avatar-circle" id="avatarCircle" title="">
               <img id="avatarPreview" alt="Profile Photo" />
-              <span class="avatar-placeholder" id="avatarPlaceholder">Click to Add Photo</span>
+              <span class="avatar-placeholder" id="avatarPlaceholder">Profile Photo</span>
             </div>
 
-            <button class="upload-link" onclick="document.getElementById('photoInput').click()">
+            <button class="upload-link" id="uploadLink" style="display:none" onclick="document.getElementById('photoInput').click()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
               Upload / Change Profile Photo
             </button>
@@ -1789,18 +1791,60 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // ===== Owner-only photo control =====
+    // Visitors see no upload control at all. The owner types the secret code
+    // anywhere on the page to reveal it, and the choice is remembered on that device.
+    const OWNER_CODE = 'kh2026';
+    const OWNER_KEY = 'kh_owner_mode';
+    const AVATAR_KEY = 'kh_avatar';
+    let typedKeys = '';
+
+    function applyOwnerMode(on) {
+      const link = document.getElementById('uploadLink');
+      const circle = document.getElementById('avatarCircle');
+      if (!link || !circle) return;
+      link.style.display = on ? 'inline-flex' : 'none';
+      circle.onclick = on ? function () { document.getElementById('photoInput').click(); } : null;
+      circle.title = on ? 'Click to change profile photo' : '';
+      circle.style.cursor = on ? 'pointer' : 'default';
+    }
+
+    function showAvatar(src) {
+      const img = document.getElementById('avatarPreview');
+      img.src = src;
+      img.style.display = 'block';
+      document.getElementById('avatarPlaceholder').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key.length !== 1) return;
+      typedKeys = (typedKeys + e.key.toLowerCase()).slice(-OWNER_CODE.length);
+      if (typedKeys === OWNER_CODE) {
+        typedKeys = '';
+        const next = localStorage.getItem(OWNER_KEY) !== '1';
+        localStorage.setItem(OWNER_KEY, next ? '1' : '0');
+        applyOwnerMode(next);
+      }
+    });
+
     function handlePhotoUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(evt) {
-        const img = document.getElementById('avatarPreview');
-        img.src = evt.target.result;
-        img.style.display = 'block';
-        document.getElementById('avatarPlaceholder').style.display = 'none';
+      reader.onload = function (evt) {
+        showAvatar(evt.target.result);
+        try { localStorage.setItem(AVATAR_KEY, evt.target.result); } catch (err) {}
       };
       reader.readAsDataURL(file);
     }
+
+    (function initPhoto() {
+      applyOwnerMode(localStorage.getItem(OWNER_KEY) === '1');
+      const saved = localStorage.getItem(AVATAR_KEY);
+      if (saved) showAvatar(saved);
+    })();
 
     function filterFolders(category, btnEl) {
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
