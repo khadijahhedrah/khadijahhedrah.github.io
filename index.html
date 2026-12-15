@@ -1289,16 +1289,13 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
       <section id="sec-about" class="tab-panel active">
         <div class="about-grid">
           <div class="about-left">
-            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)" />
-            <div class="avatar-circle" id="avatarCircle" title="">
-              <img id="avatarPreview" alt="Profile Photo" />
+            <!-- PROFILE PHOTO: to change it, replace the file public/profile.jpg in GitHub (keep the same name). -->
+            <div class="avatar-circle" id="avatarCircle" style="cursor:default">
+              <img id="avatarPreview" src="profile.jpg" alt="Profile Photo"
+                   onload="this.style.display='block';document.getElementById('avatarPlaceholder').style.display='none'"
+                   onerror="this.style.display='none'" />
               <span class="avatar-placeholder" id="avatarPlaceholder">Profile Photo</span>
             </div>
-
-            <button class="upload-link" id="uploadLink" style="display:none" onclick="document.getElementById('photoInput').click()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              Upload / Change Profile Photo
-            </button>
 
             <div class="cohort-badge">YEAR 1 / COHORT • UTM</div>
 
@@ -1790,61 +1787,6 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
       document.getElementById('sec-' + tabKey).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    // ===== Owner-only photo control =====
-    // Visitors see no upload control at all. The owner types the secret code
-    // anywhere on the page to reveal it, and the choice is remembered on that device.
-    const OWNER_CODE = 'kh2026';
-    const OWNER_KEY = 'kh_owner_mode';
-    const AVATAR_KEY = 'kh_avatar';
-    let typedKeys = '';
-
-    function applyOwnerMode(on) {
-      const link = document.getElementById('uploadLink');
-      const circle = document.getElementById('avatarCircle');
-      if (!link || !circle) return;
-      link.style.display = on ? 'inline-flex' : 'none';
-      circle.onclick = on ? function () { document.getElementById('photoInput').click(); } : null;
-      circle.title = on ? 'Click to change profile photo' : '';
-      circle.style.cursor = on ? 'pointer' : 'default';
-    }
-
-    function showAvatar(src) {
-      const img = document.getElementById('avatarPreview');
-      img.src = src;
-      img.style.display = 'block';
-      document.getElementById('avatarPlaceholder').style.display = 'none';
-    }
-
-    document.addEventListener('keydown', function (e) {
-      const tag = (e.target && e.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key.length !== 1) return;
-      typedKeys = (typedKeys + e.key.toLowerCase()).slice(-OWNER_CODE.length);
-      if (typedKeys === OWNER_CODE) {
-        typedKeys = '';
-        const next = localStorage.getItem(OWNER_KEY) !== '1';
-        localStorage.setItem(OWNER_KEY, next ? '1' : '0');
-        applyOwnerMode(next);
-      }
-    });
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (evt) {
-        showAvatar(evt.target.result);
-        try { localStorage.setItem(AVATAR_KEY, evt.target.result); } catch (err) {}
-      };
-      reader.readAsDataURL(file);
-    }
-
-    (function initPhoto() {
-      applyOwnerMode(localStorage.getItem(OWNER_KEY) === '1');
-      const saved = localStorage.getItem(AVATAR_KEY);
-      if (saved) showAvatar(saved);
-    })();
 
     function filterFolders(category, btnEl) {
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
