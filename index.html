@@ -1267,28 +1267,29 @@
     .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(6) { animation-delay: 0.40s; }
     .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(n+7) { animation-delay: 0.48s; }
 
-    /* 3. Floral frame around the profile photo */
-    .avatar-frame { position: relative; display: flex; margin-bottom: 16px; }
-    .avatar-frame .avatar-circle { margin-bottom: 0; }
+    /* 3. Flower-shaped photo with a layered frame */
+    .avatar-frame {
+      position: relative; display: flex; margin: 14px 0 30px;
+      filter: drop-shadow(0 12px 18px rgba(139, 44, 245, 0.18));
+    }
+    .avatar-frame .avatar-circle {
+      margin-bottom: 0; border: 0; border-radius: 0; box-shadow: none;
+      clip-path: url(#flowerClip);
+    }
+    .avatar-frame .avatar-circle:hover { box-shadow: none; }
     .avatar-ring {
-      position: absolute; inset: -16px; border-radius: 50%;
-      border: 2px dashed rgba(173, 128, 235, 0.55);
-      animation: ringSpin 36s linear infinite;
+      position: absolute; inset: -14px;
+      background: linear-gradient(145deg, #c9a4f7, #f3b6dc);
+      clip-path: url(#flowerClip);
       pointer-events: none;
     }
-    .avatar-ring span {
-      position: absolute; font-size: 18px; line-height: 1; color: #b98cf0;
-      transform: translate(-50%, -50%);
+    .avatar-ring::before {
+      content: ""; position: absolute; inset: 4px;
+      background: #fff; clip-path: url(#flowerClip);
     }
-    .avatar-ring span:nth-child(1) { top: 0; left: 50%; }
-    .avatar-ring span:nth-child(2) { top: 50%; left: 100%; color: #f0a6cf; }
-    .avatar-ring span:nth-child(3) { top: 100%; left: 50%; }
-    .avatar-ring span:nth-child(4) { top: 50%; left: 0; color: #f0a6cf; }
-    @keyframes ringSpin { to { transform: rotate(360deg); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .petal-layer { display: none; }
-      .avatar-ring { animation: none; }
+      .petal { animation: none; }
       .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card) { animation: none; }
     }
   </style>
@@ -1297,6 +1298,7 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
 </head>
 <body>
   <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="flowerClip" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.37"/><circle cx="0.5000" cy="0.1700" r="0.17"/><circle cx="0.7333" cy="0.2667" r="0.17"/><circle cx="0.8300" cy="0.5000" r="0.17"/><circle cx="0.7333" cy="0.7333" r="0.17"/><circle cx="0.5000" cy="0.8300" r="0.17"/><circle cx="0.2667" cy="0.7333" r="0.17"/><circle cx="0.1700" cy="0.5000" r="0.17"/><circle cx="0.2667" cy="0.2667" r="0.17"/></clipPath></defs></svg>
 
   <div class="portfolio-wrapper">
     <!-- Top Status Bar -->
@@ -1350,7 +1352,7 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
           <div class="about-left">
             <!-- PROFILE PHOTO: to change it, replace the file public/profile.jpg in GitHub (keep the same name). -->
             <div class="avatar-frame">
-              <div class="avatar-ring" aria-hidden="true"><span>✦</span><span>✿</span><span>✦</span><span>✿</span></div>
+              <div class="avatar-ring" aria-hidden="true"></div>
             <div class="avatar-circle" id="avatarCircle" style="cursor:default">
               <img id="avatarPreview" src="profile.jpg" alt="Profile Photo"
                    onload="this.style.display='block';document.getElementById('avatarPlaceholder').style.display='none'"
@@ -1859,6 +1861,10 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         const p = document.createElement('span');
         p.className = 'petal';
         p.style.left = (Math.random() * 100) + '%';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          p.style.top = (Math.random() * 100) + '%';
+          p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        }
         p.style.setProperty('--s', (10 + Math.random() * 10) + 'px');
         p.style.setProperty('--c', colors[i % colors.length]);
         p.style.setProperty('--d', (12 + Math.random() * 10) + 's');
