@@ -2204,19 +2204,24 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.deltaY === 0) return;
         var now = Date.now();
         var dir = e.deltaY > 0 ? 1 : -1;
-        var freshGesture = now - lastWheel > 200;
+        var gap = now - lastWheel;
+        var freshGesture = gap > 200;
         lastWheel = now;
         if (now < lockedUntil) return;
-        // Kira hanya jika scroll itu BERMULA ketika sudah berada di hujung halaman,
-        // supaya scroll laju ke bawah tidak terus melompat ke section lain.
-        if (freshGesture || dir !== gestureDir) {
+        if (dir !== gestureDir) {
           gestureDir = dir;
-          startedAtEdge = edgeFor(dir) ? dir : 0;
           pushed = 0;
+          freshGesture = true;
         }
-        if (startedAtEdge !== dir) return;
+        // Kira hanya jika scroll itu BERMULA ketika sudah berada di hujung halaman,
+        // dan perlu scroll beberapa kali lagi di situ sebelum section bertukar.
+        if (freshGesture) {
+          startedAtEdge = edgeFor(dir) ? dir : 0;
+          if (gap > 1200) pushed = 0;
+        }
+        if (startedAtEdge !== dir) { pushed = 0; return; }
         pushed += Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
-        if (pushed < 80) return;
+        if (pushed < 500) return;
         pushed = 0;
         startedAtEdge = 0;
         lockedUntil = now + 900;
