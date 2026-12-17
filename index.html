@@ -2191,6 +2191,37 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
         go(e.key === 'ArrowRight' ? 1 : -1);
       });
+
+      // ===== PC: scroll sampai habis bawah, scroll lagi -> section seterusnya (atas -> section sebelumnya) =====
+      var lastWheel = 0, gestureDir = 0, startedAtEdge = 0, pushed = 0, lockedUntil = 0;
+      function edgeFor(dir) {
+        var doc = document.scrollingElement || document.documentElement;
+        if (dir > 0) return window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+        return window.scrollY <= 1;
+      }
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.metaKey || overlayOpen()) return;
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.deltaY === 0) return;
+        var now = Date.now();
+        var dir = e.deltaY > 0 ? 1 : -1;
+        var freshGesture = now - lastWheel > 200;
+        lastWheel = now;
+        if (now < lockedUntil) return;
+        // Kira hanya jika scroll itu BERMULA ketika sudah berada di hujung halaman,
+        // supaya scroll laju ke bawah tidak terus melompat ke section lain.
+        if (freshGesture || dir !== gestureDir) {
+          gestureDir = dir;
+          startedAtEdge = edgeFor(dir) ? dir : 0;
+          pushed = 0;
+        }
+        if (startedAtEdge !== dir) return;
+        pushed += Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
+        if (pushed < 80) return;
+        pushed = 0;
+        startedAtEdge = 0;
+        lockedUntil = now + 900;
+        go(dir);
+      }, { passive: true });
     })();
   </script>
 </body>
