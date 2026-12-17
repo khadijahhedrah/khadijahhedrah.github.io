@@ -2122,5 +2122,76 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
       if (e.target.id === 'modalBackdrop') closeModal();
     }
   </script>
+  <style>html, body { overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }</style>
+  <script>
+    // ===== Swipe kiri / kanan (dan kekunci anak panah) untuk tukar section =====
+    (function () {
+      function tabKeys() {
+        return Array.prototype.map.call(document.querySelectorAll('.tabs-nav .tab-btn'), function (b) { return b.dataset.tab; });
+      }
+      function currentIndex() {
+        var active = document.querySelector('.tabs-nav .tab-btn.active');
+        return active ? tabKeys().indexOf(active.dataset.tab) : 0;
+      }
+      function overlayOpen() {
+        return !!document.querySelector('.modal-backdrop.open, .photo-lightbox.open');
+      }
+      function showActiveTabButton() {
+        var nav = document.querySelector('.tabs-nav');
+        var btn = document.querySelector('.tabs-nav .tab-btn.active');
+        if (!nav || !btn) return;
+        var left = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      function go(step) {
+        var keys = tabKeys();
+        var next = currentIndex() + step;
+        if (next < 0 || next >= keys.length) return;
+        switchTab(keys[next]);
+        showActiveTabButton();
+      }
+      // Jangan tukar section kalau jari bermula pada kawasan yang memang boleh digeser ke tepi / ruangan menaip
+      function startsInSideScroller(el) {
+        while (el && el !== document.body && el.nodeType === 1) {
+          var tag = el.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+          var ox = getComputedStyle(el).overflowX;
+          if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      var startX = 0, startY = 0, startT = 0, tracking = false;
+      document.addEventListener('touchstart', function (e) {
+        tracking = false;
+        if (e.touches.length !== 1 || overlayOpen() || startsInSideScroller(e.target)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startT = Date.now();
+        tracking = true;
+      }, { passive: true });
+      document.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - startX;
+        var dy = t.clientY - startY;
+        if (Date.now() - startT > 800) return;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        go(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || overlayOpen()) return;
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        go(e.key === 'ArrowRight' ? 1 : -1);
+      });
+    })();
+  </script>
 </body>
 </html>
