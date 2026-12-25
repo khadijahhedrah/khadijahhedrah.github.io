@@ -1297,6 +1297,69 @@
       .petal { animation: none; }
       .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card) { animation: none; }
     }
+    /* Folder peek: file sheets slide out of a folder on hover/touch (no content changes) */
+    .folder-card { position: relative; overflow: visible; isolation: isolate; }
+    .folder-card .folder-tab { border-radius: 19px 19px 0 0; }
+    .folder-card .folder-body { border-bottom-left-radius: 19px; border-bottom-right-radius: 19px; }
+    .f-pink    { --ff-bg: #fbcfe8; --ff-fg: #9d174d; }
+    .f-purple  { --ff-bg: #e9d5ff; --ff-fg: #6b21a8; }
+    .f-amber   { --ff-bg: #fde68a; --ff-fg: #92400e; }
+    .f-green   { --ff-bg: #a7f3d0; --ff-fg: #065f46; }
+    .f-blue    { --ff-bg: #bae6fd; --ff-fg: #075985; }
+    .f-magenta { --ff-bg: #f5d0fe; --ff-fg: #86198f; }
+    .folder-file {
+      position: absolute; top: 8px; left: var(--x); z-index: -1;
+      width: 82%; height: 210px; padding: 5px 16px 0;
+      background: linear-gradient(135deg, #fff 0%, var(--ff-bg) 100%);
+      border: 2px solid #fff; border-radius: 14px;
+      box-shadow: 0 10px 22px rgba(67, 25, 100, 0.22);
+      pointer-events: none; overflow: hidden;
+      transform: translateY(0) rotate(0deg);
+      transition: transform 0.45s cubic-bezier(.2,.8,.2,1) var(--wait);
+    }
+    .folder-file::after {
+      content: ""; position: absolute; top: 0; right: 0;
+      width: 62px; height: 62px; border-radius: 16px;
+      top: 52px; right: 18px; transform: rotate(-12deg);
+      background: var(--ff-fg); opacity: 0.14;
+      box-shadow: -34px 22px 0 var(--ff-fg);
+    }
+    .folder-file b {
+      display: inline-block; max-width: 100%;
+      padding: 3px 0; border-radius: 6px;
+      background: transparent; color: var(--ff-fg);
+      font-size: 15px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top;
+    }
+    .folder-file i {
+      display: block; width: 46%; height: 6px; margin-top: 14px; border-radius: 4px;
+      background: var(--ff-fg); opacity: 0.2;
+    }
+    .folder-file i + i { width: 32%; margin-top: 8px; }
+    .folder-file.has-cover { padding: 0; background: #fff; }
+    .folder-file.has-cover::after { display: none; }
+    .folder-file.has-cover img {
+      display: block; width: 100%; height: 100%; object-fit: contain;
+      object-position: center top; background: #fff;
+    }
+    .folder-file.video-cover { height: auto; aspect-ratio: 16 / 9; background: #111; }
+    .folder-file.video-cover img { object-fit: cover; aspect-ratio: 16 / 9; }
+    .video-cover .video-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 58px; height: 40px;
+      border-radius: 11px; background: #ff0033; color: #fff;
+      font-size: 23px; line-height: 1; box-shadow: 0 3px 12px #0005;
+    }
+    .video-cover .video-brand {
+      position: absolute; left: 8px; top: 6px; color: #fff; background: #000b;
+      padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    }
+    .folder-card:hover, .folder-card.peek { z-index: 2; }
+    .filter-bar { position: relative; z-index: 3; }
+    .folder-card:hover .folder-file,
+    .folder-card.peek .folder-file { transform: translateY(var(--lift)) rotate(var(--rot)); }
+    @media (prefers-reduced-motion: reduce) { .folder-file { transition: none; } }
+
     /* Photo lightbox: click the profile photo to view it large */
     .photo-lightbox {
       position: fixed; inset: 0; z-index: 120;
@@ -2002,7 +2065,7 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         pill: 'INDUSTRY TALKS ×3 • CLO INDUSTRY',
         title: 'Industry Talks × 3',
         desc: 'Comprehensive academic posters, comparative summaries, and news-style reports covering three invited industry speaker sessions on data engineering and analytics.',
-        deliverables: ['<a href="industry-talk1.pdf" target="_blank" rel="noopener">Open industry-talk1.pdf</a>','3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
+        deliverables: ['<a href="/__l5e/assets-v1/3ad51a0f-60a9-48cf-85e6-cc609941e440/industry-talk1.pdf" target="_blank" rel="noopener">Open industry-talk1.pdf</a>','3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
       },
       {
         pill: 'INDUSTRY VISIT ×1 • CLO FIELDWORK',
@@ -2226,6 +2289,68 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         startedAtEdge = 0;
         lockedUntil = now + 900;
         go(dir);
+      }, { passive: true });
+    })();
+  </script>
+  <script>
+    /* Folder peek: build one file sheet per item named on the folder's own tab label. */
+    (function () {
+      var cards = document.querySelectorAll('.folder-card');
+      cards.forEach(function (card) {
+        var label = card.querySelector('.folder-tab span');
+        if (!label) return;
+        var names = label.textContent.split('\u2022').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 4);
+        var covers = card.dataset.cat === 'talks' ? [
+          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 }
+        ] : card.dataset.cat === 'video' ? [
+          { src: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
+        ] : [];
+        if (covers.length) names = [card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk_front page'];
+        var n = names.length;
+        names.forEach(function (name, i) {
+          var f = document.createElement('div');
+          f.className = 'folder-file';
+          f.setAttribute('aria-hidden', 'true');
+          f.style.setProperty('--x', (n === 1 ? 9 : 3 + i * (12 / (n - 1))) + '%');
+          f.style.setProperty('--rot', '-5deg');
+          f.style.setProperty('--lift', (-122 + i * 26) + 'px');
+          f.style.setProperty('--wait', (i * 0.05) + 's');
+          if (covers[i]) {
+            f.classList.add('has-cover');
+            f.style.zIndex = String(-n + i);
+            var img = document.createElement('img');
+            img.src = covers[i].src;
+            img.alt = '';
+            img.width = covers[i].width;
+            img.height = covers[i].height;
+            img.loading = 'lazy';
+            f.appendChild(img);
+            if (covers[i].video) {
+              f.classList.add('video-cover');
+              f.style.setProperty('--lift', '-112px');
+              var play = document.createElement('span');
+              play.className = 'video-play';
+              play.textContent = '▶';
+              f.appendChild(play);
+              var brand = document.createElement('span');
+              brand.className = 'video-brand';
+              brand.textContent = 'YouTube';
+              f.appendChild(brand);
+            }
+          } else {
+            var b = document.createElement('b');
+            b.textContent = name;
+            f.appendChild(b);
+            f.appendChild(document.createElement('i'));
+            f.appendChild(document.createElement('i'));
+          }
+          card.appendChild(f);
+        });
+      });
+      /* Touch screens: the sheets come out as soon as a folder is touched. */
+      document.addEventListener('touchstart', function (e) {
+        var hit = e.target.closest ? e.target.closest('.folder-card') : null;
+        cards.forEach(function (c) { c.classList.toggle('peek', c === hit); });
       }, { passive: true });
     })();
   </script>
