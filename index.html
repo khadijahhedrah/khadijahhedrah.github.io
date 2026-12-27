@@ -2065,7 +2065,7 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         pill: 'INDUSTRY TALKS ×3 • CLO INDUSTRY',
         title: 'Industry Talks × 3',
         desc: 'Comprehensive academic posters, comparative summaries, and news-style reports covering three invited industry speaker sessions on data engineering and analytics.',
-        deliverables: ['<a href="/__l5e/assets-v1/3ad51a0f-60a9-48cf-85e6-cc609941e440/industry-talk1.pdf" target="_blank" rel="noopener">Open industry-talk1.pdf</a>','3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
+        deliverables: ['<a href="/__l5e/assets-v1/3ad51a0f-60a9-48cf-85e6-cc609941e440/industry-talk1.pdf" target="_blank" rel="noopener">Open industry-talk1.pdf</a>','<a href="/__l5e/assets-v1/227f4166-db97-4e11-9d6e-b39de8cce83b/industry-talk2.pdf" target="_blank" rel="noopener">Open industry-talk2.pdf</a>','3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
       },
       {
         pill: 'INDUSTRY VISIT ×1 • CLO FIELDWORK',
@@ -2107,6 +2107,39 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
+    function openPortfolioPdf(event) {
+      event.preventDefault();
+      const link = event.currentTarget;
+      const viewer = window.open('', '_blank');
+      if (viewer) {
+        viewer.document.title = link.textContent;
+        viewer.document.body.textContent = 'Membuka PDF…';
+      }
+      fetch(link.href, { credentials: 'same-origin' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('PDF unavailable');
+          return response.blob();
+        })
+        .then(async function (blob) {
+          if ((await blob.slice(0, 5).text()) !== '%PDF-') throw new Error('Invalid PDF response');
+          const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+          if (viewer && !viewer.closed) {
+            viewer.location.replace(url);
+          } else {
+            const download = document.createElement('a');
+            download.href = url;
+            download.download = link.pathname.split('/').pop();
+            document.body.appendChild(download);
+            download.click();
+            download.remove();
+          }
+        })
+        .catch(function () {
+          if (viewer && !viewer.closed) viewer.close();
+          alert('PDF belum dapat dibuka. Sila cuba lagi.');
+        });
+    }
+
     function openArtifactModal(idx) {
       const a = artifactsData[idx];
       document.getElementById('modalContent').innerHTML = `
@@ -2118,6 +2151,9 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
           <ul>${a.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
         </div>
       `;
+      document.querySelectorAll('#modalContent a[href$=".pdf"]').forEach(function (link) {
+        link.addEventListener('click', openPortfolioPdf);
+      });
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
@@ -2301,11 +2337,12 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         if (!label) return;
         var names = label.textContent.split('\u2022').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 4);
         var covers = card.dataset.cat === 'talks' ? [
-          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 }
+          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
+          { src: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
         ] : card.dataset.cat === 'video' ? [
           { src: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
         ] : [];
-        if (covers.length) names = [card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk_front page'];
+        if (covers.length) names = covers.map(function (cover, i) { return card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk' + (i + 1) + '_front page'; });
         var n = names.length;
         names.forEach(function (name, i) {
           var f = document.createElement('div');
