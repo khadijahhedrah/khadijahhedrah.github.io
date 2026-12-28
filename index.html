@@ -2337,10 +2337,10 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         if (!label) return;
         var names = label.textContent.split('\u2022').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 4);
         var covers = card.dataset.cat === 'talks' ? [
-          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
-          { src: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
+          { src: './industry-talk1_front page', width: 1122, height: 1402 },
+          { src: './industry-talk2_front page', width: 1051, height: 1496 }
         ] : card.dataset.cat === 'video' ? [
-          { src: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
+          { src: 'https://img.youtube.com/vi/PjJH_swJnYE/hqdefault.jpg', width: 480, height: 360, video: true }
         ] : [];
         if (covers.length) names = covers.map(function (cover, i) { return card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk' + (i + 1) + '_front page'; });
         var n = names.length;
