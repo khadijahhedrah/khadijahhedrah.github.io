@@ -1219,6 +1219,54 @@
       line-height: 1.6;
     }
 
+    .modal-box:has(.pdf-card-grid) { max-height: calc(100dvh - 40px); overflow-y: auto; }
+    .pdf-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .pdf-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #e5d4fc;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text-dark);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(42, 10, 74, 0.06);
+    }
+    a.pdf-card:hover, a.pdf-card:focus-visible {
+      border-color: #7e22ce;
+      outline: 2px solid #7e22ce;
+      outline-offset: 2px;
+    }
+    .pdf-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #f3e8ff;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .pdf-card-name { padding: 12px; font-weight: 700; overflow-wrap: anywhere; }
+    .pdf-card-type { display: block; color: #7e22ce; font-size: 11px; margin-bottom: 4px; }
+    .artifact-label-card { padding: 16px 12px; gap: 12px; }
+    .artifact-label-card .pdf-card-name { padding: 0; }
+    .artifact-file-icon { width: 30px; height: 36px; color: #7e22ce; }
+    .artifact-file-status { font-size: 11px; color: var(--text-muted); margin-top: auto; }
+    .artifact-video-cover { position: relative; }
+    .artifact-video-cover img { height: auto; aspect-ratio: 16 / 9; padding: 0; object-fit: cover; display: block; }
+    .artifact-video-cover .video-play { z-index: 1; }
+    @media (max-width: 480px) {
+      .modal-box:has(.pdf-card-grid) { padding: 26px 18px; }
+      .pdf-card-grid { gap: 10px; }
+      .pdf-card img { height: 160px; padding: 5px; }
+      .pdf-card-name { padding: 10px 8px; font-size: 12px; }
+    }
+
     @media (max-width: 960px) {
       .main-card { padding: 28px 22px; }
       .about-grid, .contact-grid { grid-template-columns: 1fr; }
@@ -2065,7 +2113,11 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         pill: 'INDUSTRY TALKS ×3 • CLO INDUSTRY',
         title: 'Industry Talks × 3',
         desc: 'Comprehensive academic posters, comparative summaries, and news-style reports covering three invited industry speaker sessions on data engineering and analytics.',
-        deliverables: ['<a href="./industry-talk1.pdf" target="_blank" rel="noopener">Open industry-talk1.pdf</a>', '<a href="./industry-talk2.pdf" target="_blank" rel="noopener">Open industry-talk2.pdf</a>', '3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix'
+        files: [
+          { name: 'industry-talk1.pdf', href: '/__l5e/assets-v1/3ad51a0f-60a9-48cf-85e6-cc609941e440/industry-talk1.pdf', cover: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
+          { name: 'industry-talk2.pdf', href: '/__l5e/assets-v1/227f4166-db97-4e11-9d6e-b39de8cce83b/industry-talk2.pdf', cover: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
+        ],
+        deliverables: ['3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
       },
       {
         pill: 'INDUSTRY VISIT ×1 • CLO FIELDWORK',
@@ -2077,7 +2129,10 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         pill: 'LIFECYCLE VIDEO • CLO2 PIPELINE',
         title: 'Data Engineering Lifecycle Video',
         desc: 'Educational explainer video and visual storyboard illustrating end-to-end data flow from generation and ingestion through transformation and analytics serving.',
-        deliverables: ['<a href="https://www.youtube.com/watch?v=PjJH_swJnYE&feature=youtu.be" target="_blank" rel="noopener">Watch Video di YouTube</a>','MP4 Explainer Video Presentation', 'Visual Storyboard & Script Deck (PDF)', 'Architecture Diagram Summary']
+        files: [
+          { name: 'Watch Video di YouTube', href: 'https://www.youtube.com/watch?v=PjJH_swJnYE&feature=youtu.be', cover: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
+        ],
+        deliverables: ['MP4 Explainer Video Presentation', 'Visual Storyboard & Script Deck (PDF)', 'Architecture Diagram Summary']
       },
       {
         pill: 'DATA ACQUISITION • CLO DATA QUALITY',
@@ -2110,34 +2165,10 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
     function openPortfolioPdf(event) {
       event.preventDefault();
       const link = event.currentTarget;
-      const viewer = window.open('', '_blank');
-      if (viewer) {
-        viewer.document.title = link.textContent;
-        viewer.document.body.textContent = 'Membuka PDF…';
-      }
-      fetch(link.href, { credentials: 'same-origin' })
-        .then(function (response) {
-          if (!response.ok) throw new Error('PDF unavailable');
-          return response.blob();
-        })
-        .then(async function (blob) {
-          if ((await blob.slice(0, 5).text()) !== '%PDF-') throw new Error('Invalid PDF response');
-          const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
-          if (viewer && !viewer.closed) {
-            viewer.location.replace(url);
-          } else {
-            const download = document.createElement('a');
-            download.href = url;
-            download.download = link.pathname.split('/').pop();
-            document.body.appendChild(download);
-            download.click();
-            download.remove();
-          }
-        })
-        .catch(function () {
-          if (viewer && !viewer.closed) viewer.close();
-          alert('PDF belum dapat dibuka. Sila cuba lagi.');
-        });
+      const filename = link.pathname.split('/').pop();
+      const url = '/pdf?file=' + encodeURIComponent(filename);
+      const viewer = window.open(url, '_blank');
+      if (!viewer) window.location.assign(url);
     }
 
     function openArtifactModal(idx) {
@@ -2148,7 +2179,21 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         <p>${a.desc}</p>
         <div class="modal-list">
           <strong>Included Evidence &amp; Deliverables:</strong>
-          <ul>${a.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
+          <div class="pdf-card-grid">${(a.files || []).map(file => `
+            <a class="pdf-card" href="${file.href}" target="_blank" rel="noopener" aria-label="Open ${file.name}">
+              ${file.video ? '<div class="artifact-video-cover">' : ''}
+                <img src="${file.cover}" alt="Muka depan ${file.name}" width="${file.width}" height="${file.height}" loading="lazy" />
+              ${file.video ? '<span class="video-play" aria-hidden="true">▶</span></div>' : ''}
+              <span class="pdf-card-name"><span class="pdf-card-type">${file.video ? 'YouTube' : 'PDF'}</span>${file.name}</span>
+            </a>`).join('')}
+            ${idx !== 1 ? a.deliverables.map(d => `
+              <div class="pdf-card artifact-label-card">
+                <svg class="artifact-file-icon" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 1h9l6 6v19H5z"/><path d="M14 1v7h6M8 13h9M8 17h9M8 21h6"/></svg>
+                <span class="pdf-card-name">${d}</span>
+                <span class="artifact-file-status">Fail belum ditambah</span>
+              </div>`).join('') : ''}
+          </div>
+          ${idx === 1 ? `<ul>${a.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
         </div>
       `;
       document.querySelectorAll('#modalContent a[href$=".pdf"]').forEach(function (link) {
@@ -2337,10 +2382,10 @@ body{background-color:#f4effd!important;background-image:url("data:image/svg+xml
         if (!label) return;
         var names = label.textContent.split('\u2022').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 4);
         var covers = card.dataset.cat === 'talks' ? [
-          { src: './industry-talk1_front page', width: 1122, height: 1402 },
-          { src: './industry-talk2_front page', width: 1051, height: 1496 }
+          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
+          { src: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
         ] : card.dataset.cat === 'video' ? [
-          { src: 'https://img.youtube.com/vi/PjJH_swJnYE/hqdefault.jpg', width: 480, height: 360, video: true }
+          { src: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
         ] : [];
         if (covers.length) names = covers.map(function (cover, i) { return card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk' + (i + 1) + '_front page'; });
         var n = names.length;
