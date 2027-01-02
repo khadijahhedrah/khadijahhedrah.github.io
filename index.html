@@ -270,6 +270,23 @@
       padding: 0 20px;
     }
 
+    .upload-link {
+      background: none;
+      border: none;
+      color: #6b21a8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .upload-link:hover {
+      text-decoration: underline;
+    }
+
     .cohort-badge {
       background: #faf6ff;
       border: 1px solid var(--border-soft);
@@ -462,9 +479,18 @@
       padding: 22px 24px;
       border: 1px solid transparent;
     }
-    .mini-card.pink { background: #fff8fb; border-color: #fbd5e5; }
-    .mini-card.purple { background: #faf7ff; border-color: #e5d4fc; }
-    .mini-card.green { background: #f5fcf9; border-color: #c8f0de; }
+    .mini-card.pink {
+      background: #fff8fb;
+      border-color: #fbd5e5;
+    }
+    .mini-card.purple {
+      background: #faf7ff;
+      border-color: #e5d4fc;
+    }
+    .mini-card.green {
+      background: #f5fcf9;
+      border-color: #c8f0de;
+    }
 
     .mini-kicker {
       font-size: 10.5px;
@@ -517,7 +543,10 @@
       background: linear-gradient(to bottom, #9333ea, #e879f9, #c4b5fd);
     }
 
-    .timeline-item { position: relative; }
+    .timeline-item {
+      position: relative;
+    }
+
     .timeline-dot {
       position: absolute;
       left: -34px;
@@ -632,14 +661,19 @@
 
     .t-pink { background: #fff9fc; border-color: #fad1e6; }
     .t-pink .topic-pill { background: #fce7f3; color: #be185d; }
+
     .t-purple { background: #fbf8ff; border-color: #e4d2fc; }
     .t-purple .topic-pill { background: #f3e8ff; color: #7e22ce; }
+
     .t-green { background: #f6fdf9; border-color: #c6f1dc; }
     .t-green .topic-pill { background: #dcfce7; color: #047857; }
+
     .t-amber { background: #fffdf7; border-color: #fde68a; }
     .t-amber .topic-pill { background: #fef3c7; color: #b45309; }
+
     .t-blue { background: #f7fbff; border-color: #cce5ff; }
     .t-blue .topic-pill { background: #e0f2fe; color: #0369a1; }
+
     .t-magenta { background: #fdf8ff; border-color: #f0d0fc; }
     .t-magenta .topic-pill { background: #fae8ff; color: #a21caf; }
 
@@ -664,7 +698,9 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .filter-chip:hover { background: #f8f2ff; }
+    .filter-chip:hover {
+      background: #f8f2ff;
+    }
     .filter-chip.active {
       background: var(--purple-primary);
       color: #fff;
@@ -743,8 +779,15 @@
       align-items: center;
     }
 
-    .folder-meta strong { display: block; font-size: 12px; color: var(--text-dark); }
-    .folder-meta span { font-size: 11px; color: #8b5cf6; }
+    .folder-meta strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dark);
+    }
+    .folder-meta span {
+      font-size: 11px;
+      color: #8b5cf6;
+    }
 
     .plus-btn {
       width: 36px;
@@ -760,7 +803,9 @@
       cursor: pointer;
       transition: transform 0.2s;
     }
-    .folder-card:hover .plus-btn { transform: rotate(90deg) scale(1.08); }
+    .folder-card:hover .plus-btn {
+      transform: rotate(90deg) scale(1.08);
+    }
 
     .f-pink .folder-tab { background: #fbcfe8; color: #9d174d; }
     .f-pink .folder-body { background: #fff9fc; }
@@ -799,18 +844,51 @@
       gap: 20px;
     }
 
-    .ref-card { border-radius: 20px; padding: 26px 28px; border: 1px solid; }
-    .ref-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .ref-head h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 700; color: var(--text-dark); }
-    .clo-badge { border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; white-space: nowrap; border: 1px solid; }
-    .ref-card p { font-size: 13.8px; line-height: 1.65; color: var(--text-muted); }
+    .ref-card {
+      border-radius: 20px;
+      padding: 26px 28px;
+      border: 1px solid;
+    }
+
+    .ref-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ref-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .clo-badge {
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid;
+    }
+
+    .ref-card p {
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
 
     .r-pink { background: #fff9fc; border-color: #fbd5e5; }
     .r-pink .clo-badge { background: #fff; color: #db2777; border-color: #f9a8d4; }
+
     .r-purple { background: #fbf8ff; border-color: #e4d2fc; }
     .r-purple .clo-badge { background: #fff; color: #7e22ce; border-color: #d8b4fe; }
+
     .r-green { background: #f5fdf9; border-color: #bbf7d0; }
     .r-green .clo-badge { background: #fff; color: #059669; border-color: #86efac; }
+
     .r-blue { background: #f6fbff; border-color: #bae6fd; }
     .r-blue .clo-badge { background: #fff; color: #0284c7; border-color: #7dd3fc; }
 
@@ -821,6 +899,7 @@
       border-radius: 22px;
       padding: 32px;
     }
+
     .summary-pill {
       display: inline-block;
       background: #fff;
@@ -833,71 +912,345 @@
       color: #7e22ce;
       margin-bottom: 12px;
     }
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .sum-card { background: #fff; border-radius: 18px; padding: 24px; border: 1px solid; }
-    .sum-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
-    .sum-card p { font-size: 14px; line-height: 1.65; color: var(--text-muted); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .sum-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid;
+    }
+
+    .sum-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sum-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
     .s-pink { border-color: #fbcfe8; }
     .s-pink .sum-kicker { color: #db2777; }
+
     .s-purple { border-color: #e9d5ff; }
     .s-purple .sum-kicker { color: #7e22ce; }
+
     .s-green { border-color: #a7f3d0; }
     .s-green .sum-kicker { color: #059669; }
 
     /* 07. CV & CONTACT */
-    .contact-grid { display: grid; grid-template-columns: 42% 58%; gap: 32px; align-items: start; }
-    .cv-box { background: #faf6ff; border: 1px solid #e8d8fc; border-radius: 20px; padding: 24px; margin-bottom: 16px; }
-    .cv-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-    .cv-icon { width: 50px; height: 50px; border-radius: 14px; background: var(--purple-primary); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .cv-top h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--text-dark); }
-    .cv-top p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
-    .cv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .cv-actions button { justify-content: center; width: 100%; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .cv-box {
+      background: #faf6ff;
+      border: 1px solid #e8d8fc;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .cv-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cv-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--purple-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cv-top h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .cv-top p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cv-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cv-actions button {
+      justify-content: center;
+      width: 100%;
+    }
 
     .link-row-card {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #fff; border: 1px solid #eadcfb; border-radius: 14px;
-      padding: 14px 18px; margin-bottom: 12px; text-decoration: none;
-      color: var(--text-dark); font-size: 13.5px; font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #eadcfb;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13.5px;
+      font-weight: 600;
       transition: background 0.15s, border-color 0.15s;
     }
-    .link-row-card:hover { background: #faf6ff; border-color: #d4b8fa; }
+    .link-row-card:hover {
+      background: #faf6ff;
+      border-color: #d4b8fa;
+    }
 
-    .email-copy-card { display: flex; justify-content: space-between; align-items: center; background: #fbf7ff; border: 1px solid #eadcfb; border-radius: 14px; padding: 12px 16px; }
-    .email-text { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--text-dark); }
-    .copy-btn { background: #fff; border: 1px solid #dfd0f7; border-radius: 8px; padding: 5px 12px; font-family: inherit; font-size: 12px; font-weight: 600; color: #6b21a8; cursor: pointer; }
-    .copy-btn:hover { background: #f3e8ff; }
+    .email-copy-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fbf7ff;
+      border: 1px solid #eadcfb;
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
 
-    .contact-right { background: #fff; border: 1px solid #eadcfb; border-radius: 22px; padding: 30px 32px; }
-    .contact-right h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-    .form-sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
-    .form-sub strong { color: #6b21a8; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: #4c1d95; margin-bottom: 6px; }
-    .form-control { width: 100%; border: 1px solid #e4d5fa; border-radius: 12px; padding: 12px 15px; font-family: inherit; font-size: 13.5px; color: var(--text-dark); background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
-    .form-control:focus { outline: none; border-color: var(--purple-primary); box-shadow: 0 0 0 3px rgba(139, 44, 245, 0.12); }
-    textarea.form-control { min-height: 104px; resize: vertical; }
-    .form-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 8px; }
-    .form-actions button { justify-content: center; }
+    .email-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
 
-    footer { text-align: center; margin-top: 22px; font-size: 12.5px; font-weight: 500; color: #8854c0; }
+    .copy-btn {
+      background: #fff;
+      border: 1px solid #dfd0f7;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b21a8;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: #f3e8ff;
+    }
+
+    .contact-right {
+      background: #fff;
+      border: 1px solid #eadcfb;
+      border-radius: 22px;
+      padding: 30px 32px;
+    }
+
+    .contact-right h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .form-sub strong {
+      color: #6b21a8;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4c1d95;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #e4d5fa;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--purple-primary);
+      box-shadow: 0 0 0 3px rgba(139, 44, 245, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .form-actions button {
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #8854c0;
+    }
 
     /* Modal Popup */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(34, 10, 62, 0.45); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; border: 1px solid #e5d4fc; border-radius: 22px; max-width: 580px; width: 100%; padding: 30px 32px; box-shadow: 0 24px 50px rgba(42, 10, 74, 0.2); position: relative; animation: fadeIn 0.2s ease; }
-    .modal-close { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #eadcfb; background: #faf6ff; color: #5b328a; font-weight: 700; cursor: pointer; }
-    .modal-pill { display: inline-block; background: #f3e8ff; color: #7e22ce; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-    .modal-box h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: var(--text-dark); margin-bottom: 10px; }
-    .modal-box p { font-size: 14px; line-height: 1.65; color: var(--text-muted); margin-bottom: 16px; }
-    .modal-list { background: #fbf8ff; border: 1px solid #eadcfb; border-radius: 14px; padding: 16px 20px; font-size: 13.5px; color: var(--text-dark); }
-    .modal-list ul { padding-left: 18px; margin-top: 8px; line-height: 1.6; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 10, 62, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 99;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border: 1px solid #e5d4fc;
+      border-radius: 22px;
+      max-width: 580px;
+      width: 100%;
+      padding: 30px 32px;
+      box-shadow: 0 24px 50px rgba(42, 10, 74, 0.2);
+      position: relative;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #eadcfb;
+      background: #faf6ff;
+      color: #5b328a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-pill {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #7e22ce;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-list {
+      background: #fbf8ff;
+      border: 1px solid #eadcfb;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+    }
+    .modal-list ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
 
     .modal-box:has(.pdf-card-grid) { max-height: calc(100dvh - 40px); overflow-y: auto; }
-    .pdf-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
-    .pdf-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #e5d4fc; border-radius: 12px; background: #fff; color: var(--text-dark); text-decoration: none; box-shadow: 0 4px 12px rgba(42, 10, 74, 0.06); }
-    a.pdf-card:hover, a.pdf-card:focus-visible { border-color: #7e22ce; outline: 2px solid #7e22ce; outline-offset: 2px; }
-    .pdf-card img { width: 100%; height: 200px; object-fit: contain; background: #f3e8ff; padding: 8px; box-sizing: border-box; }
+    .pdf-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .pdf-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #e5d4fc;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text-dark);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(42, 10, 74, 0.06);
+    }
+    a.pdf-card:hover, a.pdf-card:focus-visible {
+      border-color: #7e22ce;
+      outline: 2px solid #7e22ce;
+      outline-offset: 2px;
+    }
+    .pdf-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #f3e8ff;
+      padding: 8px;
+      box-sizing: border-box;
+    }
     .pdf-card-name { padding: 12px; font-weight: 700; overflow-wrap: anywhere; }
     .pdf-card-type { display: block; color: #7e22ce; font-size: 11px; margin-bottom: 4px; }
     .artifact-label-card { padding: 16px 12px; gap: 12px; }
@@ -907,32 +1260,47 @@
     .artifact-video-cover { position: relative; }
     .artifact-video-cover img { height: auto; aspect-ratio: 16 / 9; padding: 0; object-fit: cover; display: block; }
     .artifact-video-cover .video-play { z-index: 1; }
-
     @media (max-width: 480px) {
       .modal-box:has(.pdf-card-grid) { padding: 26px 18px; }
       .pdf-card-grid { gap: 10px; }
       .pdf-card img { height: 160px; padding: 5px; }
       .pdf-card-name { padding: 10px 8px; font-size: 12px; }
     }
+
     @media (max-width: 960px) {
       .main-card { padding: 28px 22px; }
       .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .topics-grid, .folders-grid, .about-bottom-cards, .summary-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .topics-grid, .folders-grid, .about-bottom-cards, .summary-grid, .reflection-grid, .cv-actions, .form-actions { grid-template-columns: 1fr; }
-      .hero-name { font-size: 38px; }
+      .topics-grid, .folders-grid, .about-bottom-cards, .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    /* Decorative extras */
+    @media (max-width: 640px) {
+      .topics-grid, .folders-grid, .about-bottom-cards, .summary-grid, .reflection-grid, .cv-actions, .form-actions {
+        grid-template-columns: 1fr;
+      }
+      .hero-name { font-size: 38px; }
+    }
+    /* ===== Decorative extras (no content changes) ===== */
     .portfolio-wrapper { position: relative; z-index: 1; }
+
+    /* 1. Falling petals behind the page */
     .petal-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-    .petal { position: absolute; top: -40px; width: var(--s); height: var(--s); background: var(--c); border-radius: 80% 0 80% 0; opacity: 0.75; animation: petalFall var(--d) linear var(--delay) infinite; }
+    .petal {
+      position: absolute; top: -40px;
+      width: var(--s); height: var(--s);
+      background: var(--c);
+      border-radius: 80% 0 80% 0;
+      opacity: 0.75;
+      animation: petalFall var(--d) linear var(--delay) infinite;
+    }
     @keyframes petalFall {
       0%   { transform: translate3d(0, -40px, 0) rotate(0deg); }
       50%  { transform: translate3d(var(--sway), 52vh, 0) rotate(200deg); }
       100% { transform: translate3d(0, 108vh, 0) rotate(400deg); }
     }
+
+    /* 2. Cards rise in one after another when a tab opens */
     @keyframes riseIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
     .tab-panel.active .mini-card,
     .tab-panel.active .timeline-item,
@@ -940,11 +1308,44 @@
     .tab-panel.active .folder-card,
     .tab-panel.active .ref-card,
     .tab-panel.active .sum-card { animation: riseIn 0.55s cubic-bezier(.2,.7,.2,1) backwards; }
-    .avatar-frame { position: relative; display: flex; margin: 14px 0 30px; filter: drop-shadow(0 12px 18px rgba(139, 44, 245, 0.18)); }
-    .avatar-frame .avatar-circle { margin-bottom: 0; border: 0; border-radius: 0; box-shadow: none; clip-path: url(#flowerClip); }
-    .avatar-ring { position: absolute; inset: -14px; background: linear-gradient(145deg, #c9a4f7, #f3b6dc); clip-path: url(#flowerClip); pointer-events: none; }
-    .avatar-ring::before { content: ""; position: absolute; inset: 4px; background: #fff; clip-path: url(#flowerClip); }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(2) { animation-delay: 0.08s; }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(3) { animation-delay: 0.16s; }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(4) { animation-delay: 0.24s; }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(5) { animation-delay: 0.32s; }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(6) { animation-delay: 0.40s; }
+    .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card):nth-child(n+7) { animation-delay: 0.48s; }
 
+    /* 3. Flower-shaped photo with a layered frame */
+    .avatar-frame {
+      position: relative; display: flex; margin: 14px 0 30px;
+      filter: drop-shadow(0 12px 18px rgba(139, 44, 245, 0.18));
+    }
+    .avatar-frame .avatar-circle {
+      margin-bottom: 0; border: 0; border-radius: 0; box-shadow: none;
+      clip-path: url(#flowerClip);
+    }
+    .avatar-frame .avatar-circle:hover { box-shadow: none; }
+    .avatar-ring {
+      position: absolute; inset: -14px;
+      background: linear-gradient(145deg, #c9a4f7, #f3b6dc);
+      clip-path: url(#flowerClip);
+      pointer-events: none;
+    }
+    .avatar-ring::before {
+      content: ""; position: absolute; inset: 4px;
+      background: #fff; clip-path: url(#flowerClip);
+    }
+
+    /* Keep the profile photo on the left on medium screens too */
+    @media (min-width: 700px) and (max-width: 960px) {
+      .about-grid { grid-template-columns: 270px minmax(0, 1fr); gap: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal { animation: none; }
+      .tab-panel.active :is(.mini-card,.timeline-item,.topic-card,.folder-card,.ref-card,.sum-card) { animation: none; }
+    }
+    /* Folder peek: file sheets slide out of a folder on hover/touch (no content changes) */
     .folder-card { position: relative; overflow: visible; isolation: isolate; }
     .folder-card .folder-tab { border-radius: 19px 19px 0 0; }
     .folder-card .folder-body { border-bottom-left-radius: 19px; border-bottom-right-radius: 19px; }
@@ -964,62 +1365,154 @@
       transform: translateY(0) rotate(0deg);
       transition: transform 0.45s cubic-bezier(.2,.8,.2,1) var(--wait);
     }
+    .folder-file::after {
+      content: ""; position: absolute; top: 0; right: 0;
+      width: 62px; height: 62px; border-radius: 16px;
+      top: 52px; right: 18px; transform: rotate(-12deg);
+      background: var(--ff-fg); opacity: 0.14;
+      box-shadow: -34px 22px 0 var(--ff-fg);
+    }
+    .folder-file b {
+      display: inline-block; max-width: 100%;
+      padding: 3px 0; border-radius: 6px;
+      background: transparent; color: var(--ff-fg);
+      font-size: 15px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top;
+    }
+    .folder-file i {
+      display: block; width: 46%; height: 6px; margin-top: 14px; border-radius: 4px;
+      background: var(--ff-fg); opacity: 0.2;
+    }
+    .folder-file i + i { width: 32%; margin-top: 8px; }
     .folder-file.has-cover { padding: 0; background: #fff; }
-    .folder-file.has-cover img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center top; background: #fff; }
+    .folder-file.has-cover::after { display: none; }
+    .folder-file.has-cover img {
+      display: block; width: 100%; height: 100%; object-fit: contain;
+      object-position: center top; background: #fff;
+    }
     .folder-file.video-cover { height: auto; aspect-ratio: 16 / 9; background: #111; }
     .folder-file.video-cover img { object-fit: cover; aspect-ratio: 16 / 9; }
-    .video-cover .video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 58px; height: 40px; border-radius: 11px; background: #ff0033; color: #fff; font-size: 23px; line-height: 1; box-shadow: 0 3px 12px #0005; }
-    .video-cover .video-brand { position: absolute; left: 8px; top: 6px; color: #fff; background: #000b; padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .video-cover .video-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 58px; height: 40px;
+      border-radius: 11px; background: #ff0033; color: #fff;
+      font-size: 23px; line-height: 1; box-shadow: 0 3px 12px #0005;
+    }
+    .video-cover .video-brand {
+      position: absolute; left: 8px; top: 6px; color: #fff; background: #000b;
+      padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    }
     .folder-card:hover, .folder-card.peek { z-index: 2; }
     .filter-bar { position: relative; z-index: 3; }
-    .folder-card:hover .folder-file, .folder-card.peek .folder-file { transform: translateY(var(--lift)) rotate(var(--rot)); }
+    .folder-card:hover .folder-file,
+    .folder-card.peek .folder-file { transform: translateY(var(--lift)) rotate(var(--rot)); }
+    @media (prefers-reduced-motion: reduce) { .folder-file { transition: none; } }
 
-    .photo-lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(34, 10, 62, 0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    /* Photo lightbox: click the profile photo to view it large */
+    .photo-lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(34, 10, 62, 0.72);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; cursor: zoom-out;
+    }
     .photo-lightbox.open { display: flex; }
-    .photo-lightbox img { max-width: min(92vw, 720px); max-height: 86vh; width: auto; height: auto; object-fit: contain; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 30px 70px rgba(20, 4, 40, 0.5); }
-    .photo-lightbox-close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #eadcfb; background: #fff; color: #5b328a; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .photo-lightbox img {
+      max-width: min(92vw, 720px); max-height: 86vh;
+      width: auto; height: auto; object-fit: contain;
+      border-radius: 22px; border: 6px solid #fff;
+      box-shadow: 0 30px 70px rgba(20, 4, 40, 0.5);
+      animation: photoZoom 0.25s ease;
+    }
+    .photo-lightbox-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid #eadcfb; background: #fff; color: #5b328a;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    @keyframes photoZoom {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .photo-lightbox img { animation: none; } }
   </style>
+<style>/* Latar belakang corak bunga */
+body{background-color:#f4effd!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c9b1ee' stroke-width='1.6' stroke-linecap='round' opacity='0.7'%3E%3Cpath d='M20 70 C40 40 60 20 70 0'/%3E%3Cpath d='M38 46 C24 44 18 30 30 24 C38 30 40 38 38 46Z' fill='%23ece2fb'/%3E%3Cpath d='M52 28 C64 30 72 18 64 10 C56 14 52 20 52 28Z' fill='%23ece2fb'/%3E%3Cpath d='M190 200 C205 175 220 160 232 140'/%3E%3Cpath d='M206 176 C192 172 190 158 202 154 C208 160 208 168 206 176Z' fill='%23ece2fb'/%3E%3C/g%3E%3Cg fill='%23e6d8f8' stroke='%23d3bff1' stroke-width='1.4' opacity='0.8'%3E%3Cg transform='translate%28200 60%29'%3E%3Ccircle cx='0' cy='-10' r='8'/%3E%3Ccircle cx='9.5' cy='-3' r='8'/%3E%3Ccircle cx='6' cy='8' r='8'/%3E%3Ccircle cx='-6' cy='8' r='8'/%3E%3Ccircle cx='-9.5' cy='-3' r='8'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23d9c6f5'/%3E%3C/g%3E%3Cg transform='translate%2870 190%29'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='8.5' cy='-3' r='7'/%3E%3Ccircle cx='5' cy='7' r='7'/%3E%3Ccircle cx='-5' cy='7' r='7'/%3E%3Ccircle cx='-8.5' cy='-3' r='7'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23d9c6f5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23cdb3ef' opacity='0.8'%3E%3Ccircle cx='120' cy='40' r='3'/%3E%3Ccircle cx='130' cy='40' r='3'/%3E%3Ccircle cx='125' cy='48' r='3'/%3E%3Ccircle cx='150' cy='130' r='3'/%3E%3Ccircle cx='160' cy='130' r='3'/%3E%3Ccircle cx='155' cy='138' r='3'/%3E%3Ccircle cx='30' cy='120' r='2.5'/%3E%3Ccircle cx='238' cy='240' r='2.5'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:260px 260px!important;background-repeat:repeat!important;background-attachment:fixed}</style>
 </head>
 <body>
   <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="flowerClip" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.37"/><circle cx="0.5000" cy="0.1700" r="0.17"/><circle cx="0.7333" cy="0.2667" r="0.17"/><circle cx="0.8300" cy="0.5000" r="0.17"/><circle cx="0.7333" cy="0.7333" r="0.17"/><circle cx="0.5000" cy="0.8300" r="0.17"/><circle cx="0.2667" cy="0.7333" r="0.17"/><circle cx="0.1700" cy="0.5000" r="0.17"/><circle cx="0.2667" cy="0.2667" r="0.17"/></clipPath></defs></svg>
 
   <div class="portfolio-wrapper">
+    <!-- Top Status Bar -->
     <div class="top-bar">
-      <div class="status-pill"><span class="status-dot"></span> Open for Data Engineering Internship</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Open for Data Engineering Internship
+      </div>
       <div class="brand-pill">Khadijah Hedrah • Digital Portfolio</div>
     </div>
 
+    <!-- Folder Tabs Navigation (7 Tabs in Requested Order) -->
     <nav class="tabs-nav" aria-label="Portfolio Sections">
-      <button class="tab-btn tab-1 active" data-tab="about" onclick="switchTab('about')">01. About Me</button>
-      <button class="tab-btn tab-2" data-tab="education" onclick="switchTab('education')">02. Education</button>
-      <button class="tab-btn tab-3" data-tab="learning" onclick="switchTab('learning')">03. Learning Journey</button>
-      <button class="tab-btn tab-4" data-tab="assignments" onclick="switchTab('assignments')">04. Assignments</button>
-      <button class="tab-btn tab-5" data-tab="reflection" onclick="switchTab('reflection')">05. Reflection</button>
-      <button class="tab-btn tab-6" data-tab="summary" onclick="switchTab('summary')">06. Summary</button>
-      <button class="tab-btn tab-7" data-tab="contact" onclick="switchTab('contact')">07. CV &amp; Contact</button>
+      <button class="tab-btn tab-1 active" data-tab="about" onclick="switchTab('about')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        01. About Me
+      </button>
+      <button class="tab-btn tab-2" data-tab="education" onclick="switchTab('education')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        02. Education
+      </button>
+      <button class="tab-btn tab-3" data-tab="learning" onclick="switchTab('learning')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg>
+        03. Learning Journey
+      </button>
+      <button class="tab-btn tab-4" data-tab="assignments" onclick="switchTab('assignments')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        04. Assignments
+      </button>
+      <button class="tab-btn tab-5" data-tab="reflection" onclick="switchTab('reflection')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.5L18.5 9l-4.7 1.5L12 15l-1.8-4.5L5.5 9l4.7-1.5L12 3z"/></svg>
+        05. Reflection
+      </button>
+      <button class="tab-btn tab-6" data-tab="summary" onclick="switchTab('summary')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        06. Summary
+      </button>
+      <button class="tab-btn tab-7" data-tab="contact" onclick="switchTab('contact')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        07. CV &amp; Contact
+      </button>
     </nav>
 
+    <!-- Main Container Card -->
     <main class="main-card">
       <div class="sparkle-ornament"></div>
 
+      <!-- SECTION 01: ABOUT ME -->
       <section id="sec-about" class="tab-panel active">
         <div class="about-grid">
           <div class="about-left">
+            <!-- PROFILE PHOTO: to change it, replace the file public/profile.jpg in GitHub (keep the same name). -->
             <div class="avatar-frame">
               <div class="avatar-ring" aria-hidden="true"></div>
-              <div class="avatar-circle" id="avatarCircle" style="cursor:default" onclick="openPhoto()">
-                <img id="avatarPreview" src="./sayajauh2.jpg" alt="Profile Photo"
-                     onload="this.style.display='block';document.getElementById('avatarPlaceholder').style.display='none';window.enablePhotoZoom&&enablePhotoZoom()"
-                     onerror="this.style.display='none'" />
-                <span class="avatar-placeholder" id="avatarPlaceholder">Profile Photo</span>
-              </div>
+            <div class="avatar-circle" id="avatarCircle" style="cursor:default" onclick="openPhoto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}">
+              <img id="avatarPreview" src="sayajauh2.jpg" alt="Profile Photo"
+                   onload="this.style.display='block';document.getElementById('avatarPlaceholder').style.display='none';window.enablePhotoZoom&&enablePhotoZoom()"
+                   onerror="this.style.display='none'" />
+              <span class="avatar-placeholder" id="avatarPlaceholder">Profile Photo</span>
             </div>
+            </div>
+
             <div class="cohort-badge">YEAR 1 / COHORT • UTM</div>
+
             <div class="social-row">
-              <a href="https://comp.utm.my" target="_blank" rel="noopener" class="social-pill">UTM FC</a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="social-pill primary">GitHub Profile</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+              <a href="https://comp.utm.my" target="_blank" class="social-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                UTM FC
+              </a>
+              <a href="https://github.com" target="_blank" class="social-pill primary">GitHub Profile</a>
+              <a href="https://linkedin.com" target="_blank" class="social-pill">LinkedIn</a>
             </div>
           </div>
 
@@ -1028,11 +1521,22 @@
               <span class="tag-pill pink">Computer Science (Data Engineering) Undergraduate</span>
               <span class="tag-pill blue">SCST1133 • Data Engineering Ecosystem</span>
             </div>
+
             <h1 class="hero-name">Khadijah Hedrah</h1>
             <div class="hero-subtitle">ASPIRING DATA ANALYST &amp; DATA ENGINEER • FACULTY OF COMPUTING, UTM</div>
-            <p class="bio-text">Who says coding and data have to be all serious faces? I'm <strong>Khadijah Hedrah</strong>, a Data Engineering undergrad at UTM who loves bringing good energy into every project I touch.</p>
-            <p class="bio-text"><strong>On the technical side</strong>, I enjoy diving deep into Python, SQL, and C++ to build clean data pipelines and uncover meaningful insights from raw data.</p>
-            <div class="skills-label">CORE SKILLS &amp; TOOLS</div>
+
+            <p class="bio-text">
+              Who says coding and data have to be all serious faces? I'm <strong>Khadijah Hedrah</strong>, a Data Engineering undergrad at UTM who loves bringing good energy into every project I touch. While I’m naturally easygoing and love a good laugh, I’m super passionate about my studies—constantly sharpening my skills in data analysis, database management, and collaborative problem-solving to turn raw numbers into real impact.
+            </p>
+            <p class="bio-text">
+              <strong>On the technical side</strong>, I enjoy diving deep into Python, SQL, and C++ to build clean data pipelines and uncover meaningful insights from raw data. Whether working solo on assignments or collaborating in a team, I’m always eager to learn new tools and apply what I’ve studied in a real-world Data Engineering internship.
+            </p>
+
+            <div class="skills-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b2cf5" stroke-width="2"><path d="M12 3l1.8 4.5L18.5 9l-4.7 1.5L12 15l-1.8-4.5L5.5 9l4.7-1.5L12 3z"/></svg>
+              CORE SKILLS &amp; TOOLS
+            </div>
+
             <div class="skills-cloud">
               <span class="skill-chip">Python &amp; C++</span>
               <span class="skill-chip">SQL (PostgreSQL / MySQL)</span>
@@ -1042,46 +1546,141 @@
               <span class="skill-chip">Power BI</span>
               <span class="skill-chip">Git &amp; GitHub</span>
             </div>
+
             <div class="cta-row">
-              <button class="btn-primary" onclick="switchTab('assignments')">View My Assignments →</button>
-              <button class="btn-outline" onclick="switchTab('contact')">View My CV</button>
+              <button class="btn-primary" onclick="switchTab('assignments')">
+                View My Assignments →
+              </button>
+              <button class="btn-outline" onclick="switchTab('contact')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                View My CV
+              </button>
             </div>
+          </div>
+        </div>
+
+        <div class="about-bottom-cards">
+          <div class="mini-card pink">
+            <div class="mini-kicker">PROGRAMME &amp; EDUCATION</div>
+            <h3>Bachelor of Computer Science (Data Engineering)</h3>
+            <div class="mini-sub">Faculty of Computing, UTM</div>
+            <p>Foundation / Matriculation Graduate • Active Dean's List Aspirant</p>
+          </div>
+          <div class="mini-card purple">
+            <div class="mini-kicker">SKILLS &amp; INTERESTS</div>
+            <h3>Data Pipelines, Analytics &amp; UI Prototyping</h3>
+            <p>Passionate about data acquisition, ETL validation, C++/Python scripting, Figma wireframing, and GitHub version control.</p>
+          </div>
+          <div class="mini-card green">
+            <div class="mini-kicker">HONOURS, WORKSHOPS &amp; ROLES</div>
+            <h3>SCST1133 Industry Forums &amp; Team Collaborations</h3>
+            <p>Active participant in Faculty of Computing industry talks, industrial visits, design thinking sprints, and data workshops.</p>
           </div>
         </div>
       </section>
 
+      <!-- SECTION 02: EDUCATION -->
       <section id="sec-education" class="tab-panel">
         <div class="section-header">
           <div class="section-kicker">ACADEMIC JOURNEY</div>
           <h2 class="section-title">Schools &amp; Education Background</h2>
         </div>
+
         <div class="timeline">
-          <div class="timeline-item"><span class="timeline-dot dot-1"></span><div class="edu-card"><h3>Bachelor of Computer Science (Data Engineering)</h3><div class="edu-inst">Universiti Teknologi Malaysia (UTM)</div></div></div>
-          <div class="timeline-item"><span class="timeline-dot dot-2"></span><div class="edu-card"><h3>Matriculation in Life Science</h3><div class="edu-inst">Melacca Matriculation College</div></div></div>
-          <div class="timeline-item"><span class="timeline-dot dot-3"></span><div class="edu-card"><h3>SPM — Pure Science Stream</h3><div class="edu-inst">SMK (P) Temenggong Ibrahim</div></div></div>
+          <div class="timeline-item">
+            <span class="timeline-dot dot-1"></span>
+            <div class="edu-card">
+              <div class="edu-top">
+                <span class="edu-badge">2026 – PRESENT • UNIVERSITY</span>
+                <span class="edu-status">Current</span>
+              </div>
+              <h3>Bachelor of Computer Science (Data Engineering)</h3>
+              <div class="edu-inst">Universiti Teknologi Malaysia (UTM) • Faculty of Computing</div>
+              <p>Relevant Coursework: Data Engineering Ecosystem (SCST1113), Introduction to Cloud Computing (SCST1053), Computer System &amp; Organization (SCSC1013), Fundamental Programmimg Concept (SCSE1013) &amp; Distcrete Structure (SCSS1013).</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot dot-2"></span>
+            <div class="edu-card">
+              <div class="edu-top">
+                <span class="edu-badge">2025 – 2026 • PRE-UNIVERSITY</span>
+              </div>
+              <h3>Matriculation in Life Science</h3>
+              <div class="edu-inst">MELACCA MATRICULATION COLLEGE</div>
+              <p>Completed the Science Stream (Life Science) curriculum covering Mathematics, Biology, Chemistry, and Physics—building strong problem-solving, statistical reasoning, and laboratory data interpretation skills.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot dot-3"></span>
+            <div class="edu-card">
+              <div class="edu-top">
+                <span class="edu-badge">2020 – 2025 • SECONDARY SCHOOL (SMK)</span>
+              </div>
+              <h3>Sijil Pelajaran Malaysia (SPM) — Pure Science Stream</h3>
+              <div class="edu-inst">SMK (P) TEMENGGONG IBRAHIM</div>
+              <p>Graduated from the Pure Science stream with a strong interest in Mathematics and Sciences, developing early critical thinking and disciplined study habits.</p>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- SECTION 03: LEARNING JOURNEY -->
       <section id="sec-learning" class="tab-panel">
         <div class="section-header">
-          <div class="section-kicker">COURSE CONCEPT MAP</div>
-          <h2 class="section-title">SCST1133 Topics</h2>
+          <div class="section-kicker">COURSE CONCEPT MAP • CLICK ANY TOPIC TO EXPLORE</div>
+          <h2 class="section-title">SCST1133 Topics &amp; Conceptual Connections</h2>
+          <p class="section-desc">Connecting course foundations, tools, the data landscape, industry practice, lifecycle, acquisition, governance, ethics, and emerging areas.</p>
         </div>
+
         <div class="topics-grid">
-          <div class="topic-card t-pink" onclick="openTopicModal(0)"><span class="topic-pill">01 • FOUNDATIONS</span><h3>Data Landscape &amp; Tools</h3></div>
-          <div class="topic-card t-purple" onclick="openTopicModal(1)"><span class="topic-pill">02 • LIFECYCLE</span><h3>Data Engineering Lifecycle</h3></div>
-          <div class="topic-card t-green" onclick="openTopicModal(2)"><span class="topic-pill">03 • ACQUISITION</span><h3>Data Acquisition &amp; Quality</h3></div>
-          <div class="topic-card t-amber" onclick="openTopicModal(3)"><span class="topic-pill">04 • INDUSTRY</span><h3>Industry Talks &amp; Visit</h3></div>
-          <div class="topic-card t-blue" onclick="openTopicModal(4)"><span class="topic-pill">05 • GOVERNANCE</span><h3>Governance, Privacy &amp; Ethics</h3></div>
-          <div class="topic-card t-magenta" onclick="openTopicModal(5)"><span class="topic-pill">06 • DESIGN</span><h3>Design Thinking &amp; Trends</h3></div>
+          <div class="topic-card t-pink" onclick="openTopicModal(0)">
+            <span class="topic-pill">01 • FOUNDATIONS</span>
+            <h3>Data Landscape &amp; Tools</h3>
+            <p>Understanding how data engineering roles, ecosystems, and foundational programming/database tools fit together.</p>
+          </div>
+
+          <div class="topic-card t-purple" onclick="openTopicModal(1)">
+            <span class="topic-pill">02 • LIFECYCLE</span>
+            <h3>Data Engineering Lifecycle</h3>
+            <p>Connecting generation, ingestion, storage, transformation, and serving across an end-to-end data pipeline.</p>
+          </div>
+
+          <div class="topic-card t-green" onclick="openTopicModal(2)">
+            <span class="topic-pill">03 • ACQUISITION</span>
+            <h3>Data Acquisition &amp; Quality</h3>
+            <p>Mastering dataset sourcing, collection methods, schema validation, and systematic data quality checks.</p>
+          </div>
+
+          <div class="topic-card t-amber" onclick="openTopicModal(3)">
+            <span class="topic-pill">04 • INDUSTRY</span>
+            <h3>Industry Talks &amp; Visit</h3>
+            <p>Relating real-world enterprise practices, cloud architectures, and engineering workflows to classroom theory.</p>
+          </div>
+
+          <div class="topic-card t-blue" onclick="openTopicModal(4)">
+            <span class="topic-pill">05 • GOVERNANCE &amp; ETHICS</span>
+            <h3>Governance, Privacy &amp; Ethics</h3>
+            <p>Applying data responsibility, privacy protection, security compliance, and ethical decision-making.</p>
+          </div>
+
+          <div class="topic-card t-magenta" onclick="openTopicModal(5)">
+            <span class="topic-pill">06 • DESIGN &amp; EMERGING</span>
+            <h3>Design Thinking &amp; Emerging Trends</h3>
+            <p>Connecting Figma prototyping, modern cloud/AI data trends, and future data engineering directions.</p>
+          </div>
         </div>
       </section>
 
+      <!-- SECTION 04: ASSIGNMENTS -->
       <section id="sec-assignments" class="tab-panel">
         <div class="section-header" style="text-align: center; border-bottom: none; padding-bottom: 6px;">
           <div class="section-kicker">SCST1133 • SELECTED WORK &amp; EVIDENCE</div>
           <h2 class="section-title">Course Artifacts &amp; Deliverables</h2>
+          <p class="section-desc" style="margin: 0 auto;">Hover over any folder to peek inside • Click <strong>+</strong> to open PDF reports, posters, slides, or video evidence.</p>
         </div>
+
         <div class="filter-bar">
           <button class="filter-chip active" onclick="filterFolders('all', this)">All (6)</button>
           <button class="filter-chip" onclick="filterFolders('figma', this)">Design &amp; Figma</button>
@@ -1090,26 +1689,296 @@
           <button class="filter-chip" onclick="filterFolders('video', this)">Lifecycle Video</button>
           <button class="filter-chip" onclick="filterFolders('data', this)">Data &amp; Coursework</button>
         </div>
+
         <div class="folders-grid">
-          <div class="folder-card f-pink" data-cat="figma" onclick="openArtifactModal(0)"><div class="folder-tab"><span>PDF • FIGMA • VIDEO</span><span>⊞</span></div><div class="folder-body"><div><div class="folder-cat">DESIGN &amp; FIGMA</div><h3>Design Thinking &amp; Figma Project</h3></div><div class="folder-footer"><div class="folder-meta"><strong>Prototype &amp; Slides</strong><span>CLO • UI/UX</span></div><button class="plus-btn">+</button></div></div></div>
-          <div class="folder-card f-purple" data-cat="talks" onclick="openArtifactModal(1)"><div class="folder-tab"><span>REPORT • POSTER • NEWS</span><span>🎙</span></div><div class="folder-body"><div><div class="folder-cat">INDUSTRY TALKS ×3</div><h3>Industry Talks × 3</h3></div><div class="folder-footer"><div class="folder-meta"><strong>3 Speaker Sessions</strong><span>CLO • Industry</span></div><button class="plus-btn">+</button></div></div></div>
-          <div class="folder-card f-amber" data-cat="visit" onclick="openArtifactModal(2)"><div class="folder-tab"><span>NEWS • PHOTOS • PDF</span><span>🏢</span></div><div class="folder-body"><div><div class="folder-cat">INDUSTRY VISIT ×1</div><h3>Industry Visit</h3></div><div class="folder-footer"><div class="folder-meta"><strong>Fieldwork</strong><span>CLO • Fieldwork</span></div><button class="plus-btn">+</button></div></div></div>
-          <div class="folder-card f-green" data-cat="video" onclick="openArtifactModal(3)"><div class="folder-tab"><span>VIDEO • STORYBOARD • PDF</span><span>🎬</span></div><div class="folder-body"><div><div class="folder-cat">LIFECYCLE VIDEO</div><h3>Data Engineering Lifecycle Video</h3></div><div class="folder-footer"><div class="folder-meta"><strong>Video</strong><span>CLO2 • Pipeline</span></div><button class="plus-btn">+</button></div></div></div>
-          <div class="folder-card f-blue" data-cat="data" onclick="openArtifactModal(4)"><div class="folder-tab"><span>DATASET • SLIDES • PDF</span><span>🗄</span></div><div class="folder-body"><div><div class="folder-cat">DATA ACQUISITION</div><h3>Data Acquisition</h3></div><div class="folder-footer"><div class="folder-meta"><strong>Dataset</strong><span>CLO • Quality</span></div><button class="plus-btn">+</button></div></div></div>
-          <div class="folder-card f-magenta" data-cat="data" onclick="openArtifactModal(5)"><div class="folder-tab"><span>SUMMARY • PDF</span><span>📝</span></div><div class="folder-body"><div><div class="folder-cat">QUIZ &amp; NOTES</div><h3>Quiz &amp; Checkpoints</h3></div><div class="folder-footer"><div class="folder-meta"><strong>Notes</strong><span>CLO • Foundations</span></div><button class="plus-btn">+</button></div></div></div>
+          <div class="folder-card f-pink" data-cat="figma" onclick="openArtifactModal(0)">
+            <div class="folder-tab">
+              <span>PDF • FIGMA • VIDEO</span>
+              <span>⊞</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">DESIGN &amp; FIGMA</div>
+                <h3>Design Thinking &amp; Figma Project</h3>
+                <p>Crafted user journeys, low-to-high fidelity wireframes, and an interactive Figma prototype.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>Prototype &amp; Slides</strong>
+                  <span>CLO • UI/UX</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card f-purple" data-cat="talks" onclick="openArtifactModal(1)">
+            <div class="folder-tab">
+              <span>REPORT • POSTER • NEWS</span>
+              <span>🎙</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">INDUSTRY TALKS ×3</div>
+                <h3>Industry Talks × 3</h3>
+                <p>Summary of all 3 industry talks, academic posters, news write-ups, and key takeaways.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>3 Speaker Sessions</strong>
+                  <span>CLO • Industry</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card f-amber" data-cat="visit" onclick="openArtifactModal(2)">
+            <div class="folder-tab">
+              <span>NEWS • PHOTOS • PDF</span>
+              <span>🏢</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">INDUSTRY VISIT ×1</div>
+                <h3>Industry Visit (News &amp; Evidence)</h3>
+                <p>Approved visit photographs, news report write-up, enterprise infrastructure insights.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>Fieldwork &amp; Photos</strong>
+                  <span>CLO • Fieldwork</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card f-green" data-cat="video" onclick="openArtifactModal(3)">
+            <div class="folder-tab">
+              <span>VIDEO • STORYBOARD • PDF</span>
+              <span>🎬</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">LIFECYCLE VIDEO</div>
+                <h3>Data Engineering Lifecycle Video</h3>
+                <p>Lifecycle video, storyboard slides, and end-to-end explanation of data engineering.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>Video &amp; Storyboard</strong>
+                  <span>CLO2 • Pipeline</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card f-blue" data-cat="data" onclick="openArtifactModal(4)">
+            <div class="folder-tab">
+              <span>DATASET • SLIDES • PDF</span>
+              <span>🗄</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">DATA ACQUISITION</div>
+                <h3>Data Acquisition &amp; Presentation</h3>
+                <p>Dataset sourcing, collection methods, spreadsheet/Python quality validation.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>Dataset &amp; Slides</strong>
+                  <span>CLO • Data Quality</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card f-magenta" data-cat="data" onclick="openArtifactModal(5)">
+            <div class="folder-tab">
+              <span>SUMMARY • PDF</span>
+              <span>📝</span>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-cat">QUIZ &amp; NOTES</div>
+                <h3>Quiz &amp; Concept Checkpoints</h3>
+                <p>Key concepts reinforced through quizzes, peer review notes, and weekly study.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-meta">
+                  <strong>Notes &amp; Checkpoints</strong>
+                  <span>CLO • Foundations</span>
+                </div>
+                <button class="plus-btn" aria-label="Open artifact">+</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="sec-reflection" class="tab-panel"><div class="reflection-grid"><div class="ref-card r-pink"><h3>Design Thinking &amp; Figma</h3></div><div class="ref-card r-purple"><h3>Industry Talks × 3</h3></div></div></section>
-      <section id="sec-summary" class="tab-panel"><div class="summary-outer"><h2 class="section-title">Summary</h2></div></section>
-      <section id="sec-contact" class="tab-panel"><div class="contact-grid"><div class="contact-left"><h2 class="section-title">CV &amp; Contact</h2></div></div></section>
+      <!-- SECTION 05: REFLECTION -->
+      <section id="sec-reflection" class="tab-panel">
+        <div class="section-header">
+          <div class="section-kicker">CLO ALIGNMENT &amp; PERSONAL DEVELOPMENT</div>
+          <h2 class="section-title">Artifact Reflections (CLO &amp; Growth)</h2>
+          <p class="section-desc">What I contributed &amp; learned, data engineering concepts/tools applied, challenges overcome, CLO connection, and next improvements.</p>
+        </div>
+
+        <div class="reflection-grid">
+          <div class="ref-card r-pink">
+            <div class="ref-head">
+              <h3>Design Thinking &amp; Figma Project</h3>
+              <span class="clo-badge">CLO • UI/UX</span>
+            </div>
+            <p>Contributed to user journey mapping and interactive Figma wireframes. Translating user pain points into structured screens taught me how human-centered design shapes clean data collection interfaces.</p>
+          </div>
+
+          <div class="ref-card r-purple">
+            <div class="ref-head">
+              <h3>Industry Talks × 3 &amp; Industry Visit</h3>
+              <span class="clo-badge">CLO • PRACTICE</span>
+            </div>
+            <p>Synthesized insights from 3 speaker sessions and our industrial visit into structured reports and news articles, bridging academic concepts with real-world cloud pipelines and data governance.</p>
+          </div>
+
+          <div class="ref-card r-green">
+            <div class="ref-head">
+              <h3>Data Engineering Lifecycle Video</h3>
+              <span class="clo-badge">CLO2 • LIFECYCLE</span>
+            </div>
+            <p>Scripted and visualized how raw data flows from ingestion and validation into storage and analytics serving, strengthening my ability to communicate technical architectures clearly.</p>
+          </div>
+
+          <div class="ref-card r-blue">
+            <div class="ref-head">
+              <h3>Data Acquisition &amp; Coursework</h3>
+              <span class="clo-badge">CLO • QUALITY</span>
+            </div>
+            <p>Handled dataset sourcing, missing-value checks, and weekly concept quizzes—proving that 70% of reliable analytics depends on rigorous data validation before modeling begins.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: SUMMARY -->
+      <section id="sec-summary" class="tab-panel">
+        <div class="summary-outer">
+          <div class="summary-pill">COURSE LEARNING SUMMARY</div>
+          <h2 class="section-title" style="margin-bottom: 24px;">What SCST1133 Changed &amp; Where I Go Next</h2>
+
+          <div class="summary-grid">
+            <div class="sum-card s-pink">
+              <div class="sum-kicker">KNOWLEDGE &amp; SKILLS GAINED</div>
+              <p>Built practical foundations in C++, Python, SQL, spreadsheet validation, Figma prototyping, and collaborative GitHub workflows across SCST1133.</p>
+            </div>
+
+            <div class="sum-card s-purple">
+              <div class="sum-kicker">SHIFT IN UNDERSTANDING</div>
+              <p>Shifted from viewing data as isolated tables to understanding the complete Data Engineering Ecosystem—where governance, ethics, and pipeline reliability drive business decisions.</p>
+            </div>
+
+            <div class="sum-card s-green">
+              <div class="sum-kicker">AREAS TO DEVELOP FURTHER</div>
+              <p>Next, I aim to deepen my hands-on mastery in cloud data warehouses, automated Apache Spark/Airflow ETL orchestration, and real-time analytics dashboards for my internship.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: CV & CONTACT -->
+      <section id="sec-contact" class="tab-panel">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="section-kicker">RESUME &amp; LINKS</div>
+            <h2 class="section-title" style="margin-bottom: 22px;">CV &amp; Contact</h2>
+
+            <div class="cv-box">
+              <div class="cv-top">
+                <div class="cv-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="14" r="2"/><path d="M9 19c1-1.5 5-1.5 6 0"/></svg>
+                </div>
+                <div>
+                  <h3>Curriculum Vitae (CV)</h3>
+                  <p>Updated 2026 • Data Engineering Internship Resume</p>
+                </div>
+              </div>
+
+              <div class="cv-actions">
+                <button class="btn-primary" onclick="openCvModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Preview CV
+                </button>
+                <button class="btn-outline" onclick="downloadCvPdf()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download PDF
+                </button>
+              </div>
+            </div>
+
+            <a href="https://linkedin.com" target="_blank" class="link-row-card">
+              <span>LinkedIn Profile</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b2cf5" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+
+            <a href="https://github.com" target="_blank" class="link-row-card">
+              <span>GitHub Portfolio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b2cf5" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+
+            <div class="email-copy-card">
+              <div class="email-text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b2cf5" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                <span id="myEmail">khadijahhedrah@gmail.com</span>
+              </div>
+              <button class="copy-btn" id="copyBtn" onclick="copyEmail()">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <h3>Send a Direct Message</h3>
+            <p class="form-sub">Have an internship opportunity or question? Leave a message below to send directly to <strong>khadijahhedrah@gmail.com</strong>.</p>
+
+            <div class="form-group">
+              <label for="senderName">Your Name / Organization</label>
+              <input type="text" id="senderName" class="form-control" placeholder="e.g., Sarah Ahmad (TechCorp)" />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" class="form-control" placeholder="sarah@company.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" class="form-control" placeholder="Hello Khadijah, we reviewed your e-portfolio and would love to connect..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-primary" onclick="sendViaGmail()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send via Gmail
+              </button>
+              <button class="btn-outline" onclick="sendViaMailApp()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                Default Mail App
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>© 2026 Khadijah Hedrah • Data Engineering E-Portfolio</footer>
+    <footer>
+      © 2026 Khadijah Hedrah • Data Engineering E-Portfolio
+    </footer>
   </div>
 
-  <div class="photo-lightbox" id="photoLightbox" onclick="closePhoto()">
-    <button class="photo-lightbox-close" type="button" onclick="closePhoto()">✕</button>
+  <!-- Interactive Modal -->
+  <!-- Large view of the profile photo -->
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Profile photo" onclick="closePhoto()">
+    <button class="photo-lightbox-close" type="button" aria-label="Close photo" onclick="closePhoto()">✕</button>
     <img id="photoLightboxImg" alt="Profile Photo" />
   </div>
 
@@ -1122,57 +1991,161 @@
 
   <script>
     function switchTab(tabKey) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabKey));
-      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
       document.getElementById('sec-' + tabKey).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // ===== Decorative falling petals =====
+    (function makePetals() {
+      const layer = document.getElementById('petalLayer');
+      if (!layer) return;
+      const colors = ['#d8b4fe', '#f9a8d4', '#c4b5fd', '#f0abfc'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 100) + '%';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          p.style.top = (Math.random() * 100) + '%';
+          p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        }
+        p.style.setProperty('--s', (10 + Math.random() * 10) + 'px');
+        p.style.setProperty('--c', colors[i % colors.length]);
+        p.style.setProperty('--d', (12 + Math.random() * 10) + 's');
+        p.style.setProperty('--delay', (-Math.random() * 20) + 's');
+        p.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px');
+        layer.appendChild(p);
+      }
+    })();
 
     function filterFolders(category, btnEl) {
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
       btnEl.classList.add('active');
       document.querySelectorAll('.folder-card').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
+        if (category === 'all' || card.dataset.cat === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
       });
     }
 
-    const COVER_TALK_1 = encodeURI('./industry-talk1_front page');
-    const COVER_TALK_2 = encodeURI('./industry-talk2_front page');
-    const COVER_YT = 'https://img.youtube.com/vi/PjJH_swJnYE/hqdefault.jpg';
+    function copyEmail() {
+      const email = document.getElementById('myEmail').textContent.trim();
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    function getMessagePayload() {
+      const name = document.getElementById('senderName').value.trim() || 'Portfolio Visitor';
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim() || 'Hello Khadijah, I viewed your e-portfolio and would like to connect.';
+      const subject = encodeURIComponent(`E-Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`From: ${name}${email ? ' (' + email + ')' : ''}\n\n${msg}`);
+      return { subject, body };
+    }
+
+    function sendViaGmail() {
+      const { subject, body } = getMessagePayload();
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=khadijahhedrah@gmail.com&su=${subject}&body=${body}`, '_blank');
+    }
+
+    function sendViaMailApp() {
+      const { subject, body } = getMessagePayload();
+      window.location.href = `mailto:khadijahhedrah@gmail.com?subject=${subject}&body=${body}`;
+    }
 
     const topicsData = [
-      { pill: '01 • FOUNDATIONS', title: 'Data Landscape & Tools', desc: 'Data engineering ecosystem & tools.', connections: ['GitHub workflows', 'SQL & Python'] },
-      { pill: '02 • LIFECYCLE', title: 'Data Engineering Lifecycle', desc: 'Generation, storage, ingestion, transformation, serving.', connections: ['ETL/ELT pipelines'] },
-      { pill: '03 • ACQUISITION', title: 'Data Acquisition & Quality', desc: 'Sourcing & validation.', connections: ['Schema checks'] },
-      { pill: '04 • INDUSTRY', title: 'Industry Talks & Visit', desc: 'Industry insights.', connections: ['Cloud platforms'] },
-      { pill: '05 • GOVERNANCE', title: 'Governance, Privacy & Ethics', desc: 'PDPA & security.', connections: ['Data lineage'] },
-      { pill: '06 • DESIGN', title: 'Design Thinking & Trends', desc: 'Figma & AI trends.', connections: ['UI/UX prototypes'] }
+      {
+        pill: '01 • FOUNDATIONS',
+        title: 'Data Landscape & Tools',
+        desc: 'Explores the modern data ecosystem—distinguishing Data Engineers, Data Analysts, and Data Scientists—alongside foundational tools like Python, C++, SQL databases, and Git version control.',
+        connections: ['Connects raw operational databases to analytical warehouses', 'Establishes reproducible coding workflows via GitHub', 'Prepares structured datasets for downstream BI tools']
+      },
+      {
+        pill: '02 • LIFECYCLE',
+        title: 'Data Engineering Lifecycle',
+        desc: 'Covers the five core stages of the data engineering lifecycle: Generation, Storage, Ingestion, Transformation, and Serving, underpinned by security, data management, and DataOps.',
+        connections: ['Links source systems to batch and streaming ingestion pipelines', 'Applies ETL/ELT transformations to standardize schemas', 'Serves reliable data marts to Power BI and ML models']
+      },
+      {
+        pill: '03 • ACQUISITION',
+        title: 'Data Acquisition & Quality',
+        desc: 'Focuses on sourcing public and enterprise datasets, evaluating completeness, handling missing/anomalous records, and documenting data dictionaries.',
+        connections: ['Validates CSV/JSON schemas using Python & spreadsheets', 'Prevents garbage-in, garbage-out analytics errors', 'Aligns directly with Assignment 5 Data Acquisition deliverables']
+      },
+      {
+        pill: '04 • INDUSTRY',
+        title: 'Industry Talks & Visit',
+        desc: 'Synthesizes insights from 3 industry speaker sessions and our industrial visit, observing how enterprise teams scale cloud data platforms and maintain production reliability.',
+        connections: ['Bridges classroom theory with enterprise cloud infrastructure', 'Highlights real-world career expectations for Data Engineering interns', 'Captured in academic posters and news write-ups']
+      },
+      {
+        pill: '05 • GOVERNANCE & ETHICS',
+        title: 'Governance, Privacy & Ethics',
+        desc: 'Examines PDPA compliance, personal data anonymization, access control, lineage tracking, and ethical responsibilities when building data-driven systems.',
+        connections: ['Ensures stakeholder trust through transparent data lineage', 'Protects sensitive user fields during dataset sharing', 'Embeds ethical checks into every stage of the pipeline']
+      },
+      {
+        pill: '06 • DESIGN & EMERGING',
+        title: 'Design Thinking & Emerging Trends',
+        desc: 'Applies human-centered design thinking and Figma prototyping to solve user-facing data problems while exploring AI-assisted data engineering and modern lakehouse architectures.',
+        connections: ['Translates user pain points into interactive Figma prototypes', 'Connects UI/UX clarity with cleaner data entry workflows', 'Prepares for cloud lakehouse and automated orchestration trends']
+      }
     ];
 
     const artifactsData = [
-      { pill: 'DESIGN & FIGMA', title: 'Design Thinking & Figma Project', desc: 'Wireframes & prototype.', deliverables: ['Figma Link', 'Slides (PDF)'] },
       {
-        pill: 'INDUSTRY TALKS ×3',
+        pill: 'DESIGN & FIGMA • CLO UI/UX',
+        title: 'Design Thinking & Figma Project',
+        desc: 'Team design thinking project covering empathy mapping, problem definition, ideation, low-to-high fidelity wireframes, and a clickable Figma prototype.',
+        deliverables: ['Interactive Figma Prototype Link', 'User Journey & Empathy Map Slides (PDF)', 'Walkthrough Pitch Video']
+      },
+      {
+        pill: 'INDUSTRY TALKS ×3 • CLO INDUSTRY',
         title: 'Industry Talks × 3',
-        desc: 'Posters & reports.',
+        desc: 'Comprehensive academic posters, comparative summaries, and news-style reports covering three invited industry speaker sessions on data engineering and analytics.',
         files: [
-          { name: 'industry-talk1.pdf', href: './industry-talk1.pdf', cover: COVER_TALK_1, width: 1122, height: 1402 },
-          { name: 'industry-talk2.pdf', href: './industry-talk2.pdf', cover: COVER_TALK_2, width: 1051, height: 1496 }
+          { name: 'industry-talk1.pdf', href: '/__l5e/assets-v1/3ad51a0f-60a9-48cf-85e6-cc609941e440/industry-talk1.pdf', cover: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
+          { name: 'industry-talk2.pdf', href: '/__l5e/assets-v1/227f4166-db97-4e11-9d6e-b39de8cce83b/industry-talk2.pdf', cover: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
         ],
-        deliverables: ['3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report']
+        deliverables: ['3 Academic Summary Posters (PDF)', 'Consolidated Reflection & News Report', 'Key Industry Takeaways Matrix']
       },
-      { pill: 'INDUSTRY VISIT', title: 'Industry Visit', desc: 'Fieldwork evidence.', deliverables: ['News Report (PDF)'] },
       {
-        pill: 'LIFECYCLE VIDEO',
-        title: 'Data Engineering Lifecycle Video',
-        desc: 'Explainer video.',
-        files: [
-          { name: 'Watch Video di YouTube', href: 'https://www.youtube.com/watch?v=PjJH_swJnYE&feature=youtu.be', cover: COVER_YT, width: 480, height: 360, video: true }
-        ],
-        deliverables: ['Storyboard (PDF)']
+        pill: 'INDUSTRY VISIT ×1 • CLO FIELDWORK',
+        title: 'Industry Visit (News & Evidence)',
+        desc: 'Fieldwork documentation from our Faculty of Computing industrial visit, featuring approved photographs, infrastructure observations, and a published news-style article.',
+        deliverables: ['Official Industry Visit News Report (PDF)', 'Approved Group & Facility Photo Log', 'Enterprise Architecture Notes']
       },
-      { pill: 'DATA ACQUISITION', title: 'Data Acquisition', desc: 'Dataset quality.', deliverables: ['Audit Slides (PDF)'] },
-      { pill: 'QUIZ & NOTES', title: 'Quiz & Checkpoints', desc: 'Revision notes.', deliverables: ['Notes (PDF)'] }
+      {
+        pill: 'LIFECYCLE VIDEO • CLO2 PIPELINE',
+        title: 'Data Engineering Lifecycle Video',
+        desc: 'Educational explainer video and visual storyboard illustrating end-to-end data flow from generation and ingestion through transformation and analytics serving.',
+        files: [
+          { name: 'Watch Video di YouTube', href: 'https://www.youtube.com/watch?v=PjJH_swJnYE&feature=youtu.be', cover: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
+        ],
+        deliverables: ['MP4 Explainer Video Presentation', 'Visual Storyboard & Script Deck (PDF)', 'Architecture Diagram Summary']
+      },
+      {
+        pill: 'DATA ACQUISITION • CLO DATA QUALITY',
+        title: 'Data Acquisition & Presentation',
+        desc: 'End-to-end dataset sourcing, metadata documentation, anomaly detection, and quality cleansing using spreadsheets and Python scripts.',
+        deliverables: ['Cleaned Dataset & Schema Dictionary', 'Data Quality Audit Slides (PDF)', 'Validation Summary Report']
+      },
+      {
+        pill: 'QUIZ & NOTES • CLO FOUNDATIONS',
+        title: 'Quiz & Concept Checkpoints',
+        desc: 'Structured study notes, peer-review exercises, and weekly concept checkpoints reinforcing core SCST1133 data engineering principles.',
+        deliverables: ['Compiled SCST1133 Revision Notes (PDF)', 'Weekly Concept Checkpoint Summaries', 'Peer Review & Self-Assessment Log']
+      }
     ];
 
     function openTopicModal(idx) {
@@ -1181,9 +2154,21 @@
         <span class="modal-pill">${t.pill}</span>
         <h3>${t.title}</h3>
         <p>${t.desc}</p>
-        <div class="modal-list"><ul>${t.connections.map(c => `<li>${c}</li>`).join('')}</ul></div>
+        <div class="modal-list">
+          <strong>Conceptual Connections in SCST1133:</strong>
+          <ul>${t.connections.map(c => `<li>${c}</li>`).join('')}</ul>
+        </div>
       `;
       document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function openPortfolioPdf(event) {
+      event.preventDefault();
+      const link = event.currentTarget;
+      const filename = link.pathname.split('/').pop();
+      const url = '/pdf?file=' + encodeURIComponent(filename);
+      const viewer = window.open(url, '_blank');
+      if (!viewer) window.location.assign(url);
     }
 
     function openArtifactModal(idx) {
@@ -1195,36 +2180,201 @@
         <div class="modal-list">
           <strong>Included Evidence &amp; Deliverables:</strong>
           <div class="pdf-card-grid">${(a.files || []).map(file => `
-            <a class="pdf-card" href="${file.href}" target="_blank" rel="noopener noreferrer">
+            <a class="pdf-card" href="${file.href}" target="_blank" rel="noopener" aria-label="Open ${file.name}">
               ${file.video ? '<div class="artifact-video-cover">' : ''}
                 <img src="${file.cover}" alt="Muka depan ${file.name}" width="${file.width}" height="${file.height}" loading="lazy" />
               ${file.video ? '<span class="video-play" aria-hidden="true">▶</span></div>' : ''}
               <span class="pdf-card-name"><span class="pdf-card-type">${file.video ? 'YouTube' : 'PDF'}</span>${file.name}</span>
             </a>`).join('')}
+            ${idx !== 1 ? a.deliverables.map(d => `
+              <div class="pdf-card artifact-label-card">
+                <svg class="artifact-file-icon" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 1h9l6 6v19H5z"/><path d="M14 1v7h6M8 13h9M8 17h9M8 21h6"/></svg>
+                <span class="pdf-card-name">${d}</span>
+                <span class="artifact-file-status">Fail belum ditambah</span>
+              </div>`).join('') : ''}
           </div>
-          <ul>${a.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
+          ${idx === 1 ? `<ul>${a.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
+        </div>
+      `;
+      document.querySelectorAll('#modalContent a[href$=".pdf"]').forEach(function (link) {
+        link.addEventListener('click', openPortfolioPdf);
+      });
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function openCvModal() {
+      document.getElementById('modalContent').innerHTML = `
+        <span class="modal-pill">CURRICULUM VITAE • 2026</span>
+        <h3>Khadijah Hedrah</h3>
+        <p><strong>Bachelor of Computer Science (Data Engineering)</strong><br/>Universiti Teknologi Malaysia (UTM) • Faculty of Computing</p>
+        <div class="modal-list">
+          <strong>Technical Skills:</strong>
+          <ul>
+            <li><strong>Languages:</strong> Python, C++, SQL (PostgreSQL, MySQL)</li>
+            <li><strong>Data &amp; BI:</strong> ETL Pipelines, Data Cleansing, Spreadsheets, Power BI</li>
+            <li><strong>Design &amp; Tools:</strong> Figma Prototyping, Git &amp; GitHub</li>
+          </ul>
+          <br/>
+          <strong>Key SCST1133 Academic Highlights:</strong>
+          <ul>
+            <li>Design Thinking &amp; Interactive Figma Prototype Project</li>
+            <li>End-to-End Data Engineering Lifecycle Video &amp; Storyboard</li>
+            <li>Data Acquisition &amp; Quality Validation Presentation</li>
+          </ul>
         </div>
       `;
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
-    function closeModalOnBackdrop(e) { if (e.target.id === 'modalBackdrop') closeModal(); }
+    function downloadCvPdf() {
+      openCvModal();
+      setTimeout(() => window.print(), 300);
+    }
 
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    // Profile photo: click to view it large (only once a real photo has loaded)
     var photoReady = false;
     function enablePhotoZoom() {
       photoReady = true;
       var c = document.getElementById('avatarCircle');
       c.style.cursor = 'zoom-in';
+      c.setAttribute('role', 'button');
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('aria-label', 'View profile photo larger');
     }
     function openPhoto() {
       if (!photoReady) return;
       document.getElementById('photoLightboxImg').src = document.getElementById('avatarPreview').src;
       document.getElementById('photoLightbox').classList.add('open');
     }
-    function closePhoto() { document.getElementById('photoLightbox').classList.remove('open'); }
+    function closePhoto() {
+      document.getElementById('photoLightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePhoto();
+    });
+    // In case the photo finished loading before this script ran
+    (function () {
+      var img = document.getElementById('avatarPreview');
+      if (img.complete && img.naturalWidth > 0) enablePhotoZoom();
+    })();
 
-    /* Folder peek covers */
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+  </script>
+  <style>html, body { overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }</style>
+  <script>
+    // ===== Swipe kiri / kanan (dan kekunci anak panah) untuk tukar section =====
+    (function () {
+      function tabKeys() {
+        return Array.prototype.map.call(document.querySelectorAll('.tabs-nav .tab-btn'), function (b) { return b.dataset.tab; });
+      }
+      function currentIndex() {
+        var active = document.querySelector('.tabs-nav .tab-btn.active');
+        return active ? tabKeys().indexOf(active.dataset.tab) : 0;
+      }
+      function overlayOpen() {
+        return !!document.querySelector('.modal-backdrop.open, .photo-lightbox.open');
+      }
+      function showActiveTabButton() {
+        var nav = document.querySelector('.tabs-nav');
+        var btn = document.querySelector('.tabs-nav .tab-btn.active');
+        if (!nav || !btn) return;
+        var left = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      function go(step) {
+        var keys = tabKeys();
+        var next = currentIndex() + step;
+        if (next < 0 || next >= keys.length) return;
+        switchTab(keys[next]);
+        showActiveTabButton();
+      }
+      // Jangan tukar section kalau jari bermula pada kawasan yang memang boleh digeser ke tepi / ruangan menaip
+      function startsInSideScroller(el) {
+        while (el && el !== document.body && el.nodeType === 1) {
+          var tag = el.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+          var ox = getComputedStyle(el).overflowX;
+          if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      var startX = 0, startY = 0, startT = 0, tracking = false;
+      document.addEventListener('touchstart', function (e) {
+        tracking = false;
+        if (e.touches.length !== 1 || overlayOpen() || startsInSideScroller(e.target)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startT = Date.now();
+        tracking = true;
+      }, { passive: true });
+      document.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - startX;
+        var dy = t.clientY - startY;
+        if (Date.now() - startT > 800) return;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        go(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || overlayOpen()) return;
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        go(e.key === 'ArrowRight' ? 1 : -1);
+      });
+
+      // ===== PC: scroll sampai habis bawah, scroll lagi -> section seterusnya (atas -> section sebelumnya) =====
+      var lastWheel = 0, gestureDir = 0, startedAtEdge = 0, pushed = 0, lockedUntil = 0;
+      function edgeFor(dir) {
+        var doc = document.scrollingElement || document.documentElement;
+        if (dir > 0) return window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+        return window.scrollY <= 1;
+      }
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.metaKey || overlayOpen()) return;
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.deltaY === 0) return;
+        var now = Date.now();
+        var dir = e.deltaY > 0 ? 1 : -1;
+        var gap = now - lastWheel;
+        var freshGesture = gap > 200;
+        lastWheel = now;
+        if (now < lockedUntil) return;
+        if (dir !== gestureDir) {
+          gestureDir = dir;
+          pushed = 0;
+          freshGesture = true;
+        }
+        // Kira hanya jika scroll itu BERMULA ketika sudah berada di hujung halaman,
+        // dan perlu scroll beberapa kali lagi di situ sebelum section bertukar.
+        if (freshGesture) {
+          startedAtEdge = edgeFor(dir) ? dir : 0;
+          if (gap > 1200) pushed = 0;
+        }
+        if (startedAtEdge !== dir) { pushed = 0; return; }
+        pushed += Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
+        if (pushed < 500) return;
+        pushed = 0;
+        startedAtEdge = 0;
+        lockedUntil = now + 900;
+        go(dir);
+      }, { passive: true });
+    })();
+  </script>
+  <script>
+    /* Folder peek: build one file sheet per item named on the folder's own tab label. */
     (function () {
       var cards = document.querySelectorAll('.folder-card');
       cards.forEach(function (card) {
@@ -1232,12 +2382,12 @@
         if (!label) return;
         var names = label.textContent.split('\u2022').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 4);
         var covers = card.dataset.cat === 'talks' ? [
-          { src: COVER_TALK_1, width: 1122, height: 1402 },
-          { src: COVER_TALK_2, width: 1051, height: 1496 }
+          { src: '/__l5e/assets-v1/45f44603-b411-464b-9401-c081bc385242/industry-talk-front-page.webp', width: 1122, height: 1402 },
+          { src: '/__l5e/assets-v1/579cff59-8d00-4aec-953a-7f5623e1bb31/industry-talk2-front-page.webp', width: 1051, height: 1496 }
         ] : card.dataset.cat === 'video' ? [
-          { src: COVER_YT, width: 480, height: 360, video: true }
+          { src: '/__l5e/assets-v1/0f5b33e5-ef77-425a-8417-53cfca44ee13/lifecycle-youtube-thumbnail.jpg', width: 480, height: 360, video: true }
         ] : [];
-        if (covers.length) names = covers.map(function (_, i) { return card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk' + (i + 1) + '_front page'; });
+        if (covers.length) names = covers.map(function (cover, i) { return card.dataset.cat === 'video' ? 'YouTube' : 'industry-talk' + (i + 1) + '_front page'; });
         var n = names.length;
         names.forEach(function (name, i) {
           var f = document.createElement('div');
@@ -1260,15 +2410,30 @@
             if (covers[i].video) {
               f.classList.add('video-cover');
               f.style.setProperty('--lift', '-112px');
-              var play = document.createElement('span'); play.className = 'video-play'; play.textContent = '▶'; f.appendChild(play);
-              var brand = document.createElement('span'); brand.className = 'video-brand'; brand.textContent = 'YouTube'; f.appendChild(brand);
+              var play = document.createElement('span');
+              play.className = 'video-play';
+              play.textContent = '▶';
+              f.appendChild(play);
+              var brand = document.createElement('span');
+              brand.className = 'video-brand';
+              brand.textContent = 'YouTube';
+              f.appendChild(brand);
             }
           } else {
-            var b = document.createElement('b'); b.textContent = name; f.appendChild(b);
+            var b = document.createElement('b');
+            b.textContent = name;
+            f.appendChild(b);
+            f.appendChild(document.createElement('i'));
+            f.appendChild(document.createElement('i'));
           }
           card.appendChild(f);
         });
       });
+      /* Touch screens: the sheets come out as soon as a folder is touched. */
+      document.addEventListener('touchstart', function (e) {
+        var hit = e.target.closest ? e.target.closest('.folder-card') : null;
+        cards.forEach(function (c) { c.classList.toggle('peek', c === hit); });
+      }, { passive: true });
     })();
   </script>
 </body>
